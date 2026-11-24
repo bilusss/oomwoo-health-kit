@@ -70,6 +70,14 @@ TASKS = {
     "coverage_reactive_inode": dict(localization="amcl", world="living_room.world", spawn=LIVING_ROOM_SPAWN, job="coverage_support",
                                     workload="coverage", watch="nav_watch_amcl_reactive.yaml", roster="nav_rosters_amcl_reactive_inode.yaml",
                                     nav=True, planner="reactive", inode=("coverage_planner",)),
+    # M10 (option B): the reactive executor's tick at 20 Hz (planner parameter tick_hz of the oomwoo-ros2-tools branch m10-tick-param); everything else as above
+    "coverage_reactive_inode_tick20": dict(localization="amcl", world="living_room.world", spawn=LIVING_ROOM_SPAWN, job="coverage_support",
+                                           workload="coverage", watch="nav_watch_amcl_reactive.yaml", roster="nav_rosters_amcl_reactive_inode.yaml",
+                                           nav=True, planner="reactive", inode=("coverage_planner",), planner_params={"tick_hz": 20.0}),
+    # M10 (option C): 5 Hz tick, drive_supervision window 0.60 s
+    "coverage_reactive_inode_win": dict(localization="amcl", world="living_room.world", spawn=LIVING_ROOM_SPAWN, job="coverage_support",
+                                        workload="coverage", watch="nav_watch_amcl_reactive_win60.yaml", roster="nav_rosters_amcl_reactive_inode.yaml",
+                                        nav=True, planner="reactive", inode=("coverage_planner",)),
     "recovery": dict(localization="amcl", world="living_room.world", spawn=LIVING_ROOM_SPAWN, job="none", workload="recovery",
                      watch="nav_watch_amcl.yaml", roster="nav_rosters_amcl.yaml", nav=True, planner=None),
 }

@@ -31,15 +31,15 @@ COVERAGE_PARAMS = {"cleaning_radius": 0.20, "robot_radius": 0.18, "coverage_targ
                    "min_transit_len": 0.7, "use_sim_time": True}
 
 
-def planner_cmd(executor, prefix=None, component_id=None):
+def planner_cmd(executor, prefix=None, component_id=None, params=None):
     """argv of the upstream coverage_planner with the parameters and remaps of coverage_regression.launch.py (the executable is
     started directly, not through `ros2 run`, so a signal reaches the planner itself). M9: component_id sets health_component_id
-    (the in-node heartbeat of the oomwoo_health_beat overlay); None passes nothing."""
+    (the in-node heartbeat of the oomwoo_health_beat overlay); None passes nothing. M10: params = extra planner parameters (e.g. tick_hz)."""
     if prefix is None:
         from ament_index_python.packages import get_package_prefix
         prefix = get_package_prefix("oomwoo_coverage")
     argv = [os.path.join(prefix, "lib", "oomwoo_coverage", "coverage_planner"), "--ros-args"]
-    for k, v in {**COVERAGE_PARAMS, "executor": executor, **({"health_component_id": component_id} if component_id else {})}.items():
+    for k, v in {**COVERAGE_PARAMS, "executor": executor, **({"health_component_id": component_id} if component_id else {}), **(params or {})}.items():
         argv += ["-p", f"{k}:={str(v).lower() if isinstance(v, bool) else v}"]
     if component_id and os.environ.get("OHK_BEAT_RELAY") == "1":   # first M9 runs: the beats go to beat_relay.py first (see its docstring)
         argv += ["-r", "/oomwoo/health/component:=/oomwoo/health/component_node"]
@@ -50,10 +50,11 @@ def planner_cmd(executor, prefix=None, component_id=None):
 
 
 class CoverageJob(Workload):
-    def __init__(self, node, executor, log_dir="/tmp", tally=None, restart=True, component_id=None, **kw):
+    def __init__(self, node, executor, log_dir="/tmp", tally=None, restart=True, component_id=None, params=None, **kw):
         super().__init__(node, **kw)
         self.restart = restart
         self.component_id = component_id    # M9: in-node heartbeat id of the planner (None = off)
+        self.params = params                 # M10: extra planner parameters (tick_hz), None = the upstream defaults
         self.prestarted = False
         from std_msgs.msg import Float32
         self.executor = executor
@@ -70,7 +71,7 @@ class CoverageJob(Workload):
     def start_planner(self, n):
         path = os.path.join(self.log_dir, f"coverage_planner_{n}.log")
         self.proc_log = path
-        self.proc = subprocess.Popen(planner_cmd(self.executor, component_id=self.component_id), stdout=open(path, "w"), stderr=subprocess.STDOUT,
+        self.proc = subprocess.Popen(planner_cmd(self.executor, component_id=self.component_id, params=self.params), stdout=open(path, "w"), stderr=subprocess.STDOUT,
                                      start_new_session=True, preexec_fn=b.die_with_parent)
         self.log(f"coverage_planner ({self.executor}) pid {self.proc.pid} log {path}")
 

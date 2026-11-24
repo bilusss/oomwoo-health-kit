@@ -230,3 +230,19 @@ def test_only_the_dock_config_selects_rule_b():
     users = [p.name for p in sorted((ROOT / "config").glob("nav_watch*.yaml")) if any(w.is_reverse_fix for w in parse_watches(yaml.safe_load(p.read_text())))]
     assert users == ["nav_watch_dock_fix.yaml"]
     assert [t for t, v in tk.TASKS.items() if v["watch"] == "nav_watch_dock_fix.yaml"] == ["dock_fix"] and tk.TASKS["dock_fix"]["nav"] is False
+
+
+def test_m10_tasks_differ_from_the_base_task_only_in_the_m10_knob():
+    base = dict(tk.TASKS["coverage_reactive_inode"])
+    t20 = dict(tk.TASKS["coverage_reactive_inode_tick20"])
+    assert t20.pop("planner_params") == {"tick_hz": 20.0}
+    assert t20 == base and "planner_params" not in base
+
+
+def test_planner_cmd_extra_params():
+    sys.path.insert(0, str(ROOT / "bench"))
+    sys.path.insert(0, str(ROOT / "bench" / "fullstack"))
+    pytest.importorskip("rclpy", reason="jobs.py imports ohk_bench")
+    import jobs
+    assert not any("tick_hz" in a for a in jobs.planner_cmd("reactive", prefix="/x"))
+    assert "tick_hz:=20.0" in jobs.planner_cmd("reactive", prefix="/x", params={"tick_hz": 20.0})

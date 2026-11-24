@@ -627,7 +627,7 @@ def worker_main(spec_path):
         work = wl.Workload(node, mix=spec.get("workload") == "mix", **wkw)
     elif kind == "coverage":
         work = jobs.CoverageJob(node, executor=task_cfg["planner"], tally=tally, restart=not spec.get("fault"),
-                                component_id="coverage_planner" if "coverage_planner" in task_cfg.get("inode", ()) else None, **wkw)
+                                component_id="coverage_planner" if "coverage_planner" in task_cfg.get("inode", ()) else None, params=task_cfg.get("planner_params"), **wkw)
     elif kind == "dock":
         work = jobs.DockJob(node, **wkw)
     elif kind == "recovery":
@@ -997,7 +997,7 @@ def session_record(args, k, profile, log, windows):
                               if args.health_sources == "watcher" else None),
            "domain_id": os.environ.get("ROS_DOMAIN_ID"), "instance": os.environ.get("OHK_INSTANCE"),
            "kit_commit": os.environ.get("OHK_KIT_COMMIT"), "aggregator_commit": os.environ.get("OHK_AGG_COMMIT"),
-           "tools_commit": os.environ.get("OHK_TOOLS_COMMIT") or None, "inode_health": list(tk.TASKS[args.task].get("inode", ())),
+           "tools_commit": os.environ.get("OHK_TOOLS_COMMIT") or None, "inode_health": list(tk.TASKS[args.task].get("inode", ())), "planner_params": tk.TASKS[args.task].get("planner_params"),
            "beat_relay": bool(args.beat_relay and tk.TASKS[args.task].get("inode")),
            "start": dt.datetime.now().astimezone().isoformat(timespec="seconds"), "valid": False,
            "timing_note": "sim = Gazebo /clock, wall = host monotonic; stand-in decides on wall clock (steady)"}
@@ -1155,7 +1155,7 @@ def trial_record(args, k, fault, rep, log, windows):
            "gpu": args.gpu, "health_sources": args.health_sources, "health_clock": args.health_clock, "label": args.label,
            "requested_rtf": args.rtf, "domain_id": os.environ.get("ROS_DOMAIN_ID"), "instance": os.environ.get("OHK_INSTANCE"),
            "kit_commit": os.environ.get("OHK_KIT_COMMIT"), "aggregator_commit": os.environ.get("OHK_AGG_COMMIT"),
-           "tools_commit": os.environ.get("OHK_TOOLS_COMMIT") or None, "inode_health": list(tk.TASKS[args.task].get("inode", ())),
+           "tools_commit": os.environ.get("OHK_TOOLS_COMMIT") or None, "inode_health": list(tk.TASKS[args.task].get("inode", ())), "planner_params": tk.TASKS[args.task].get("planner_params"),
            "beat_relay": bool(args.beat_relay and tk.TASKS[args.task].get("inode")),
            "start": dt.datetime.now().astimezone().isoformat(timespec="seconds"), "valid": False,
            "soft_stop_timeout_s": args.soft_stop, "workload": "plain", "task": args.task, "composition": args.composition,

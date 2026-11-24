@@ -21,6 +21,12 @@ import os
 
 def route(rec, mode):
     label, task = rec.get("label") or "", rec.get("task")
+    if label.startswith("m10_"):   # M10: m10_A (soak), m10_B_soak / m10_C_soak, m10_B_faults / m10_C_faults
+        if mode == "faults" and label.endswith("_faults"):
+            return "faults_m10.jsonl"
+        if mode == "soak" and (label.endswith("_soak") or label == "m10_A"):
+            return f"soak_m10_{label[4:5]}_{task}.jsonl"
+        return "other_records.jsonl"
     if label.startswith("m9b_"):   # M9b (no relay): m9b_faults, m9b_soak, m9b_*
         if mode == "faults" and label == "m9b_faults":
             return "faults_m9b.jsonl"
