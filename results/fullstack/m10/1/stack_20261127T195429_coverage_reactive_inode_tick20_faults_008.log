@@ -1,0 +1,1158 @@
+[INFO] [launch]: All log files can be found below /tmp/.ros/log/2026-11-27-20-11-13-811326-021df50bf18f-26124
+[INFO] [launch]: Default logging verbosity is set to INFO
+/opt/ros/jazzy/lib/python3.12/site-packages/launch/conditions/launch_configuration_equals.py:53: UserWarning: The 'LaunchConfigurationEquals' and 'LaunchConfigurationNotEquals' Conditions are  deprecated. Use the 'EqualsSubstitution' and 'NotEqualsSubstitution' substitutions instead! E.g.:
+  IfCondition(
+  	EqualsSubstitution(LaunchConfiguration('some_launch_arg'), "some_equality_check")
+  )
+  warnings.warn(
+URDF  file name : /ros_ws/install/oomwoo_one/share/oomwoo_one/urdf/robot.urdf.xacro
+World file name : /ros_ws/install/oomwoo_gazebo/share/oomwoo_gazebo/worlds/living_room.world
+[INFO] [gazebo-1]: process started with pid [26172]
+[INFO] [parameter_bridge-2]: process started with pid [26173]
+[INFO] [robot_state_publisher-3]: process started with pid [26174]
+[INFO] [create-4]: process started with pid [26175]
+[INFO] [component_container_isolated-5]: process started with pid [26177]
+[INFO] [initialpose_pub-6]: process started with pid [26178]
+[INFO] [coverage_meter-7]: process started with pid [26179]
+[INFO] [ground_truth-8]: process started with pid [26180]
+[INFO] [health_monitor_node-9]: process started with pid [26181]
+[INFO] [mcu_standin_node-10]: process started with pid [26182]
+[INFO] [job_roster-11]: process started with pid [26185]
+[INFO] [topic_heartbeat-12]: process started with pid [26188]
+[robot_state_publisher-3] [INFO] [1795806674.839267923] [robot_state_publisher]: Robot initialized
+[create-4] [INFO] [1795806674.897424757] [ros_gz_sim]: Requesting list of world names.
+[gazebo-1] [1;32m[Msg] [0m[1;32mGazebo Sim Server v[0m[1;32m8.15.0[0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mLoading SDF world file[[0m[1;32m/ros_ws/install/oomwoo_gazebo/share/oomwoo_gazebo/worlds/living_room.world[0m[1;32m].[0m
+[component_container_isolated-5] [INFO] [1795806675.052051089] [nav2_container]: Load Library: /opt/ros/jazzy/lib/libmap_server_core.so
+[component_container_isolated-5] [INFO] [1795806675.068838339] [nav2_container]: Found class: rclcpp_components::NodeFactoryTemplate<nav2_map_server::CostmapFilterInfoServer>
+[component_container_isolated-5] [INFO] [1795806675.069286518] [nav2_container]: Found class: rclcpp_components::NodeFactoryTemplate<nav2_map_server::MapSaver>
+[component_container_isolated-5] [INFO] [1795806675.069527447] [nav2_container]: Found class: rclcpp_components::NodeFactoryTemplate<nav2_map_server::MapServer>
+[component_container_isolated-5] [INFO] [1795806675.069658327] [nav2_container]: Instantiate class: rclcpp_components::NodeFactoryTemplate<nav2_map_server::MapServer>
+[component_container_isolated-5] [INFO] [1795806675.088949888] [map_server]: 
+[component_container_isolated-5] 	map_server lifecycle node launched. 
+[component_container_isolated-5] 	Waiting on external lifecycle transitions to activate
+[component_container_isolated-5] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [launch_ros.actions.load_composable_nodes]: Loaded node '/map_server' in container '/nav2_container'
+[component_container_isolated-5] [INFO] [1795806675.089314507] [map_server]: Creating
+[component_container_isolated-5] [INFO] [1795806675.090358023] [nav2_container]: Load Library: /opt/ros/jazzy/lib/libamcl_core.so
+[component_container_isolated-5] [INFO] [1795806675.095223716] [nav2_container]: Found class: rclcpp_components::NodeFactoryTemplate<nav2_amcl::AmclNode>
+[component_container_isolated-5] [INFO] [1795806675.095453195] [nav2_container]: Instantiate class: rclcpp_components::NodeFactoryTemplate<nav2_amcl::AmclNode>
+[job_roster-11] [INFO] [1795806675.220298573] [job_roster]: roster 'nav' (task_id nav) posted
+[coverage_meter-7] [INFO] [1795806675.253784744] [coverage_meter]: coverage_meter up; waiting for /map + truth
+[ground_truth-8] [INFO] [1795806675.277601410] [ground_truth]: ground_truth up (teleport-aware odom truth)
+[component_container_isolated-5] [INFO] [1795806675.443934310] [amcl]: 
+[component_container_isolated-5] 	amcl lifecycle node launched. 
+[component_container_isolated-5] 	Waiting on external lifecycle transitions to activate
+[component_container_isolated-5] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[component_container_isolated-5] [INFO] [1795806675.444881567] [amcl]: Creating
+[INFO] [launch_ros.actions.load_composable_nodes]: Loaded node '/amcl' in container '/nav2_container'
+[component_container_isolated-5] [INFO] [1795806675.446478301] [nav2_container]: Load Library: /opt/ros/jazzy/lib/libcontroller_server_core.so
+[component_container_isolated-5] [INFO] [1795806675.449192222] [nav2_container]: Found class: rclcpp_components::NodeFactoryTemplate<nav2_controller::ControllerServer>
+[component_container_isolated-5] [INFO] [1795806675.449211252] [nav2_container]: Instantiate class: rclcpp_components::NodeFactoryTemplate<nav2_controller::ControllerServer>
+[component_container_isolated-5] [INFO] [1795806675.456051307] [controller_server]: 
+[component_container_isolated-5] 	controller_server lifecycle node launched. 
+[component_container_isolated-5] 	Waiting on external lifecycle transitions to activate
+[component_container_isolated-5] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[component_container_isolated-5] [INFO] [1795806675.466617010] [controller_server]: Creating controller server
+[component_container_isolated-5] [INFO] [1795806675.473990634] [local_costmap.local_costmap]: 
+[component_container_isolated-5] 	local_costmap lifecycle node launched. 
+[component_container_isolated-5] 	Waiting on external lifecycle transitions to activate
+[component_container_isolated-5] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[component_container_isolated-5] [INFO] [1795806675.474931411] [local_costmap.local_costmap]: Creating Costmap
+[component_container_isolated-5] [INFO] [1795806675.475692698] [nav2_container]: Load Library: /opt/ros/jazzy/lib/libnav2_lifecycle_manager_core.so
+[INFO] [launch_ros.actions.load_composable_nodes]: Loaded node '/controller_server' in container '/nav2_container'
+[component_container_isolated-5] [INFO] [1795806675.476574125] [nav2_container]: Found class: rclcpp_components::NodeFactoryTemplate<nav2_lifecycle_manager::LifecycleManager>
+[component_container_isolated-5] [INFO] [1795806675.476587724] [nav2_container]: Instantiate class: rclcpp_components::NodeFactoryTemplate<nav2_lifecycle_manager::LifecycleManager>
+[component_container_isolated-5] [INFO] [1795806675.482765583] [lifecycle_manager_localization]: Creating
+[component_container_isolated-5] [INFO] [1795806675.486267130] [nav2_container]: Load Library: /opt/ros/jazzy/lib/libsmoother_server_core.so
+[INFO] [launch_ros.actions.load_composable_nodes]: Loaded node '/lifecycle_manager_localization' in container '/nav2_container'
+[component_container_isolated-5] [INFO] [1795806675.486486640] [lifecycle_manager_localization]: [34m[1mCreating and initializing lifecycle service clients[0m[0m
+[component_container_isolated-5] [INFO] [1795806675.487585056] [nav2_container]: Found class: rclcpp_components::NodeFactoryTemplate<nav2_smoother::SmootherServer>
+[component_container_isolated-5] [INFO] [1795806675.487596756] [nav2_container]: Instantiate class: rclcpp_components::NodeFactoryTemplate<nav2_smoother::SmootherServer>
+[component_container_isolated-5] [INFO] [1795806675.491579481] [lifecycle_manager_localization]: [34m[1mStarting managed nodes bringup...[0m[0m
+[component_container_isolated-5] [INFO] [1795806675.491610701] [lifecycle_manager_localization]: [34m[1mConfiguring map_server[0m[0m
+[component_container_isolated-5] [INFO] [1795806675.491753201] [map_server]: Configuring
+[component_container_isolated-5] [INFO] [1795806675.491834110] [map_io]: Loading yaml file: /ros_ws/install/oomwoo_gazebo/share/oomwoo_gazebo/maps/living_room.yaml
+[component_container_isolated-5] [INFO] [1795806675.492033600] [map_io]: resolution: 0.05
+[component_container_isolated-5] [INFO] [1795806675.492043260] [map_io]: origin[0]: -2.497
+[component_container_isolated-5] [INFO] [1795806675.492047760] [map_io]: origin[1]: -2.434
+[component_container_isolated-5] [INFO] [1795806675.492051090] [map_io]: origin[2]: 0
+[component_container_isolated-5] [INFO] [1795806675.492077470] [map_io]: free_thresh: 0.196
+[component_container_isolated-5] [INFO] [1795806675.492081620] [map_io]: occupied_thresh: 0.65
+[component_container_isolated-5] [INFO] [1795806675.492086130] [map_io]: mode: trinary
+[component_container_isolated-5] [INFO] [1795806675.492089860] [map_io]: negate: 0
+[component_container_isolated-5] [INFO] [1795806675.492222519] [map_io]: Loading image_file: /ros_ws/install/oomwoo_gazebo/share/oomwoo_gazebo/maps/living_room.pgm
+[component_container_isolated-5] [INFO] [1795806675.492544348] [map_io]: Read map /ros_ws/install/oomwoo_gazebo/share/oomwoo_gazebo/maps/living_room.pgm: 99 X 98 map @ 0.05 m/cell
+[component_container_isolated-5] [INFO] [1795806675.496686833] [lifecycle_manager_localization]: [34m[1mConfiguring amcl[0m[0m
+[component_container_isolated-5] [INFO] [1795806675.496763753] [amcl]: Configuring
+[component_container_isolated-5] [INFO] [1795806675.496822923] [amcl]: initTransforms
+[component_container_isolated-5] [INFO] [1795806675.500275541] [smoother_server]: 
+[component_container_isolated-5] 	smoother_server lifecycle node launched. 
+[component_container_isolated-5] 	Waiting on external lifecycle transitions to activate
+[component_container_isolated-5] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[component_container_isolated-5] [INFO] [1795806675.503495259] [amcl]: initPubSub
+[component_container_isolated-5] [INFO] [1795806675.503971928] [smoother_server]: Creating smoother server
+[INFO] [launch_ros.actions.load_composable_nodes]: Loaded node '/smoother_server' in container '/nav2_container'
+[component_container_isolated-5] [INFO] [1795806675.507121726] [nav2_container]: Load Library: /opt/ros/jazzy/lib/libplanner_server_core.so
+[component_container_isolated-5] [INFO] [1795806675.507130886] [amcl]: Subscribed to map topic.
+[component_container_isolated-5] [INFO] [1795806675.507758424] [nav2_container]: Found class: rclcpp_components::NodeFactoryTemplate<nav2_planner::PlannerServer>
+[component_container_isolated-5] [INFO] [1795806675.507772544] [nav2_container]: Instantiate class: rclcpp_components::NodeFactoryTemplate<nav2_planner::PlannerServer>
+[component_container_isolated-5] [INFO] [1795806675.510194995] [lifecycle_manager_localization]: [34m[1mActivating map_server[0m[0m
+[component_container_isolated-5] [INFO] [1795806675.510315295] [map_server]: Activating
+[component_container_isolated-5] [INFO] [1795806675.510375575] [map_server]: Creating bond (map_server) to lifecycle manager.
+[component_container_isolated-5] [INFO] [1795806675.510425335] [amcl]: Received a 99 X 98 map @ 0.050 m/pix
+[component_container_isolated-5] [INFO] [1795806675.518856025] [planner_server]: 
+[component_container_isolated-5] 	planner_server lifecycle node launched. 
+[component_container_isolated-5] 	Waiting on external lifecycle transitions to activate
+[component_container_isolated-5] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[component_container_isolated-5] [INFO] [1795806675.522549382] [planner_server]: Creating
+[component_container_isolated-5] [INFO] [1795806675.530713863] [global_costmap.global_costmap]: 
+[component_container_isolated-5] 	global_costmap lifecycle node launched. 
+[component_container_isolated-5] 	Waiting on external lifecycle transitions to activate
+[component_container_isolated-5] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[component_container_isolated-5] [INFO] [1795806675.531518230] [global_costmap.global_costmap]: Creating Costmap
+[INFO] [launch_ros.actions.load_composable_nodes]: Loaded node '/planner_server' in container '/nav2_container'
+[component_container_isolated-5] [INFO] [1795806675.533351813] [nav2_container]: Load Library: /opt/ros/jazzy/lib/libroute_server_core.so
+[component_container_isolated-5] [INFO] [1795806675.534807768] [nav2_container]: Found class: rclcpp_components::NodeFactoryTemplate<nav2_route::RouteServer>
+[component_container_isolated-5] [INFO] [1795806675.534823928] [nav2_container]: Instantiate class: rclcpp_components::NodeFactoryTemplate<nav2_route::RouteServer>
+[component_container_isolated-5] [INFO] [1795806675.544581394] [route_server]: 
+[INFO] [launch_ros.actions.load_composable_nodes]: Loaded node '/route_server' in container '/nav2_container'
+[component_container_isolated-5] 	route_server lifecycle node launched. 
+[component_container_isolated-5] 	Waiting on external lifecycle transitions to activate
+[component_container_isolated-5] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[component_container_isolated-5] [INFO] [1795806675.546583727] [nav2_container]: Load Library: /opt/ros/jazzy/lib/libbehavior_server_core.so
+[component_container_isolated-5] [INFO] [1795806675.547380494] [nav2_container]: Found class: rclcpp_components::NodeFactoryTemplate<behavior_server::BehaviorServer>
+[component_container_isolated-5] [INFO] [1795806675.547392714] [nav2_container]: Instantiate class: rclcpp_components::NodeFactoryTemplate<behavior_server::BehaviorServer>
+[coverage_meter-7] [INFO] [1795806675.565574829] [coverage_meter]: map 99x98 @ 0.050m, 7729 free cells (reachable set computed at first truth pose)
+[topic_heartbeat-12] [INFO] [1795806675.566134257] [topic_heartbeat]: watching lidar<-/scan, odom<-/odom, localization<-/tf, drive_supervision<-/odom, local_costmap<-/local_costmap/published_footprint, global_costmap<-/global_costmap/published_footprint
+[component_container_isolated-5] [INFO] [1795806675.566843265] [behavior_server]: 
+[component_container_isolated-5] 	behavior_server lifecycle node launched. 
+[component_container_isolated-5] 	Waiting on external lifecycle transitions to activate
+[component_container_isolated-5] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [launch_ros.actions.load_composable_nodes]: Loaded node '/behavior_server' in container '/nav2_container'
+[component_container_isolated-5] [INFO] [1795806675.571911457] [nav2_container]: Load Library: /opt/ros/jazzy/lib/libbt_navigator_core.so
+[component_container_isolated-5] [INFO] [1795806675.574986656] [nav2_container]: Found class: rclcpp_components::NodeFactoryTemplate<nav2_bt_navigator::BtNavigator>
+[component_container_isolated-5] [INFO] [1795806675.575005436] [nav2_container]: Instantiate class: rclcpp_components::NodeFactoryTemplate<nav2_bt_navigator::BtNavigator>
+[component_container_isolated-5] [INFO] [1795806675.585163490] [bt_navigator]: 
+[component_container_isolated-5] 	bt_navigator lifecycle node launched. 
+[component_container_isolated-5] 	Waiting on external lifecycle transitions to activate
+[component_container_isolated-5] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[component_container_isolated-5] [INFO] [1795806675.588646748] [bt_navigator]: Creating
+[INFO] [launch_ros.actions.load_composable_nodes]: Loaded node '/bt_navigator' in container '/nav2_container'
+[component_container_isolated-5] [INFO] [1795806675.589976123] [nav2_container]: Load Library: /opt/ros/jazzy/lib/libwaypoint_follower_core.so
+[component_container_isolated-5] [INFO] [1795806675.590942519] [nav2_container]: Found class: rclcpp_components::NodeFactoryTemplate<nav2_waypoint_follower::WaypointFollower>
+[component_container_isolated-5] [INFO] [1795806675.590958489] [nav2_container]: Instantiate class: rclcpp_components::NodeFactoryTemplate<nav2_waypoint_follower::WaypointFollower>
+[component_container_isolated-5] [INFO] [1795806675.599519169] [waypoint_follower]: 
+[component_container_isolated-5] 	waypoint_follower lifecycle node launched. 
+[component_container_isolated-5] 	Waiting on external lifecycle transitions to activate
+[component_container_isolated-5] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[component_container_isolated-5] [INFO] [1795806675.600336106] [waypoint_follower]: Creating
+[INFO] [launch_ros.actions.load_composable_nodes]: Loaded node '/waypoint_follower' in container '/nav2_container'
+[component_container_isolated-5] [INFO] [1795806675.601793611] [nav2_container]: Load Library: /opt/ros/jazzy/lib/libvelocity_smoother_core.so
+[component_container_isolated-5] [INFO] [1795806675.602418899] [nav2_container]: Found class: rclcpp_components::NodeFactoryTemplate<nav2_velocity_smoother::VelocitySmoother>
+[component_container_isolated-5] [INFO] [1795806675.602434139] [nav2_container]: Instantiate class: rclcpp_components::NodeFactoryTemplate<nav2_velocity_smoother::VelocitySmoother>
+[gazebo-1] [1;32m[Msg] [0m[1;32mServing entity system service on [[0m[1;32m/[0m[1;32mentity/system/add[0m[1;32m][0m[1;32m[0m
+[component_container_isolated-5] [INFO] [1795806675.611076738] [velocity_smoother]: 
+[component_container_isolated-5] 	velocity_smoother lifecycle node launched. 
+[component_container_isolated-5] 	Waiting on external lifecycle transitions to activate
+[component_container_isolated-5] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [launch_ros.actions.load_composable_nodes]: Loaded node '/velocity_smoother' in container '/nav2_container'
+[component_container_isolated-5] [INFO] [1795806675.612720462] [nav2_container]: Load Library: /opt/ros/jazzy/lib/libcollision_monitor_core.so
+[component_container_isolated-5] [INFO] [1795806675.614726325] [nav2_container]: Found class: rclcpp_components::NodeFactoryTemplate<nav2_collision_monitor::CollisionMonitor>
+[component_container_isolated-5] [INFO] [1795806675.614736035] [nav2_container]: Instantiate class: rclcpp_components::NodeFactoryTemplate<nav2_collision_monitor::CollisionMonitor>
+[component_container_isolated-5] [INFO] [1795806675.623076286] [collision_monitor]: 
+[INFO] [launch_ros.actions.load_composable_nodes]: Loaded node '/collision_monitor' in container '/nav2_container'
+[component_container_isolated-5] 	collision_monitor lifecycle node launched. 
+[component_container_isolated-5] 	Waiting on external lifecycle transitions to activate
+[component_container_isolated-5] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[component_container_isolated-5] [INFO] [1795806675.624342761] [nav2_container]: Load Library: /opt/ros/jazzy/lib/libopennav_docking_core.so
+[component_container_isolated-5] [INFO] [1795806675.625597157] [nav2_container]: Found class: rclcpp_components::NodeFactoryTemplate<opennav_docking::DockingServer>
+[component_container_isolated-5] [INFO] [1795806675.625608897] [nav2_container]: Instantiate class: rclcpp_components::NodeFactoryTemplate<opennav_docking::DockingServer>
+[component_container_isolated-5] [INFO] [1795806675.633391569] [docking_server]: 
+[component_container_isolated-5] 	docking_server lifecycle node launched. 
+[component_container_isolated-5] 	Waiting on external lifecycle transitions to activate
+[component_container_isolated-5] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[component_container_isolated-5] [INFO] [1795806675.633411719] [docking_server]: Creating docking_server
+[INFO] [launch_ros.actions.load_composable_nodes]: Loaded node '/docking_server' in container '/nav2_container'
+[component_container_isolated-5] [INFO] [1795806675.634835644] [nav2_container]: Found class: rclcpp_components::NodeFactoryTemplate<nav2_lifecycle_manager::LifecycleManager>
+[component_container_isolated-5] [INFO] [1795806675.634848214] [nav2_container]: Instantiate class: rclcpp_components::NodeFactoryTemplate<nav2_lifecycle_manager::LifecycleManager>
+[component_container_isolated-5] [INFO] [1795806675.640982762] [lifecycle_manager_navigation]: Creating
+[gazebo-1] [1;36m[Dbg] [Physics.cc:1004] [0m[1;36mLoaded [[0m[1;36mgz::physics::dartsim::Plugin[0m[1;36m] from library [[0m[1;36m/opt/ros/jazzy/opt/gz_physics_vendor/lib/gz-physics-7/engine-plugins/libgz-physics-dartsim-plugin.so[0m[1;36m][0m[1;36m[0m
+[gazebo-1] [1;36m[Dbg] [SystemManager.cc:80] [0m[1;36mLoaded system [[0m[1;36mgz::sim::systems::Physics[0m[1;36m] for entity [[0m[1;36m1[0m[1;36m][0m[1;36m[0m
+[component_container_isolated-5] [INFO] [1795806675.642250158] [lifecycle_manager_navigation]: [34m[1mCreating and initializing lifecycle service clients[0m[0m
+[INFO] [launch_ros.actions.load_composable_nodes]: Loaded node '/lifecycle_manager_navigation' in container '/nav2_container'
+[gazebo-1] [1;32m[Msg] [0m[1;32mCreate[0m[1;32m service on [[0m[1;32m/world/default/create_multiple[0m[1;32m] (async)[0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mCreate[0m[1;32m service on [[0m[1;32m/world/default/create_multiple/blocking[0m[1;32m] (blocking)[0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mRemove[0m[1;32m service on [[0m[1;32m/world/default/remove[0m[1;32m] (async)[0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mRemove[0m[1;32m service on [[0m[1;32m/world/default/remove/blocking[0m[1;32m] (blocking)[0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mPose[0m[1;32m service on [[0m[1;32m/world/default/set_pose[0m[1;32m] (async)[0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mPose[0m[1;32m service on [[0m[1;32m/world/default/set_pose/blocking[0m[1;32m] (blocking)[0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mPose[0m[1;32m service on [[0m[1;32m/world/default/set_pose_vector[0m[1;32m] (async)[0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mPose[0m[1;32m service on [[0m[1;32m/world/default/set_pose_vector/blocking[0m[1;32m] (blocking)[0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mLight configuration[0m[1;32m service on [[0m[1;32m/world/default/light_config[0m[1;32m] (async)[0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mLight configuration[0m[1;32m service on [[0m[1;32m/world/default/light_config/blocking[0m[1;32m] (blocking)[0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mPhysics[0m[1;32m service on [[0m[1;32m/world/default/set_physics[0m[1;32m] (async)[0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mPhysics[0m[1;32m service on [[0m[1;32m/world/default/set_physics/blocking[0m[1;32m] (blocking)[0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mSphericalCoordinates[0m[1;32m service on [[0m[1;32m/world/default/set_spherical_coordinates[0m[1;32m] (async)[0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mSphericalCoordinates[0m[1;32m service on [[0m[1;32m/world/default/set_spherical_coordinates/blocking[0m[1;32m] (blocking)[0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mEnable collision[0m[1;32m service on [[0m[1;32m/world/default/enable_collision[0m[1;32m] (async)[0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mEnable collision[0m[1;32m service on [[0m[1;32m/world/default/enable_collision/blocking[0m[1;32m] (blocking)[0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mDisable collision[0m[1;32m service on [[0m[1;32m/world/default/disable_collision[0m[1;32m] (async)[0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mDisable collision[0m[1;32m service on [[0m[1;32m/world/default/disable_collision/blocking[0m[1;32m] (blocking)[0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mMaterial[0m[1;32m service on [[0m[1;32m/world/default/visual_config[0m[1;32m] (async)[0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mMaterial[0m[1;32m service on [[0m[1;32m/world/default/visual_config/blocking[0m[1;32m] (blocking)[0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mMaterial[0m[1;32m service on [[0m[1;32m/world/default/wheel_slip[0m[1;32m] (async)[0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mMaterial[0m[1;32m service on [[0m[1;32m/world/default/wheel_slip/blocking[0m[1;32m] (blocking)[0m[1;32m[0m
+[gazebo-1] [1;36m[Dbg] [SystemManager.cc:80] [0m[1;36mLoaded system [[0m[1;36mgz::sim::systems::UserCommands[0m[1;36m] for entity [[0m[1;36m1[0m[1;36m][0m[1;36m[0m
+[gazebo-1] [1;36m[Dbg] [SystemManager.cc:80] [0m[1;36mLoaded system [[0m[1;36mgz::sim::systems::SceneBroadcaster[0m[1;36m] for entity [[0m[1;36m1[0m[1;36m][0m[1;36m[0m
+[gazebo-1] [1;36m[Dbg] [Sensors.cc:697] [0m[1;36mConfiguring Sensors system[0m[1;36m[0m
+[gazebo-1] [1;36m[Dbg] [Sensors.cc:557] [0m[1;36mSensorsPrivate::Run[0m[1;36m[0m
+[gazebo-1] [1;36m[Dbg] [SystemManager.cc:80] [0m[1;36mLoaded system [[0m[1;36mgz::sim::systems::Sensors[0m[1;36m] for entity [[0m[1;36m1[0m[1;36m][0m[1;36m[0m
+[gazebo-1] [1;36m[Dbg] [Sensors.cc:532] [0m[1;36mSensorsPrivate::RenderThread started[0m[1;36m[0m
+[gazebo-1] [1;36m[Dbg] [Sensors.cc:337] [0m[1;36mWaiting for init[0m[1;36m[0m
+[gazebo-1] [1;36m[Dbg] [SystemManager.cc:80] [0m[1;36mLoaded system [[0m[1;36mgz::sim::systems::Imu[0m[1;36m] for entity [[0m[1;36m1[0m[1;36m][0m[1;36m[0m
+[gazebo-1] [1;36m[Dbg] [SystemManager.cc:80] [0m[1;36mLoaded system [[0m[1;36mgz::sim::systems::Contact[0m[1;36m] for entity [[0m[1;36m1[0m[1;36m][0m[1;36m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mLoaded level [[0m[1;32mdefault[0m[1;32m][0m[1;32m[0m
+[gazebo-1] [1;33m[Wrn] [Conversions.cc:735] [0m[1;33m<gui><camera> can't be converted yet[0m[1;33m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mServing world controls on [[0m[1;32m/world/default[0m[1;32m/control], [[0m[1;32m/world/default[0m[1;32m/control/state] and [[0m[1;32m/world/default[0m[1;32m/playback/control][0m[1;32m[0m
+[component_container_isolated-5] [INFO] [1795806675.652867110] [lifecycle_manager_navigation]: [34m[1mStarting managed nodes bringup...[0m[0m
+[component_container_isolated-5] [INFO] [1795806675.652889880] [lifecycle_manager_navigation]: [34m[1mConfiguring controller_server[0m[0m
+[gazebo-1] [1;33m[Wrn] [Conversions.cc:735] [0m[1;33m<gui><camera> can't be converted yet[0m[1;33m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mServing GUI information on [[0m[1;32m/world/default[0m[1;32m/[0m[1;32mgui/info[0m[1;32m][0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mWorld [[0m[1;32mdefault[0m[1;32m] initialized with [[0m[1;32mdefault_physics[0m[1;32m] physics profile.[0m[1;32m[0m
+[component_container_isolated-5] [INFO] [1795806675.652978779] [controller_server]: Configuring controller interface
+[component_container_isolated-5] [INFO] [1795806675.652996449] [controller_server]: getting progress checker plugins..
+[gazebo-1] [1;32m[Msg] [0m[1;32mServing world SDF generation service on [[0m[1;32m/world/default[0m[1;32m/[0m[1;32mgenerate_world_sdf[0m[1;32m][0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mServing world names on [[0m[1;32m/gazebo/worlds[0m[1;32m][0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mResource path add service on [[0m[1;32m/gazebo/resource_paths/add[0m[1;32m].[0m[1;32m[0m
+[component_container_isolated-5] [INFO] [1795806675.653167659] [controller_server]: getting goal checker plugins..
+[gazebo-1] [1;32m[Msg] [0m[1;32mResource path get service on [[0m[1;32m/gazebo/resource_paths/get[0m[1;32m].[0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mResource path resolve service on [[0m[1;32m/gazebo/resource_paths/resolve[0m[1;32m].[0m[1;32m[0m
+[component_container_isolated-5] [INFO] [1795806675.653311598] [controller_server]: Controller frequency set to 5.0000Hz
+[component_container_isolated-5] [INFO] [1795806675.653337648] [local_costmap.local_costmap]: Configuring
+[gazebo-1] [1;32m[Msg] [0m[1;32mResource paths published on [[0m[1;32m/gazebo/resource_paths[0m[1;32m].[0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mServer control service on [[0m[1;32m/server_control[0m[1;32m].[0m[1;32m[0m
+[component_container_isolated-5] [INFO] [1795806675.656107258] [local_costmap.local_costmap]: Using plugin "obstacle_layer"
+[component_container_isolated-5] [INFO] [1795806675.658166011] [local_costmap.local_costmap]: Subscribed to Topics: scan
+[component_container_isolated-5] [INFO] [1795806675.672334841] [local_costmap.local_costmap]: Initialized plugin "obstacle_layer"
+[component_container_isolated-5] [INFO] [1795806675.672349991] [local_costmap.local_costmap]: Using plugin "inflation_layer"
+[component_container_isolated-5] [INFO] [1795806675.672810749] [local_costmap.local_costmap]: Initialized plugin "inflation_layer"
+[component_container_isolated-5] [INFO] [1795806675.681262139] [controller_server]: Created progress_checker : progress_checker of type nav2_controller::SimpleProgressChecker
+[component_container_isolated-5] [INFO] [1795806675.681437949] [controller_server]: Controller Server has progress_checker  progress checkers available.
+[component_container_isolated-5] [INFO] [1795806675.681808567] [controller_server]: Created goal checker : goal_checker of type nav2_controller::SimpleGoalChecker
+[component_container_isolated-5] [INFO] [1795806675.682085306] [controller_server]: Controller Server has goal_checker  goal checkers available.
+[component_container_isolated-5] [INFO] [1795806675.682672394] [controller_server]: Created controller : FollowPath of type nav2_regulated_pure_pursuit_controller::RegulatedPurePursuitController
+[component_container_isolated-5] [INFO] [1795806675.686198822] [controller_server]: Controller Server has FollowPath  controllers available.
+[component_container_isolated-5] [INFO] [1795806675.690464667] [lifecycle_manager_navigation]: [34m[1mConfiguring smoother_server[0m[0m
+[component_container_isolated-5] [INFO] [1795806675.690540076] [smoother_server]: Configuring smoother server
+[component_container_isolated-5] [INFO] [1795806675.693644915] [smoother_server]: Created smoother : simple_smoother of type nav2_smoother::SimpleSmoother
+[component_container_isolated-5] [INFO] [1795806675.694097214] [smoother_server]: Smoother Server has simple_smoother  smoothers available.
+[component_container_isolated-5] [INFO] [1795806675.696923714] [lifecycle_manager_navigation]: [34m[1mConfiguring planner_server[0m[0m
+[component_container_isolated-5] [INFO] [1795806675.696982013] [planner_server]: Configuring
+[component_container_isolated-5] [INFO] [1795806675.697005533] [global_costmap.global_costmap]: Configuring
+[component_container_isolated-5] [INFO] [1795806675.699922093] [global_costmap.global_costmap]: Using plugin "static_layer"
+[component_container_isolated-5] [INFO] [1795806675.700553371] [global_costmap.global_costmap]: Subscribing to the map topic (/map) with transient local durability
+[component_container_isolated-5] [INFO] [1795806675.700915610] [global_costmap.global_costmap]: Initialized plugin "static_layer"
+[component_container_isolated-5] [INFO] [1795806675.700926620] [global_costmap.global_costmap]: Using plugin "obstacle_layer"
+[component_container_isolated-5] [INFO] [1795806675.701302798] [global_costmap.global_costmap]: Subscribed to Topics: scan
+[component_container_isolated-5] [INFO] [1795806675.702991212] [global_costmap.global_costmap]: Initialized plugin "obstacle_layer"
+[component_container_isolated-5] [INFO] [1795806675.703001072] [global_costmap.global_costmap]: Using plugin "inflation_layer"
+[component_container_isolated-5] [INFO] [1795806675.703313951] [global_costmap.global_costmap]: Initialized plugin "inflation_layer"
+[component_container_isolated-5] [INFO] [1795806675.714841590] [planner_server]: Created global planner plugin GridBased of type nav2_navfn_planner::NavfnPlanner
+[component_container_isolated-5] [INFO] [1795806675.714868260] [planner_server]: Configuring plugin GridBased of type NavfnPlanner
+[component_container_isolated-5] [INFO] [1795806675.715308089] [planner_server]: Planner Server has GridBased  planners available.
+[component_container_isolated-5] [INFO] [1795806675.721733406] [lifecycle_manager_navigation]: [34m[1mConfiguring route_server[0m[0m
+[component_container_isolated-5] [INFO] [1795806675.721822015] [route_server]: Configuring
+[component_container_isolated-5] [INFO] [1795806675.735604957] [route_server]: Created GraphFileLoader GeoJsonGraphFileLoader of type nav2_route::GeoJsonGraphFileLoader
+[component_container_isolated-5] [INFO] [1795806675.735626987] [route_server]: Configuring geojson graph file loader
+[component_container_isolated-5] [INFO] [1795806675.735632067] [route_server]: No graph file provided to load yet.
+[component_container_isolated-5] [INFO] [1795806675.738455936] [route_server]: Created edge cost function plugin DistanceScorer of type nav2_route::DistanceScorer
+[component_container_isolated-5] [INFO] [1795806675.738473066] [route_server]: Configuring distance scorer.
+[component_container_isolated-5] [INFO] [1795806675.738739026] [route_server]: Created edge cost function plugin DynamicEdgesScorer of type nav2_route::DynamicEdgesScorer
+[component_container_isolated-5] [INFO] [1795806675.738749925] [route_server]: Configuring adjust edges scorer.
+[component_container_isolated-5] [INFO] [1795806675.741977364] [route_server]: Created route operation AdjustSpeedLimit of type nav2_route::AdjustSpeedLimit
+[component_container_isolated-5] [INFO] [1795806675.741992294] [route_server]: Configuring Adjust speed limit operation.
+[component_container_isolated-5] [INFO] [1795806675.742567592] [route_server]: Created route operation ReroutingService of type nav2_route::ReroutingService
+[component_container_isolated-5] [INFO] [1795806675.742625062] [route_server]: Configuring Rerouting service operation.
+[component_container_isolated-5] [INFO] [1795806675.744043237] [lifecycle_manager_navigation]: [34m[1mConfiguring behavior_server[0m[0m
+[component_container_isolated-5] [INFO] [1795806675.744106516] [behavior_server]: Configuring
+[component_container_isolated-5] [INFO] [1795806675.745816751] [behavior_server]: Creating behavior plugin spin of type nav2_behaviors::Spin
+[component_container_isolated-5] [INFO] [1795806675.746686737] [behavior_server]: Creating behavior plugin backup of type nav2_behaviors::BackUp
+[component_container_isolated-5] [INFO] [1795806675.747427425] [behavior_server]: Creating behavior plugin drive_on_heading of type nav2_behaviors::DriveOnHeading
+[component_container_isolated-5] [INFO] [1795806675.748270422] [behavior_server]: Creating behavior plugin wait of type nav2_behaviors::Wait
+[component_container_isolated-5] [INFO] [1795806675.749024449] [behavior_server]: Creating behavior plugin assisted_teleop of type nav2_behaviors::AssistedTeleop
+[component_container_isolated-5] [INFO] [1795806675.751473841] [behavior_server]: Configuring spin
+[component_container_isolated-5] [INFO] [1795806675.755082248] [behavior_server]: Configuring backup
+[component_container_isolated-5] [INFO] [1795806675.758135797] [behavior_server]: Configuring drive_on_heading
+[component_container_isolated-5] [INFO] [1795806675.761195926] [behavior_server]: Configuring wait
+[component_container_isolated-5] [INFO] [1795806675.764097476] [behavior_server]: Configuring assisted_teleop
+[component_container_isolated-5] [INFO] [1795806675.768355451] [lifecycle_manager_navigation]: [34m[1mConfiguring velocity_smoother[0m[0m
+[component_container_isolated-5] [INFO] [1795806675.768442950] [velocity_smoother]: Configuring velocity smoother
+[component_container_isolated-5] [INFO] [1795806675.770941252] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 99 X 98 at 0.050000 m/pix
+[component_container_isolated-5] [INFO] [1795806675.770955262] [lifecycle_manager_navigation]: [34m[1mConfiguring collision_monitor[0m[0m
+[component_container_isolated-5] [INFO] [1795806675.771063561] [collision_monitor]: Configuring
+[component_container_isolated-5] [INFO] [1795806675.773641142] [collision_monitor]: [scan]: Creating Scan
+[component_container_isolated-5] [INFO] [1795806675.774425969] [collision_monitor]: [PolygonStop]: Creating Polygon
+[component_container_isolated-5] [INFO] [1795806675.774436249] [collision_monitor]: [PolygonStop]: Creating Circle
+[component_container_isolated-5] [INFO] [1795806675.775977004] [collision_monitor]: [PolygonSlow]: Creating Polygon
+[component_container_isolated-5] [INFO] [1795806675.777222759] [collision_monitor]: [FootprintApproach]: Creating Polygon
+[component_container_isolated-5] [INFO] [1795806675.777315769] [collision_monitor]: [FootprintApproach]: Polygon points are not defined. Using dynamic subscription instead.
+[component_container_isolated-5] [INFO] [1795806675.778073016] [collision_monitor]: [FootprintApproach]: Making footprint subscriber on /local_costmap/published_footprint topic
+[component_container_isolated-5] [INFO] [1795806675.781653213] [lifecycle_manager_navigation]: [34m[1mConfiguring bt_navigator[0m[0m
+[component_container_isolated-5] [INFO] [1795806675.781866513] [bt_navigator]: Configuring
+[component_container_isolated-5] [INFO] [1795806675.784062135] [bt_navigator]: Creating navigator id navigate_to_pose of type nav2_bt_navigator::NavigateToPoseNavigator
+[component_container_isolated-5] [WARN] [1795806675.786013338] [bt_navigator]: Error_code parameters were not set. Using default values of: follow_path_error_code compute_path_error_code
+[component_container_isolated-5] Make sure these match your BT and there are not other sources of error codes youreported to your application
+[component_container_isolated-5] [INFO] [1795806675.832252394] [bt_navigator]: Creating navigator id navigate_through_poses of type nav2_bt_navigator::NavigateThroughPosesNavigator
+[component_container_isolated-5] [INFO] [1795806675.849284294] [lifecycle_manager_navigation]: [34m[1mConfiguring waypoint_follower[0m[0m
+[component_container_isolated-5] [INFO] [1795806675.849346714] [waypoint_follower]: Configuring
+[component_container_isolated-5] [INFO] [1795806675.861017212] [waypoint_follower]: Created waypoint_task_executor : wait_at_waypoint of type nav2_waypoint_follower::WaitAtWaypoint
+[component_container_isolated-5] [INFO] [1795806675.861577331] [lifecycle_manager_navigation]: [34m[1mConfiguring docking_server[0m[0m
+[component_container_isolated-5] [INFO] [1795806675.861661220] [docking_server]: Configuring docking_server
+[component_container_isolated-5] [INFO] [1795806675.861693790] [docking_server]: Controller frequency set to 50.0000Hz
+[component_container_isolated-5] [INFO] [1795806675.874957103] [docking_server]: Created charging dock plugin nova_carter_dock of type opennav_docking::SimpleChargingDock
+[component_container_isolated-5] [INFO] [1795806675.878580980] [docking_server]: Loading docks from parameter file.
+[component_container_isolated-5] [INFO] [1795806675.879799986] [docking_server]: Docking Server has 1 dock types and 3 dock instances available.
+[component_container_isolated-5] [INFO] [1795806675.881019082] [lifecycle_manager_navigation]: [34m[1mActivating controller_server[0m[0m
+[component_container_isolated-5] [INFO] [1795806675.881098571] [controller_server]: Activating
+[component_container_isolated-5] [INFO] [1795806675.881117451] [local_costmap.local_costmap]: Activating
+[component_container_isolated-5] [INFO] [1795806675.881122391] [local_costmap.local_costmap]: Checking transform
+[component_container_isolated-5] [INFO] [1795806675.881142651] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[parameter_bridge-2] [INFO] [1795806675.881746739] [ros_gz_bridge]: Creating GZ->ROS Bridge: [clock (gz.msgs.Clock) -> clock (rosgraph_msgs/msg/Clock)] (Lazy 0)
+[parameter_bridge-2] [INFO] [1795806675.883272563] [ros_gz_bridge]: Creating GZ->ROS Bridge: [joint_states (gz.msgs.Model) -> joint_states (sensor_msgs/msg/JointState)] (Lazy 0)
+[parameter_bridge-2] [INFO] [1795806675.886015354] [ros_gz_bridge]: Creating GZ->ROS Bridge: [imu (gz.msgs.IMU) -> imu (sensor_msgs/msg/Imu)] (Lazy 0)
+[parameter_bridge-2] [INFO] [1795806675.886939250] [ros_gz_bridge]: Creating GZ->ROS Bridge: [odom (gz.msgs.Odometry) -> odom (nav_msgs/msg/Odometry)] (Lazy 0)
+[parameter_bridge-2] [INFO] [1795806675.888371025] [ros_gz_bridge]: Creating GZ->ROS Bridge: [odom_wheel (gz.msgs.Odometry) -> odom_wheel (nav_msgs/msg/Odometry)] (Lazy 0)
+[parameter_bridge-2] [INFO] [1795806675.889093503] [ros_gz_bridge]: Creating GZ->ROS Bridge: [odom_truth (gz.msgs.Odometry) -> odom_truth (nav_msgs/msg/Odometry)] (Lazy 0)
+[parameter_bridge-2] [INFO] [1795806675.889494411] [ros_gz_bridge]: Creating GZ->ROS Bridge: [tf (gz.msgs.Pose_V) -> tf (tf2_msgs/msg/TFMessage)] (Lazy 0)
+[parameter_bridge-2] [INFO] [1795806675.891074586] [ros_gz_bridge]: Creating ROS->GZ Bridge: [cmd_vel (geometry_msgs/msg/Twist) -> cmd_vel (gz.msgs.Twist)] (Lazy 0)
+[parameter_bridge-2] [INFO] [1795806675.891941963] [ros_gz_bridge]: Creating GZ->ROS Bridge: [scan (gz.msgs.LaserScan) -> scan (sensor_msgs/msg/LaserScan)] (Lazy 0)
+[parameter_bridge-2] [INFO] [1795806675.892465841] [ros_gz_bridge]: Creating GZ->ROS Bridge: [/world/default/model/oomwoo_one/link/base_footprint/sensor/bumper_left/contact (gz.msgs.Contacts) -> bumper_left/contact (ros_gz_interfaces/msg/Contacts)] (Lazy 0)
+[parameter_bridge-2] [INFO] [1795806675.893976196] [ros_gz_bridge]: Creating GZ->ROS Bridge: [/world/default/model/oomwoo_one/link/base_footprint/sensor/bumper_right/contact (gz.msgs.Contacts) -> bumper_right/contact (ros_gz_interfaces/msg/Contacts)] (Lazy 0)
+[parameter_bridge-2] [INFO] [1795806675.894509074] [ros_gz_bridge]: Creating GZ->ROS Bridge: [range_left (gz.msgs.LaserScan) -> range_left (sensor_msgs/msg/LaserScan)] (Lazy 0)
+[parameter_bridge-2] [INFO] [1795806675.894933082] [ros_gz_bridge]: Creating GZ->ROS Bridge: [range_right (gz.msgs.LaserScan) -> range_right (sensor_msgs/msg/LaserScan)] (Lazy 0)
+[parameter_bridge-2] [INFO] [1795806675.895360570] [ros_gz_bridge]: Creating GZ->ROS Bridge: [tof_front/points (gz.msgs.PointCloudPacked) -> tof_front/points (sensor_msgs/msg/PointCloud2)] (Lazy 0)
+[parameter_bridge-2] [INFO] [1795806675.896136098] [ros_gz_bridge]: Creating GZ->ROS Bridge: [camera/image (gz.msgs.Image) -> camera/image (sensor_msgs/msg/Image)] (Lazy 0)
+[parameter_bridge-2] [INFO] [1795806675.896603376] [ros_gz_bridge]: Creating GZ->ROS Bridge: [camera/camera_info (gz.msgs.CameraInfo) -> camera/camera_info (sensor_msgs/msg/CameraInfo)] (Lazy 0)
+[create-4] [INFO] [1795806675.909447391] [ros_gz_sim]: Waiting messages on topic [robot_description].
+[component_container_isolated-5] [INFO] [1795806676.381196580] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[component_container_isolated-5] [INFO] [1795806676.513266222] [lifecycle_manager_localization]: Server map_server connected with bond.
+[component_container_isolated-5] [INFO] [1795806676.513303122] [lifecycle_manager_localization]: [34m[1mActivating amcl[0m[0m
+[component_container_isolated-5] [INFO] [1795806676.513553681] [amcl]: Activating
+[component_container_isolated-5] [INFO] [1795806676.513584711] [amcl]: Creating bond (amcl) to lifecycle manager.
+[component_container_isolated-5] [INFO] [1795806676.881191249] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[create-4] [INFO] [1795806676.909549768] [ros_gz_sim]: Waiting messages on topic [robot_description].
+[gazebo-1] [1;32m[Msg] [0m[1;32mFound no publishers on /stats, adding root stats topic[0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mFound no publishers on /clock, adding root clock topic[0m[1;32m[0m
+[gazebo-1] [1;36m[Dbg] [SimulationRunner.cc:627] [0m[1;36mCreating PostUpdate worker threads: [0m[1;36m5[0m[1;36m[0m
+[gazebo-1] [1;36m[Dbg] [SimulationRunner.cc:638] [0m[1;36mCreating postupdate worker thread ([0m[1;36m0[0m[1;36m)[0m[1;36m[0m
+[gazebo-1] [1;36m[Dbg] [SimulationRunner.cc:638] [0m[1;36mCreating postupdate worker thread ([0m[1;36m1[0m[1;36m)[0m[1;36m[0m
+[gazebo-1] [1;36m[Dbg] [SimulationRunner.cc:638] [0m[1;36mCreating postupdate worker thread ([0m[1;36m2[0m[1;36m)[0m[1;36m[0m
+[gazebo-1] [1;36m[Dbg] [SimulationRunner.cc:638] [0m[1;36mCreating postupdate worker thread ([0m[1;36m3[0m[1;36m)[0m[1;36m[0m
+[gazebo-1] [1;36m[Dbg] [SDFFeatures.cc:333] [0m[1;36mMesh construction from an SDF has not been implemented yet for [0m[1;36mdartsim. Use AttachMeshShapeFeature to use mesh shapes.[0m
+[gazebo-1] [1;36m[Dbg] [SDFFeatures.cc:865] [0m[1;36mThe geometry element of collision [[0m[1;36mcollision[0m[1;36m] [0m[1;36mcouldn't be created[0m
+[gazebo-1] [1;36m[Dbg] [SDFFeatures.cc:333] [0m[1;36mMesh construction from an SDF has not been implemented yet for [0m[1;36mdartsim. Use AttachMeshShapeFeature to use mesh shapes.[0m
+[gazebo-1] [1;36m[Dbg] [SDFFeatures.cc:865] [0m[1;36mThe geometry element of collision [[0m[1;36mcollision_0[0m[1;36m] [0m[1;36mcouldn't be created[0m
+[gazebo-1] [1;36m[Dbg] [SDFFeatures.cc:333] [0m[1;36mMesh construction from an SDF has not been implemented yet for [0m[1;36mdartsim. Use AttachMeshShapeFeature to use mesh shapes.[0m
+[gazebo-1] [1;36m[Dbg] [SDFFeatures.cc:865] [0m[1;36mThe geometry element of collision [[0m[1;36mcollision[0m[1;36m] [0m[1;36mcouldn't be created[0m
+[gazebo-1] [1;36m[Dbg] [SDFFeatures.cc:333] [0m[1;36mMesh construction from an SDF has not been implemented yet for [0m[1;36mdartsim. Use AttachMeshShapeFeature to use mesh shapes.[0m
+[gazebo-1] [1;36m[Dbg] [SDFFeatures.cc:865] [0m[1;36mThe geometry element of collision [[0m[1;36mcollision[0m[1;36m] [0m[1;36mcouldn't be created[0m
+[gazebo-1] [1;36m[Dbg] [SDFFeatures.cc:333] [0m[1;36mMesh construction from an SDF has not been implemented yet for [0m[1;36mdartsim. Use AttachMeshShapeFeature to use mesh shapes.[0m
+[gazebo-1] [1;36m[Dbg] [SDFFeatures.cc:865] [0m[1;36mThe geometry element of collision [[0m[1;36mcollision[0m[1;36m] [0m[1;36mcouldn't be created[0m
+[gazebo-1] [1;36m[Dbg] [SDFFeatures.cc:333] [0m[1;36mMesh construction from an SDF has not been implemented yet for [0m[1;36mdartsim. Use AttachMeshShapeFeature to use mesh shapes.[0m
+[gazebo-1] [1;36m[Dbg] [SDFFeatures.cc:865] [0m[1;36mThe geometry element of collision [[0m[1;36mcollision[0m[1;36m] [0m[1;36mcouldn't be created[0m
+[gazebo-1] [1;36m[Dbg] [SDFFeatures.cc:333] [0m[1;36mMesh construction from an SDF has not been implemented yet for [0m[1;36mdartsim. Use AttachMeshShapeFeature to use mesh shapes.[0m
+[gazebo-1] [1;36m[Dbg] [SDFFeatures.cc:865] [0m[1;36mThe geometry element of collision [[0m[1;36mcollision[0m[1;36m] [0m[1;36mcouldn't be created[0m
+[gazebo-1] [1;36m[Dbg] [SDFFeatures.cc:333] [0m[1;36mMesh construction from an SDF has not been implemented yet for [0m[1;36mdartsim. Use AttachMeshShapeFeature to use mesh shapes.[0m
+[gazebo-1] [1;36m[Dbg] [SDFFeatures.cc:865] [0m[1;36mThe geometry element of collision [[0m[1;36mcollision[0m[1;36m] [0m[1;36mcouldn't be created[0m
+[gazebo-1] [1;36m[Dbg] [SDFFeatures.cc:333] [0m[1;36mMesh construction from an SDF has not been implemented yet for [0m[1;36mdartsim. Use AttachMeshShapeFeature to use mesh shapes.[0m
+[gazebo-1] [1;36m[Dbg] [SDFFeatures.cc:865] [0m[1;36mThe geometry element of collision [[0m[1;36mcollision[0m[1;36m] [0m[1;36mcouldn't be created[0m
+[gazebo-1] [1;33m[Wrn] [OBJLoader.cc:91] [0m[1;33mBoth `d` and `Tr` parameters defined for "Chair". Use the value of `d` for dissolve (line 8 in .mtl.)[0m
+[gazebo-1] [1;33m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mServing scene information on [[0m[1;32m/world/default[0m[1;32m/[0m[1;32mscene/info[0m[1;32m][0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mServing graph information on [[0m[1;32m/world/default[0m[1;32m/[0m[1;32mscene/graph[0m[1;32m][0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mServing full state on [[0m[1;32m/world/default[0m[1;32m/[0m[1;32mstate[0m[1;32m][0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mServing full state (async) on [[0m[1;32m/world/default[0m[1;32m/[0m[1;32mstate_async[0m[1;32m][0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mPublishing scene information on [[0m[1;32m/world/default/scene/info[0m[1;32m][0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mPublishing entity deletions on [[0m[1;32m/world/default/scene/deletion[0m[1;32m][0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mPublishing state changes on [[0m[1;32m/world/default/state[0m[1;32m][0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mPublishing pose messages on [[0m[1;32m/world/default[0m[1;32m/[0m[1;32mpose/info[0m[1;32m][0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mPublishing dynamic pose messages on [[0m[1;32m/world/default[0m[1;32m/[0m[1;32mdynamic_pose/info[0m[1;32m][0m[1;32m[0m
+[component_container_isolated-5] [INFO] [1795806677.381192298] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[component_container_isolated-5] [INFO] [1795806677.516341340] [lifecycle_manager_localization]: Server amcl connected with bond.
+[component_container_isolated-5] [INFO] [1795806677.516371700] [lifecycle_manager_localization]: [34m[1mManaged nodes are active[0m[0m
+[component_container_isolated-5] [INFO] [1795806677.516393820] [lifecycle_manager_localization]: [34m[1mCreating bond timer...[0m[0m
+[component_container_isolated-5] [INFO] [1795806677.881192118] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[create-4] [INFO] [1795806677.909658497] [ros_gz_sim]: Waiting messages on topic [robot_description].
+[component_container_isolated-5] [INFO] [1795806678.381192939] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[component_container_isolated-5] [INFO] [1795806678.455193567] [amcl]: initialPoseReceived
+[component_container_isolated-5] [INFO] [1795806678.455261887] [amcl]: Setting pose (1.500000): -2.000 -0.500 0.000
+[initialpose_pub-6] [WARN] [1795806678.474087630] [initialpose_pub]: AMCL not localized after 1.0s; re-seeding /initialpose (1)
+[component_container_isolated-5] [INFO] [1795806678.881193039] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[create-4] [INFO] [1795806678.909794348] [ros_gz_sim]: Waiting messages on topic [robot_description].
+[component_container_isolated-5] [INFO] [1795806678.955176717] [amcl]: initialPoseReceived
+[component_container_isolated-5] [INFO] [1795806678.955219237] [amcl]: Setting pose (2.000000): -2.000 -0.500 0.000
+[component_container_isolated-5] [INFO] [1795806679.381194031] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[component_container_isolated-5] [INFO] [1795806679.455129069] [amcl]: initialPoseReceived
+[component_container_isolated-5] [INFO] [1795806679.455175889] [amcl]: Setting pose (2.500000): -2.000 -0.500 0.000
+[component_container_isolated-5] [INFO] [1795806679.881193572] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[create-4] [INFO] [1795806679.909916671] [ros_gz_sim]: Waiting messages on topic [robot_description].
+[component_container_isolated-5] [INFO] [1795806679.955205391] [amcl]: initialPoseReceived
+[component_container_isolated-5] [INFO] [1795806679.955245400] [amcl]: Setting pose (3.000000): -2.000 -0.500 0.000
+[component_container_isolated-5] [INFO] [1795806680.381191515] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[component_container_isolated-5] [INFO] [1795806680.455133863] [amcl]: initialPoseReceived
+[component_container_isolated-5] [INFO] [1795806680.455180043] [amcl]: Setting pose (3.500000): -2.000 -0.500 0.000
+[component_container_isolated-5] [INFO] [1795806680.881191617] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[create-4] [INFO] [1795806680.910051765] [ros_gz_sim]: Waiting messages on topic [robot_description].
+[component_container_isolated-5] [INFO] [1795806680.955136925] [amcl]: initialPoseReceived
+[component_container_isolated-5] [INFO] [1795806680.955179815] [amcl]: Setting pose (4.000000): -2.000 -0.500 0.000
+[component_container_isolated-5] [INFO] [1795806681.381193070] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[component_container_isolated-5] [INFO] [1795806681.455267258] [amcl]: initialPoseReceived
+[component_container_isolated-5] [INFO] [1795806681.455315498] [amcl]: Setting pose (4.500000): -2.000 -0.500 0.000
+[component_container_isolated-5] [INFO] [1795806681.881192763] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[create-4] [INFO] [1795806681.910174841] [ros_gz_sim]: Waiting messages on topic [robot_description].
+[component_container_isolated-5] [INFO] [1795806681.955123312] [amcl]: initialPoseReceived
+[component_container_isolated-5] [INFO] [1795806681.955165872] [amcl]: Setting pose (5.000000): -2.000 -0.500 0.000
+[component_container_isolated-5] [INFO] [1795806682.381193087] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[component_container_isolated-5] [INFO] [1795806682.455005786] [amcl]: initialPoseReceived
+[component_container_isolated-5] [INFO] [1795806682.455055746] [amcl]: Setting pose (5.500000): -2.000 -0.500 0.000
+[component_container_isolated-5] [INFO] [1795806682.881194061] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[create-4] [INFO] [1795806682.910285508] [ros_gz_sim]: Waiting messages on topic [robot_description].
+[component_container_isolated-5] [INFO] [1795806682.955048760] [amcl]: initialPoseReceived
+[component_container_isolated-5] [INFO] [1795806682.955106520] [amcl]: Setting pose (6.000000): -2.000 -0.500 0.000
+[initialpose_pub-6] [WARN] [1795806682.955491988] [initialpose_pub]: AMCL not localized after 5.5s; re-seeding /initialpose (10)
+[component_container_isolated-5] [INFO] [1795806683.381192166] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[component_container_isolated-5] [INFO] [1795806683.455159845] [amcl]: initialPoseReceived
+[component_container_isolated-5] [INFO] [1795806683.455212984] [amcl]: Setting pose (6.500000): -2.000 -0.500 0.000
+[component_container_isolated-5] [INFO] [1795806683.881193130] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[create-4] [INFO] [1795806683.910416517] [ros_gz_sim]: Waiting messages on topic [robot_description].
+[component_container_isolated-5] [INFO] [1795806683.955169449] [amcl]: initialPoseReceived
+[component_container_isolated-5] [INFO] [1795806683.955218009] [amcl]: Setting pose (7.000000): -2.000 -0.500 0.000
+[component_container_isolated-5] [INFO] [1795806684.381191746] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[component_container_isolated-5] [INFO] [1795806684.454954276] [amcl]: initialPoseReceived
+[component_container_isolated-5] [INFO] [1795806684.455000606] [amcl]: Setting pose (7.500000): -2.000 -0.500 0.000
+[component_container_isolated-5] [INFO] [1795806684.881197152] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[create-4] [INFO] [1795806684.910800767] [ros_gz_sim]: Waiting messages on topic [robot_description].
+[component_container_isolated-5] [INFO] [1795806684.955078741] [amcl]: initialPoseReceived
+[component_container_isolated-5] [INFO] [1795806684.955126441] [amcl]: Setting pose (8.000000): -2.000 -0.500 0.000
+[component_container_isolated-5] [INFO] [1795806685.381193128] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[component_container_isolated-5] [INFO] [1795806685.455212457] [amcl]: initialPoseReceived
+[component_container_isolated-5] [INFO] [1795806685.455255437] [amcl]: Setting pose (8.500000): -2.000 -0.500 0.000
+[component_container_isolated-5] [INFO] [1795806685.881169194] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[create-4] [INFO] [1795806685.911225389] [ros_gz_sim]: Waiting messages on topic [robot_description].
+[component_container_isolated-5] [INFO] [1795806685.955224693] [amcl]: initialPoseReceived
+[component_container_isolated-5] [INFO] [1795806685.955267653] [amcl]: Setting pose (9.000000): -2.000 -0.500 0.000
+[component_container_isolated-5] [INFO] [1795806686.381199061] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[component_container_isolated-5] [INFO] [1795806686.455170731] [amcl]: initialPoseReceived
+[component_container_isolated-5] [INFO] [1795806686.455214871] [amcl]: Setting pose (9.500000): -2.000 -0.500 0.000
+[component_container_isolated-5] [INFO] [1795806686.881194559] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[create-4] [INFO] [1795806686.911332872] [ros_gz_sim]: Waiting messages on topic [robot_description].
+[component_container_isolated-5] [INFO] [1795806686.955099418] [amcl]: initialPoseReceived
+[component_container_isolated-5] [INFO] [1795806686.955146048] [amcl]: Setting pose (10.000000): -2.000 -0.500 0.000
+[component_container_isolated-5] [INFO] [1795806687.381191367] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[component_container_isolated-5] [INFO] [1795806687.455145036] [amcl]: initialPoseReceived
+[component_container_isolated-5] [INFO] [1795806687.455189006] [amcl]: Setting pose (10.500000): -2.000 -0.500 0.000
+[component_container_isolated-5] [INFO] [1795806687.881192675] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[create-4] [INFO] [1795806687.911445899] [ros_gz_sim]: Waiting messages on topic [robot_description].
+[component_container_isolated-5] [INFO] [1795806687.955090085] [amcl]: initialPoseReceived
+[component_container_isolated-5] [INFO] [1795806687.955138785] [amcl]: Setting pose (11.000000): -2.000 -0.500 0.000
+[initialpose_pub-6] [WARN] [1795806687.955486583] [initialpose_pub]: AMCL not localized after 10.5s; re-seeding /initialpose (20)
+[component_container_isolated-5] [INFO] [1795806688.381191634] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[component_container_isolated-5] [INFO] [1795806688.455158923] [amcl]: initialPoseReceived
+[component_container_isolated-5] [INFO] [1795806688.455208873] [amcl]: Setting pose (11.500000): -2.000 -0.500 0.000
+[component_container_isolated-5] [INFO] [1795806688.881192743] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[create-4] [INFO] [1795806688.911562186] [ros_gz_sim]: Waiting messages on topic [robot_description].
+[component_container_isolated-5] [INFO] [1795806688.955103273] [amcl]: initialPoseReceived
+[component_container_isolated-5] [INFO] [1795806688.955148452] [amcl]: Setting pose (12.000000): -2.000 -0.500 0.000
+[component_container_isolated-5] [INFO] [1795806689.381193622] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[component_container_isolated-5] [INFO] [1795806689.455375381] [amcl]: initialPoseReceived
+[component_container_isolated-5] [INFO] [1795806689.455418281] [amcl]: Setting pose (12.500000): -2.000 -0.500 0.000
+[component_container_isolated-5] [INFO] [1795806689.881195462] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[create-4] [INFO] [1795806689.911975424] [ros_gz_sim]: Waiting messages on topic [robot_description].
+[component_container_isolated-5] [INFO] [1795806689.955236912] [amcl]: initialPoseReceived
+[component_container_isolated-5] [INFO] [1795806689.955280482] [amcl]: Setting pose (13.000000): -2.000 -0.500 0.000
+[component_container_isolated-5] [INFO] [1795806690.381194302] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[component_container_isolated-5] [INFO] [1795806690.454988173] [amcl]: initialPoseReceived
+[component_container_isolated-5] [INFO] [1795806690.455035583] [amcl]: Setting pose (13.500000): -2.000 -0.500 0.000
+[component_container_isolated-5] [INFO] [1795806690.881193983] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[create-4] [INFO] [1795806690.912088235] [ros_gz_sim]: Waiting messages on topic [robot_description].
+[component_container_isolated-5] [INFO] [1795806690.955076333] [amcl]: initialPoseReceived
+[component_container_isolated-5] [INFO] [1795806690.955126703] [amcl]: Setting pose (14.000000): -2.000 -0.500 0.000
+[component_container_isolated-5] [INFO] [1795806691.381192834] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[component_container_isolated-5] [INFO] [1795806691.455037855] [amcl]: initialPoseReceived
+[component_container_isolated-5] [INFO] [1795806691.455083365] [amcl]: Setting pose (14.500000): -2.000 -0.500 0.000
+[component_container_isolated-5] [INFO] [1795806691.881193906] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[create-4] [INFO] [1795806691.912207617] [ros_gz_sim]: Waiting messages on topic [robot_description].
+[component_container_isolated-5] [INFO] [1795806691.955188576] [amcl]: initialPoseReceived
+[component_container_isolated-5] [INFO] [1795806691.955232336] [amcl]: Setting pose (15.000000): -2.000 -0.500 0.000
+[component_container_isolated-5] [INFO] [1795806692.381193398] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[component_container_isolated-5] [INFO] [1795806692.454957379] [amcl]: initialPoseReceived
+[component_container_isolated-5] [INFO] [1795806692.455001219] [amcl]: Setting pose (15.500000): -2.000 -0.500 0.000
+[component_container_isolated-5] [INFO] [1795806692.881194710] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[create-4] [INFO] [1795806692.912318731] [ros_gz_sim]: Waiting messages on topic [robot_description].
+[component_container_isolated-5] [INFO] [1795806692.955184640] [amcl]: initialPoseReceived
+[component_container_isolated-5] [INFO] [1795806692.955227530] [amcl]: Setting pose (16.000000): -2.000 -0.500 0.000
+[initialpose_pub-6] [WARN] [1795806692.955626839] [initialpose_pub]: AMCL not localized after 15.5s; re-seeding /initialpose (30)
+[component_container_isolated-5] [INFO] [1795806693.381191863] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[component_container_isolated-5] [INFO] [1795806693.455181033] [amcl]: initialPoseReceived
+[component_container_isolated-5] [INFO] [1795806693.455222563] [amcl]: Setting pose (16.500000): -2.000 -0.500 0.000
+[component_container_isolated-5] [INFO] [1795806693.881191807] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[create-4] [INFO] [1795806693.912432876] [ros_gz_sim]: Waiting messages on topic [robot_description].
+[component_container_isolated-5] [INFO] [1795806693.955099397] [amcl]: initialPoseReceived
+[component_container_isolated-5] [INFO] [1795806693.955141306] [amcl]: Setting pose (17.000000): -2.000 -0.500 0.000
+[component_container_isolated-5] [INFO] [1795806694.381192690] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[component_container_isolated-5] [INFO] [1795806694.455187020] [amcl]: initialPoseReceived
+[component_container_isolated-5] [INFO] [1795806694.455229510] [amcl]: Setting pose (17.500000): -2.000 -0.500 0.000
+[component_container_isolated-5] [INFO] [1795806694.881192224] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[create-4] [INFO] [1795806694.912748013] [ros_gz_sim]: Waiting messages on topic [robot_description].
+[component_container_isolated-5] [INFO] [1795806694.955081224] [amcl]: initialPoseReceived
+[component_container_isolated-5] [INFO] [1795806694.955130214] [amcl]: Setting pose (18.000000): -2.000 -0.500 0.000
+[component_container_isolated-5] [INFO] [1795806695.381193268] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[component_container_isolated-5] [INFO] [1795806695.455003459] [amcl]: initialPoseReceived
+[component_container_isolated-5] [INFO] [1795806695.455050369] [amcl]: Setting pose (18.500000): -2.000 -0.500 0.000
+[component_container_isolated-5] [INFO] [1795806695.881197523] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[create-4] [INFO] [1795806695.913101161] [ros_gz_sim]: Waiting messages on topic [robot_description].
+[component_container_isolated-5] [INFO] [1795806695.955793011] [amcl]: initialPoseReceived
+[component_container_isolated-5] [INFO] [1795806695.956046700] [amcl]: Setting pose (19.001000): -2.000 -0.500 0.000
+[component_container_isolated-5] [INFO] [1795806696.381191408] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[component_container_isolated-5] [INFO] [1795806696.455127469] [amcl]: initialPoseReceived
+[component_container_isolated-5] [INFO] [1795806696.455173089] [amcl]: Setting pose (19.500000): -2.000 -0.500 0.000
+[component_container_isolated-5] [INFO] [1795806696.881192564] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[create-4] [INFO] [1795806696.913216451] [ros_gz_sim]: Waiting messages on topic [robot_description].
+[component_container_isolated-5] [INFO] [1795806696.955857412] [amcl]: initialPoseReceived
+[component_container_isolated-5] [INFO] [1795806696.956316190] [amcl]: Setting pose (20.001000): -2.000 -0.500 0.000
+[component_container_isolated-5] [INFO] [1795806697.381192070] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[component_container_isolated-5] [INFO] [1795806697.454941421] [amcl]: initialPoseReceived
+[component_container_isolated-5] [INFO] [1795806697.454979761] [amcl]: Setting pose (20.500000): -2.000 -0.500 0.000
+[component_container_isolated-5] [INFO] [1795806697.881191016] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[create-4] [INFO] [1795806697.913324783] [ros_gz_sim]: Waiting messages on topic [robot_description].
+[component_container_isolated-5] [INFO] [1795806697.954889778] [amcl]: initialPoseReceived
+[component_container_isolated-5] [INFO] [1795806697.954930498] [amcl]: Setting pose (21.000000): -2.000 -0.500 0.000
+[initialpose_pub-6] [WARN] [1795806697.955239107] [initialpose_pub]: AMCL not localized after 20.5s; re-seeding /initialpose (40)
+[component_container_isolated-5] [INFO] [1795806698.381193683] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[component_container_isolated-5] [INFO] [1795806698.454940934] [amcl]: initialPoseReceived
+[component_container_isolated-5] [INFO] [1795806698.454990114] [amcl]: Setting pose (21.500000): -2.000 -0.500 0.000
+[component_container_isolated-5] [INFO] [1795806698.881193010] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[create-4] [INFO] [1795806698.913437557] [ros_gz_sim]: Waiting messages on topic [robot_description].
+[component_container_isolated-5] [INFO] [1795806698.958026621] [amcl]: initialPoseReceived
+[component_container_isolated-5] [INFO] [1795806698.958066381] [amcl]: Setting pose (22.000000): -2.000 -0.500 0.000
+[component_container_isolated-5] [INFO] [1795806699.381196258] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[component_container_isolated-5] [INFO] [1795806699.457951229] [amcl]: initialPoseReceived
+[component_container_isolated-5] [INFO] [1795806699.458000449] [amcl]: Setting pose (22.500000): -2.000 -0.500 0.000
+[component_container_isolated-5] [INFO] [1795806699.881194216] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[create-4] [INFO] [1795806699.913542152] [ros_gz_sim]: Waiting messages on topic [robot_description].
+[component_container_isolated-5] [INFO] [1795806699.961320725] [amcl]: initialPoseReceived
+[component_container_isolated-5] [INFO] [1795806699.961368785] [amcl]: Setting pose (23.000000): -2.000 -0.500 0.000
+[component_container_isolated-5] [INFO] [1795806700.381199974] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[component_container_isolated-5] [INFO] [1795806700.561176784] [amcl]: initialPoseReceived
+[component_container_isolated-5] [INFO] [1795806700.561222914] [amcl]: Setting pose (23.500000): -2.000 -0.500 0.000
+[component_container_isolated-5] [INFO] [1795806700.881192673] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[create-4] [INFO] [1795806700.913656699] [ros_gz_sim]: Waiting messages on topic [robot_description].
+[component_container_isolated-5] [INFO] [1795806701.060989093] [amcl]: initialPoseReceived
+[component_container_isolated-5] [INFO] [1795806701.061033713] [amcl]: Setting pose (24.000000): -2.000 -0.500 0.000
+[component_container_isolated-5] [INFO] [1795806701.381192322] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[component_container_isolated-5] [INFO] [1795806701.561030433] [amcl]: initialPoseReceived
+[component_container_isolated-5] [INFO] [1795806701.561072432] [amcl]: Setting pose (24.500000): -2.000 -0.500 0.000
+[component_container_isolated-5] [INFO] [1795806701.881193332] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[create-4] [INFO] [1795806701.913829138] [ros_gz_sim]: Waiting messages on topic [robot_description].
+[component_container_isolated-5] [INFO] [1795806702.061247762] [amcl]: initialPoseReceived
+[component_container_isolated-5] [INFO] [1795806702.061291611] [amcl]: Setting pose (25.000000): -2.000 -0.500 0.000
+[component_container_isolated-5] [INFO] [1795806702.381197282] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[component_container_isolated-5] [INFO] [1795806702.561463461] [amcl]: initialPoseReceived
+[component_container_isolated-5] [INFO] [1795806702.561511651] [amcl]: Setting pose (25.500000): -2.000 -0.500 0.000
+[component_container_isolated-5] [INFO] [1795806702.881194932] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[create-4] [INFO] [1795806702.913947008] [ros_gz_sim]: Waiting messages on topic [robot_description].
+[component_container_isolated-5] [INFO] [1795806703.061013793] [amcl]: initialPoseReceived
+[component_container_isolated-5] [INFO] [1795806703.061063803] [amcl]: Setting pose (26.000000): -2.000 -0.500 0.000
+[initialpose_pub-6] [WARN] [1795806703.061793910] [initialpose_pub]: AMCL not localized after 25.5s; re-seeding /initialpose (50)
+[component_container_isolated-5] [INFO] [1795806703.381249873] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[component_container_isolated-5] [INFO] [1795806703.561024224] [amcl]: initialPoseReceived
+[component_container_isolated-5] [INFO] [1795806703.561076824] [amcl]: Setting pose (26.500000): -2.000 -0.500 0.000
+[component_container_isolated-5] [INFO] [1795806703.881195064] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[create-4] [INFO] [1795806703.914309129] [ros_gz_sim]: Waiting messages on topic [robot_description].
+[component_container_isolated-5] [INFO] [1795806704.060998125] [amcl]: initialPoseReceived
+[component_container_isolated-5] [INFO] [1795806704.061045495] [amcl]: Setting pose (27.000000): -2.000 -0.500 0.000
+[component_container_isolated-5] [INFO] [1795806704.381196856] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[component_container_isolated-5] [INFO] [1795806704.561260666] [amcl]: initialPoseReceived
+[component_container_isolated-5] [INFO] [1795806704.561311006] [amcl]: Setting pose (27.500000): -2.000 -0.500 0.000
+[component_container_isolated-5] [INFO] [1795806704.881196048] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[create-4] [INFO] [1795806704.914427322] [ros_gz_sim]: Waiting messages on topic [robot_description].
+[component_container_isolated-5] [INFO] [1795806705.061297228] [amcl]: initialPoseReceived
+[component_container_isolated-5] [INFO] [1795806705.061342748] [amcl]: Setting pose (28.000000): -2.000 -0.500 0.000
+[component_container_isolated-5] [INFO] [1795806705.381193630] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[component_container_isolated-5] [INFO] [1795806705.561004762] [amcl]: initialPoseReceived
+[component_container_isolated-5] [INFO] [1795806705.561056062] [amcl]: Setting pose (28.500000): -2.000 -0.500 0.000
+[component_container_isolated-5] [INFO] [1795806705.881317363] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[create-4] [INFO] [1795806705.914538067] [ros_gz_sim]: Waiting messages on topic [robot_description].
+[component_container_isolated-5] [INFO] [1795806706.060983495] [amcl]: initialPoseReceived
+[component_container_isolated-5] [INFO] [1795806706.061033095] [amcl]: Setting pose (29.000000): -2.000 -0.500 0.000
+[component_container_isolated-5] [INFO] [1795806706.381194526] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[component_container_isolated-5] [INFO] [1795806706.560988198] [amcl]: initialPoseReceived
+[component_container_isolated-5] [INFO] [1795806706.561035908] [amcl]: Setting pose (29.500000): -2.000 -0.500 0.000
+[component_container_isolated-5] [INFO] [1795806706.881195130] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[create-4] [INFO] [1795806706.914674843] [ros_gz_sim]: Waiting messages on topic [robot_description].
+[component_container_isolated-5] [INFO] [1795806707.061011282] [amcl]: initialPoseReceived
+[component_container_isolated-5] [INFO] [1795806707.061057422] [amcl]: Setting pose (30.000000): -2.000 -0.500 0.000
+[component_container_isolated-5] [INFO] [1795806707.381196264] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[component_container_isolated-5] [INFO] [1795806707.560995026] [amcl]: initialPoseReceived
+[component_container_isolated-5] [INFO] [1795806707.561046206] [amcl]: Setting pose (30.500000): -2.000 -0.500 0.000
+[component_container_isolated-5] [INFO] [1795806707.881195938] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[create-4] [INFO] [1795806707.914788241] [ros_gz_sim]: Waiting messages on topic [robot_description].
+[component_container_isolated-5] [INFO] [1795806708.061023111] [amcl]: initialPoseReceived
+[component_container_isolated-5] [INFO] [1795806708.061065720] [amcl]: Setting pose (31.000000): -2.000 -0.500 0.000
+[initialpose_pub-6] [WARN] [1795806708.061734648] [initialpose_pub]: AMCL not localized after 30.5s; re-seeding /initialpose (60)
+[component_container_isolated-5] [INFO] [1795806708.381195673] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[component_container_isolated-5] [INFO] [1795806708.561044116] [amcl]: initialPoseReceived
+[component_container_isolated-5] [INFO] [1795806708.561528844] [amcl]: Setting pose (31.500000): -2.000 -0.500 0.000
+[component_container_isolated-5] [INFO] [1795806708.881193078] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[create-4] [INFO] [1795806708.914903211] [ros_gz_sim]: Waiting messages on topic [robot_description].
+[component_container_isolated-5] [INFO] [1795806709.061021201] [amcl]: initialPoseReceived
+[component_container_isolated-5] [INFO] [1795806709.061069241] [amcl]: Setting pose (32.000000): -2.000 -0.500 0.000
+[component_container_isolated-5] [INFO] [1795806709.381194834] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[component_container_isolated-5] [INFO] [1795806709.560994157] [amcl]: initialPoseReceived
+[component_container_isolated-5] [INFO] [1795806709.561044947] [amcl]: Setting pose (32.500000): -2.000 -0.500 0.000
+[component_container_isolated-5] [INFO] [1795806709.881286349] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[create-4] [INFO] [1795806709.915018302] [ros_gz_sim]: Waiting messages on topic [robot_description].
+[component_container_isolated-5] [INFO] [1795806710.060994843] [amcl]: initialPoseReceived
+[component_container_isolated-5] [INFO] [1795806710.061044832] [amcl]: Setting pose (33.000000): -2.000 -0.500 0.000
+[component_container_isolated-5] [INFO] [1795806710.381195516] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[component_container_isolated-5] [INFO] [1795806710.561627327] [amcl]: initialPoseReceived
+[component_container_isolated-5] [INFO] [1795806710.561676907] [amcl]: Setting pose (33.500000): -2.000 -0.500 0.000
+[component_container_isolated-5] [INFO] [1795806710.881200523] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[create-4] [INFO] [1795806710.915464523] [ros_gz_sim]: Waiting messages on topic [robot_description].
+[component_container_isolated-5] [INFO] [1795806711.061563524] [amcl]: initialPoseReceived
+[component_container_isolated-5] [INFO] [1795806711.061611484] [amcl]: Setting pose (34.000000): -2.000 -0.500 0.000
+[component_container_isolated-5] [INFO] [1795806711.381195390] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[component_container_isolated-5] [INFO] [1795806711.561365242] [amcl]: initialPoseReceived
+[component_container_isolated-5] [INFO] [1795806711.561416062] [amcl]: Setting pose (34.500000): -2.000 -0.500 0.000
+[component_container_isolated-5] [INFO] [1795806711.881195247] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[create-4] [INFO] [1795806711.915575018] [ros_gz_sim]: Waiting messages on topic [robot_description].
+[component_container_isolated-5] [INFO] [1795806712.061012641] [amcl]: initialPoseReceived
+[component_container_isolated-5] [INFO] [1795806712.061057641] [amcl]: Setting pose (35.000000): -2.000 -0.500 0.000
+[component_container_isolated-5] [INFO] [1795806712.381195835] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[component_container_isolated-5] [INFO] [1795806712.561052039] [amcl]: initialPoseReceived
+[component_container_isolated-5] [INFO] [1795806712.561369838] [amcl]: Setting pose (35.500000): -2.000 -0.500 0.000
+[component_container_isolated-5] [INFO] [1795806712.881196194] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[create-4] [INFO] [1795806712.915903873] [ros_gz_sim]: Waiting messages on topic [robot_description].
+[component_container_isolated-5] [INFO] [1795806713.061021177] [amcl]: initialPoseReceived
+[initialpose_pub-6] [WARN] [1795806713.061546335] [initialpose_pub]: AMCL not localized after 35.5s; re-seeding /initialpose (70)
+[component_container_isolated-5] [INFO] [1795806713.061648225] [amcl]: Setting pose (36.000000): -2.000 -0.500 0.000
+[component_container_isolated-5] [INFO] [1795806713.381200383] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[component_container_isolated-5] [INFO] [1795806713.561009087] [amcl]: initialPoseReceived
+[component_container_isolated-5] [INFO] [1795806713.561058336] [amcl]: Setting pose (36.500000): -2.000 -0.500 0.000
+[component_container_isolated-5] [INFO] [1795806713.881216592] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[create-4] [INFO] [1795806713.916013480] [ros_gz_sim]: Waiting messages on topic [robot_description].
+[component_container_isolated-5] [INFO] [1795806714.061040295] [amcl]: initialPoseReceived
+[component_container_isolated-5] [INFO] [1795806714.061089265] [amcl]: Setting pose (37.000000): -2.000 -0.500 0.000
+[component_container_isolated-5] [INFO] [1795806714.381195881] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[component_container_isolated-5] [INFO] [1795806714.561358754] [amcl]: initialPoseReceived
+[component_container_isolated-5] [INFO] [1795806714.561408504] [amcl]: Setting pose (37.500000): -2.000 -0.500 0.000
+[component_container_isolated-5] [INFO] [1795806714.881376090] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[create-4] [INFO] [1795806714.916127049] [ros_gz_sim]: Waiting messages on topic [robot_description].
+[component_container_isolated-5] [INFO] [1795806715.061005815] [amcl]: initialPoseReceived
+[component_container_isolated-5] [INFO] [1795806715.061055685] [amcl]: Setting pose (38.000000): -2.000 -0.500 0.000
+[component_container_isolated-5] [INFO] [1795806715.381194191] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[component_container_isolated-5] [INFO] [1795806715.561003906] [amcl]: initialPoseReceived
+[component_container_isolated-5] [INFO] [1795806715.561050986] [amcl]: Setting pose (38.500000): -2.000 -0.500 0.000
+[component_container_isolated-5] [INFO] [1795806715.881194822] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[create-4] [INFO] [1795806715.916243890] [ros_gz_sim]: Waiting messages on topic [robot_description].
+[component_container_isolated-5] [INFO] [1795806716.061503055] [amcl]: initialPoseReceived
+[component_container_isolated-5] [INFO] [1795806716.061552004] [amcl]: Setting pose (39.000000): -2.000 -0.500 0.000
+[component_container_isolated-5] [INFO] [1795806716.381231623] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[component_container_isolated-5] [INFO] [1795806716.561528556] [amcl]: initialPoseReceived
+[component_container_isolated-5] [INFO] [1795806716.561576106] [amcl]: Setting pose (39.500000): -2.000 -0.500 0.000
+[component_container_isolated-5] [INFO] [1795806716.881209354] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[create-4] [INFO] [1795806716.916349972] [ros_gz_sim]: Waiting messages on topic [robot_description].
+[component_container_isolated-5] [INFO] [1795806717.061228558] [amcl]: initialPoseReceived
+[component_container_isolated-5] [INFO] [1795806717.061632817] [amcl]: Setting pose (40.000000): -2.000 -0.500 0.000
+[component_container_isolated-5] [INFO] [1795806717.381193226] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[component_container_isolated-5] [INFO] [1795806717.561315810] [amcl]: initialPoseReceived
+[component_container_isolated-5] [INFO] [1795806717.561365130] [amcl]: Setting pose (40.500000): -2.000 -0.500 0.000
+[component_container_isolated-5] [INFO] [1795806717.881201868] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[create-4] [INFO] [1795806717.916457526] [ros_gz_sim]: Waiting messages on topic [robot_description].
+[component_container_isolated-5] [INFO] [1795806718.061138153] [amcl]: initialPoseReceived
+[component_container_isolated-5] [INFO] [1795806718.061186733] [amcl]: Setting pose (41.000000): -2.000 -0.500 0.000
+[initialpose_pub-6] [WARN] [1795806718.062233619] [initialpose_pub]: AMCL not localized after 40.5s; re-seeding /initialpose (80)
+[component_container_isolated-5] [INFO] [1795806718.381245711] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[component_container_isolated-5] [INFO] [1795806718.563220109] [amcl]: initialPoseReceived
+[component_container_isolated-5] [INFO] [1795806718.563271169] [amcl]: Setting pose (41.501000): -2.000 -0.500 0.000
+[component_container_isolated-5] [INFO] [1795806718.881197374] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[create-4] [INFO] [1795806718.916565091] [ros_gz_sim]: Waiting messages on topic [robot_description].
+[component_container_isolated-5] [INFO] [1795806719.062371074] [amcl]: initialPoseReceived
+[component_container_isolated-5] [INFO] [1795806719.062418254] [amcl]: Setting pose (42.000000): -2.000 -0.500 0.000
+[component_container_isolated-5] [INFO] [1795806719.381194117] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[component_container_isolated-5] [INFO] [1795806719.562452518] [amcl]: initialPoseReceived
+[component_container_isolated-5] [INFO] [1795806719.562500078] [amcl]: Setting pose (42.500000): -2.000 -0.500 0.000
+[component_container_isolated-5] [INFO] [1795806719.881194171] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[create-4] [INFO] [1795806719.916640148] [ros_gz_sim]: Waiting messages on topic [robot_description].
+[component_container_isolated-5] [INFO] [1795806720.062438432] [amcl]: initialPoseReceived
+[component_container_isolated-5] [INFO] [1795806720.062485422] [amcl]: Setting pose (43.000000): -2.000 -0.500 0.000
+[component_container_isolated-5] [INFO] [1795806720.381195505] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[component_container_isolated-5] [INFO] [1795806720.562352816] [amcl]: initialPoseReceived
+[component_container_isolated-5] [INFO] [1795806720.562398306] [amcl]: Setting pose (43.500000): -2.000 -0.500 0.000
+[component_container_isolated-5] [INFO] [1795806720.881198050] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[create-4] [INFO] [1795806720.916831596] [ros_gz_sim]: Waiting messages on topic [robot_description].
+[component_container_isolated-5] [INFO] [1795806721.062367251] [amcl]: initialPoseReceived
+[component_container_isolated-5] [INFO] [1795806721.062409161] [amcl]: Setting pose (44.000000): -2.000 -0.500 0.000
+[component_container_isolated-5] [INFO] [1795806721.381202305] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[component_container_isolated-5] [INFO] [1795806721.562660425] [amcl]: initialPoseReceived
+[component_container_isolated-5] [INFO] [1795806721.562710685] [amcl]: Setting pose (44.500000): -2.000 -0.500 0.000
+[component_container_isolated-5] [INFO] [1795806721.881194210] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[create-4] [INFO] [1795806721.916944986] [ros_gz_sim]: Waiting messages on topic [robot_description].
+[component_container_isolated-5] [INFO] [1795806722.062365961] [amcl]: initialPoseReceived
+[component_container_isolated-5] [INFO] [1795806722.062415371] [amcl]: Setting pose (45.000000): -2.000 -0.500 0.000
+[component_container_isolated-5] [INFO] [1795806722.381338895] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[component_container_isolated-5] [INFO] [1795806722.562664906] [amcl]: initialPoseReceived
+[component_container_isolated-5] [INFO] [1795806722.562716336] [amcl]: Setting pose (45.500000): -2.000 -0.500 0.000
+[component_container_isolated-5] [INFO] [1795806722.881193682] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[create-4] [INFO] [1795806722.917063897] [ros_gz_sim]: Waiting messages on topic [robot_description].
+[component_container_isolated-5] [INFO] [1795806723.062376694] [amcl]: initialPoseReceived
+[component_container_isolated-5] [INFO] [1795806723.062425513] [amcl]: Setting pose (46.000000): -2.000 -0.500 0.000
+[initialpose_pub-6] [WARN] [1795806723.062906762] [initialpose_pub]: AMCL not localized after 45.5s; re-seeding /initialpose (90)
+[component_container_isolated-5] [INFO] [1795806723.381193788] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[component_container_isolated-5] [INFO] [1795806723.562936288] [amcl]: initialPoseReceived
+[component_container_isolated-5] [INFO] [1795806723.562985408] [amcl]: Setting pose (46.500000): -2.000 -0.500 0.000
+[component_container_isolated-5] [INFO] [1795806723.881194705] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[create-4] [INFO] [1795806723.917392839] [ros_gz_sim]: Waiting messages on topic [robot_description].
+[component_container_isolated-5] [INFO] [1795806724.062458927] [amcl]: initialPoseReceived
+[component_container_isolated-5] [INFO] [1795806724.062507276] [amcl]: Setting pose (47.000000): -2.000 -0.500 0.000
+[component_container_isolated-5] [INFO] [1795806724.381229702] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[component_container_isolated-5] [INFO] [1795806724.562520704] [amcl]: initialPoseReceived
+[component_container_isolated-5] [INFO] [1795806724.562568484] [amcl]: Setting pose (47.500000): -2.000 -0.500 0.000
+[component_container_isolated-5] [INFO] [1795806724.881194370] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[create-4] [INFO] [1795806724.917526264] [ros_gz_sim]: Waiting messages on topic [robot_description].
+[component_container_isolated-5] [INFO] [1795806725.062491772] [amcl]: initialPoseReceived
+[component_container_isolated-5] [INFO] [1795806725.062534462] [amcl]: Setting pose (48.000000): -2.000 -0.500 0.000
+[component_container_isolated-5] [INFO] [1795806725.381194908] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[component_container_isolated-5] [INFO] [1795806725.562350170] [amcl]: initialPoseReceived
+[component_container_isolated-5] [INFO] [1795806725.562397290] [amcl]: Setting pose (48.500000): -2.000 -0.500 0.000
+[component_container_isolated-5] [INFO] [1795806725.881196056] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[create-4] [INFO] [1795806725.917635120] [ros_gz_sim]: Waiting messages on topic [robot_description].
+[component_container_isolated-5] [INFO] [1795806726.062488838] [amcl]: initialPoseReceived
+[component_container_isolated-5] [INFO] [1795806726.062536028] [amcl]: Setting pose (49.000000): -2.000 -0.500 0.000
+[component_container_isolated-5] [INFO] [1795806726.381195595] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[component_container_isolated-5] [INFO] [1795806726.562376438] [amcl]: initialPoseReceived
+[component_container_isolated-5] [INFO] [1795806726.562442517] [amcl]: Setting pose (49.500000): -2.000 -0.500 0.000
+[component_container_isolated-5] [INFO] [1795806726.881195674] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[create-4] [INFO] [1795806726.917748687] [ros_gz_sim]: Waiting messages on topic [robot_description].
+[component_container_isolated-5] [INFO] [1795806727.062470237] [amcl]: initialPoseReceived
+[component_container_isolated-5] [INFO] [1795806727.062515956] [amcl]: Setting pose (50.000000): -2.000 -0.500 0.000
+[component_container_isolated-5] [INFO] [1795806727.381191544] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[component_container_isolated-5] [INFO] [1795806727.562477496] [amcl]: initialPoseReceived
+[component_container_isolated-5] [INFO] [1795806727.562527006] [amcl]: Setting pose (50.500000): -2.000 -0.500 0.000
+[component_container_isolated-5] [INFO] [1795806727.881192783] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[create-4] [INFO] [1795806727.917902266] [ros_gz_sim]: Waiting messages on topic [robot_description].
+[component_container_isolated-5] [INFO] [1795806728.062418776] [amcl]: initialPoseReceived
+[component_container_isolated-5] [INFO] [1795806728.062468916] [amcl]: Setting pose (51.000000): -2.000 -0.500 0.000
+[initialpose_pub-6] [WARN] [1795806728.062872745] [initialpose_pub]: AMCL not localized after 50.5s; re-seeding /initialpose (100)
+[component_container_isolated-5] [INFO] [1795806728.381192964] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[component_container_isolated-5] [INFO] [1795806728.562642826] [amcl]: initialPoseReceived
+[component_container_isolated-5] [INFO] [1795806728.562686306] [amcl]: Setting pose (51.500000): -2.000 -0.500 0.000
+[component_container_isolated-5] [INFO] [1795806728.881194434] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[create-4] [INFO] [1795806728.918309976] [ros_gz_sim]: Waiting messages on topic [robot_description].
+[component_container_isolated-5] [INFO] [1795806729.062521337] [amcl]: initialPoseReceived
+[component_container_isolated-5] [INFO] [1795806729.062851646] [amcl]: Setting pose (52.000000): -2.000 -0.500 0.000
+[component_container_isolated-5] [INFO] [1795806729.381193035] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[component_container_isolated-5] [INFO] [1795806729.562671948] [amcl]: initialPoseReceived
+[component_container_isolated-5] [INFO] [1795806729.562824787] [amcl]: Setting pose (52.500000): -2.000 -0.500 0.000
+[component_container_isolated-5] [INFO] [1795806729.881195887] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[create-4] [INFO] [1795806729.918423128] [ros_gz_sim]: Waiting messages on topic [robot_description].
+[component_container_isolated-5] [INFO] [1795806730.062304680] [amcl]: initialPoseReceived
+[component_container_isolated-5] [INFO] [1795806730.062457240] [amcl]: Setting pose (53.000000): -2.000 -0.500 0.000
+[component_container_isolated-5] [INFO] [1795806730.381193109] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[component_container_isolated-5] [INFO] [1795806730.562282123] [amcl]: initialPoseReceived
+[component_container_isolated-5] [INFO] [1795806730.562331682] [amcl]: Setting pose (53.500000): -2.000 -0.500 0.000
+[component_container_isolated-5] [INFO] [1795806730.881246380] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[create-4] [INFO] [1795806730.918528181] [ros_gz_sim]: Waiting messages on topic [robot_description].
+[component_container_isolated-5] [INFO] [1795806731.062345084] [amcl]: initialPoseReceived
+[component_container_isolated-5] [INFO] [1795806731.062393584] [amcl]: Setting pose (54.000000): -2.000 -0.500 0.000
+[component_container_isolated-5] [INFO] [1795806731.381194453] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[component_container_isolated-5] [INFO] [1795806731.562412767] [amcl]: initialPoseReceived
+[component_container_isolated-5] [INFO] [1795806731.562460697] [amcl]: Setting pose (54.500000): -2.000 -0.500 0.000
+[component_container_isolated-5] [INFO] [1795806731.881194216] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[create-4] [INFO] [1795806731.918637316] [ros_gz_sim]: Waiting messages on topic [robot_description].
+[component_container_isolated-5] [INFO] [1795806732.062300830] [amcl]: initialPoseReceived
+[component_container_isolated-5] [INFO] [1795806732.062345790] [amcl]: Setting pose (55.000000): -2.000 -0.500 0.000
+[component_container_isolated-5] [INFO] [1795806732.381193989] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[component_container_isolated-5] [INFO] [1795806732.564093238] [amcl]: initialPoseReceived
+[component_container_isolated-5] [INFO] [1795806732.564135958] [amcl]: Setting pose (55.500000): -2.000 -0.500 0.000
+[component_container_isolated-5] [INFO] [1795806732.881195663] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[create-4] [INFO] [1795806732.918791603] [ros_gz_sim]: Waiting messages on topic [robot_description].
+[component_container_isolated-5] [INFO] [1795806733.063583623] [amcl]: initialPoseReceived
+[component_container_isolated-5] [INFO] [1795806733.063625643] [amcl]: Setting pose (56.000000): -2.000 -0.500 0.000
+[initialpose_pub-6] [WARN] [1795806733.064052311] [initialpose_pub]: AMCL not localized after 55.5s; re-seeding /initialpose (110)
+[component_container_isolated-5] [INFO] [1795806733.381195517] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[component_container_isolated-5] [INFO] [1795806733.563541348] [amcl]: initialPoseReceived
+[component_container_isolated-5] [INFO] [1795806733.563586307] [amcl]: Setting pose (56.500000): -2.000 -0.500 0.000
+[component_container_isolated-5] [INFO] [1795806733.881195521] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[create-4] [INFO] [1795806733.918915011] [ros_gz_sim]: Waiting messages on topic [robot_description].
+[component_container_isolated-5] [INFO] [1795806734.063601452] [amcl]: initialPoseReceived
+[component_container_isolated-5] [INFO] [1795806734.063649052] [amcl]: Setting pose (57.000000): -2.000 -0.500 0.000
+[component_container_isolated-5] [INFO] [1795806734.381193046] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[component_container_isolated-5] [INFO] [1795806734.563600237] [amcl]: initialPoseReceived
+[component_container_isolated-5] [INFO] [1795806734.563648677] [amcl]: Setting pose (57.500000): -2.000 -0.500 0.000
+[component_container_isolated-5] [INFO] [1795806734.881194811] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[create-4] [INFO] [1795806734.919024211] [ros_gz_sim]: Waiting messages on topic [robot_description].
+[component_container_isolated-5] [INFO] [1795806735.063611412] [amcl]: initialPoseReceived
+[component_container_isolated-5] [INFO] [1795806735.063654922] [amcl]: Setting pose (58.000000): -2.000 -0.500 0.000
+[component_container_isolated-5] [INFO] [1795806735.381194007] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[component_container_isolated-5] [INFO] [1795806735.563602108] [amcl]: initialPoseReceived
+[component_container_isolated-5] [INFO] [1795806735.563648008] [amcl]: Setting pose (58.500000): -2.000 -0.500 0.000
+[component_container_isolated-5] [INFO] [1795806735.881193672] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[create-4] [INFO] [1795806735.919126302] [ros_gz_sim]: Waiting messages on topic [robot_description].
+[component_container_isolated-5] [INFO] [1795806736.063654003] [amcl]: initialPoseReceived
+[component_container_isolated-5] [INFO] [1795806736.063699033] [amcl]: Setting pose (59.000000): -2.000 -0.500 0.000
+[component_container_isolated-5] [INFO] [1795806736.381194659] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[component_container_isolated-5] [INFO] [1795806736.563972679] [amcl]: initialPoseReceived
+[component_container_isolated-5] [INFO] [1795806736.564031919] [amcl]: Setting pose (59.500000): -2.000 -0.500 0.000
+[component_container_isolated-5] [INFO] [1795806736.881195236] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[create-4] [INFO] [1795806736.919237384] [ros_gz_sim]: Waiting messages on topic [robot_description].
+[component_container_isolated-5] [INFO] [1795806737.063608757] [amcl]: initialPoseReceived
+[component_container_isolated-5] [INFO] [1795806737.063654157] [amcl]: Setting pose (60.000000): -2.000 -0.500 0.000
+[component_container_isolated-5] [INFO] [1795806737.381197493] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[component_container_isolated-5] [ERROR] [1795806737.381242823] [local_costmap.local_costmap]: Failed to activate local_costmap because transform from base_link to odom did not become available before timeout
+[component_container_isolated-5] [ERROR] [1795806737.382195669] [lifecycle_manager_navigation]: Failed to change state for node: controller_server
+[component_container_isolated-5] [ERROR] [1795806737.382220999] [lifecycle_manager_navigation]: Failed to bring up all requested nodes. Aborting bringup.
+[initialpose_pub-6] [ERROR] [1795806737.563863933] [initialpose_pub]: AMCL not localized after 60.0s (no /amcl_pose) — releasing navigation anyway; check that amcl is up and receiving /scan
+[INFO] [initialpose_pub-6]: process has finished cleanly [pid 26178]
+[create-4] [INFO] [1795806737.919352559] [ros_gz_sim]: Waiting messages on topic [robot_description].
+[create-4] [INFO] [1795806738.919464384] [ros_gz_sim]: Waiting messages on topic [robot_description].
+[create-4] [INFO] [1795806739.919570921] [ros_gz_sim]: Waiting messages on topic [robot_description].
+[create-4] [INFO] [1795806740.919678070] [ros_gz_sim]: Waiting messages on topic [robot_description].
+[create-4] [INFO] [1795806741.919781560] [ros_gz_sim]: Waiting messages on topic [robot_description].
+[create-4] [INFO] [1795806742.919902821] [ros_gz_sim]: Waiting messages on topic [robot_description].
+[create-4] [INFO] [1795806743.920019444] [ros_gz_sim]: Waiting messages on topic [robot_description].
+[create-4] [INFO] [1795806744.920166038] [ros_gz_sim]: Waiting messages on topic [robot_description].
+[create-4] [INFO] [1795806745.920274675] [ros_gz_sim]: Waiting messages on topic [robot_description].
+[create-4] [INFO] [1795806746.920440232] [ros_gz_sim]: Waiting messages on topic [robot_description].
+[create-4] [INFO] [1795806747.920548641] [ros_gz_sim]: Waiting messages on topic [robot_description].
+[create-4] [INFO] [1795806748.920654111] [ros_gz_sim]: Waiting messages on topic [robot_description].
+[create-4] [INFO] [1795806749.920758363] [ros_gz_sim]: Waiting messages on topic [robot_description].
+[create-4] [INFO] [1795806750.920862986] [ros_gz_sim]: Waiting messages on topic [robot_description].
+[create-4] [INFO] [1795806751.920972811] [ros_gz_sim]: Waiting messages on topic [robot_description].
+[create-4] [INFO] [1795806752.921091047] [ros_gz_sim]: Waiting messages on topic [robot_description].
+[create-4] [INFO] [1795806753.921209205] [ros_gz_sim]: Waiting messages on topic [robot_description].
+[create-4] [INFO] [1795806754.921334303] [ros_gz_sim]: Waiting messages on topic [robot_description].
+[create-4] [INFO] [1795806755.921620503] [ros_gz_sim]: Waiting messages on topic [robot_description].
+[create-4] [INFO] [1795806756.921729375] [ros_gz_sim]: Waiting messages on topic [robot_description].
+[create-4] [INFO] [1795806757.921830128] [ros_gz_sim]: Waiting messages on topic [robot_description].
+[create-4] [INFO] [1795806758.921929893] [ros_gz_sim]: Waiting messages on topic [robot_description].
+[create-4] [INFO] [1795806759.922029839] [ros_gz_sim]: Waiting messages on topic [robot_description].
+[create-4] [INFO] [1795806760.922130127] [ros_gz_sim]: Waiting messages on topic [robot_description].
+[create-4] [INFO] [1795806761.922346556] [ros_gz_sim]: Waiting messages on topic [robot_description].
+[create-4] [INFO] [1795806762.922441647] [ros_gz_sim]: Waiting messages on topic [robot_description].
+[create-4] [INFO] [1795806763.922543608] [ros_gz_sim]: Waiting messages on topic [robot_description].
+[create-4] [INFO] [1795806764.922648432] [ros_gz_sim]: Waiting messages on topic [robot_description].
+[create-4] [INFO] [1795806765.922750007] [ros_gz_sim]: Waiting messages on topic [robot_description].
+[create-4] [INFO] [1795806766.922851193] [ros_gz_sim]: Waiting messages on topic [robot_description].
+[create-4] [INFO] [1795806767.922954800] [ros_gz_sim]: Waiting messages on topic [robot_description].
+[create-4] [INFO] [1795806768.923055289] [ros_gz_sim]: Waiting messages on topic [robot_description].
+[create-4] [INFO] [1795806769.923162419] [ros_gz_sim]: Waiting messages on topic [robot_description].
+[create-4] [INFO] [1795806770.923273831] [ros_gz_sim]: Waiting messages on topic [robot_description].
+[create-4] [INFO] [1795806771.923384614] [ros_gz_sim]: Waiting messages on topic [robot_description].
+[create-4] [INFO] [1795806772.923492749] [ros_gz_sim]: Waiting messages on topic [robot_description].
+[create-4] [INFO] [1795806773.923595795] [ros_gz_sim]: Waiting messages on topic [robot_description].
+[create-4] [INFO] [1795806774.923695592] [ros_gz_sim]: Waiting messages on topic [robot_description].
+[create-4] [INFO] [1795806775.923795521] [ros_gz_sim]: Waiting messages on topic [robot_description].
+[create-4] [INFO] [1795806776.923898961] [ros_gz_sim]: Waiting messages on topic [robot_description].
+[create-4] [INFO] [1795806777.923998373] [ros_gz_sim]: Waiting messages on topic [robot_description].
+[create-4] [INFO] [1795806778.924098136] [ros_gz_sim]: Waiting messages on topic [robot_description].
+[create-4] [INFO] [1795806779.924204590] [ros_gz_sim]: Waiting messages on topic [robot_description].
+[create-4] [INFO] [1795806780.924323475] [ros_gz_sim]: Waiting messages on topic [robot_description].
+[create-4] [INFO] [1795806781.924598062] [ros_gz_sim]: Waiting messages on topic [robot_description].
+[create-4] [INFO] [1795806782.924698840] [ros_gz_sim]: Waiting messages on topic [robot_description].
+[create-4] [INFO] [1795806783.924798790] [ros_gz_sim]: Waiting messages on topic [robot_description].
+[create-4] [INFO] [1795806784.924898101] [ros_gz_sim]: Waiting messages on topic [robot_description].
+[create-4] [INFO] [1795806785.924997093] [ros_gz_sim]: Waiting messages on topic [robot_description].
+[create-4] [INFO] [1795806786.925101487] [ros_gz_sim]: Waiting messages on topic [robot_description].
+[create-4] [INFO] [1795806787.925228472] [ros_gz_sim]: Waiting messages on topic [robot_description].
+[create-4] [INFO] [1795806788.925454158] [ros_gz_sim]: Waiting messages on topic [robot_description].
+[create-4] [INFO] [1795806789.925561556] [ros_gz_sim]: Waiting messages on topic [robot_description].
+[create-4] [INFO] [1795806790.925664995] [ros_gz_sim]: Waiting messages on topic [robot_description].
+[create-4] [INFO] [1795806791.925772246] [ros_gz_sim]: Waiting messages on topic [robot_description].
+[create-4] [INFO] [1795806792.925878917] [ros_gz_sim]: Waiting messages on topic [robot_description].
+[create-4] [INFO] [1795806793.925982731] [ros_gz_sim]: Waiting messages on topic [robot_description].
+[create-4] [INFO] [1795806794.926088515] [ros_gz_sim]: Waiting messages on topic [robot_description].
+[create-4] [INFO] [1795806795.926195801] [ros_gz_sim]: Waiting messages on topic [robot_description].
+[create-4] [INFO] [1795806796.926310038] [ros_gz_sim]: Waiting messages on topic [robot_description].
+[create-4] [INFO] [1795806797.926415207] [ros_gz_sim]: Waiting messages on topic [robot_description].
+[create-4] [INFO] [1795806798.926533396] [ros_gz_sim]: Waiting messages on topic [robot_description].
+[create-4] [INFO] [1795806799.926642188] [ros_gz_sim]: Waiting messages on topic [robot_description].
+[create-4] [INFO] [1795806800.926752240] [ros_gz_sim]: Waiting messages on topic [robot_description].
+[create-4] [INFO] [1795806801.926855654] [ros_gz_sim]: Waiting messages on topic [robot_description].
+[create-4] [INFO] [1795806802.926959049] [ros_gz_sim]: Waiting messages on topic [robot_description].
+[create-4] [INFO] [1795806803.927065105] [ros_gz_sim]: Waiting messages on topic [robot_description].
+[create-4] [INFO] [1795806804.927171313] [ros_gz_sim]: Waiting messages on topic [robot_description].
+[create-4] [INFO] [1795806805.927280182] [ros_gz_sim]: Waiting messages on topic [robot_description].
+[create-4] [INFO] [1795806806.927388173] [ros_gz_sim]: Waiting messages on topic [robot_description].
+[create-4] [INFO] [1795806807.927491294] [ros_gz_sim]: Waiting messages on topic [robot_description].
+[create-4] [INFO] [1795806808.927595517] [ros_gz_sim]: Waiting messages on topic [robot_description].
+[create-4] [INFO] [1795806809.927696921] [ros_gz_sim]: Waiting messages on topic [robot_description].
+[create-4] [INFO] [1795806810.927795747] [ros_gz_sim]: Waiting messages on topic [robot_description].
+[create-4] [INFO] [1795806811.927896934] [ros_gz_sim]: Waiting messages on topic [robot_description].
+[create-4] [INFO] [1795806812.927981472] [ros_gz_sim]: Waiting messages on topic [robot_description].
+[create-4] [INFO] [1795806813.928085431] [ros_gz_sim]: Waiting messages on topic [robot_description].
+[create-4] [INFO] [1795806814.928192382] [ros_gz_sim]: Waiting messages on topic [robot_description].
+[create-4] [INFO] [1795806815.928315404] [ros_gz_sim]: Waiting messages on topic [robot_description].
+[create-4] [INFO] [1795806816.928437987] [ros_gz_sim]: Waiting messages on topic [robot_description].
+[create-4] [INFO] [1795806817.928543642] [ros_gz_sim]: Waiting messages on topic [robot_description].
+[create-4] [INFO] [1795806818.928648658] [ros_gz_sim]: Waiting messages on topic [robot_description].
+[create-4] [INFO] [1795806819.928750715] [ros_gz_sim]: Waiting messages on topic [robot_description].
+[create-4] [INFO] [1795806820.928852663] [ros_gz_sim]: Waiting messages on topic [robot_description].
+[create-4] [INFO] [1795806821.928954673] [ros_gz_sim]: Waiting messages on topic [robot_description].
+[create-4] [INFO] [1795806822.929058873] [ros_gz_sim]: Waiting messages on topic [robot_description].
+[create-4] [INFO] [1795806823.929164325] [ros_gz_sim]: Waiting messages on topic [robot_description].
+[create-4] [INFO] [1795806824.929275719] [ros_gz_sim]: Waiting messages on topic [robot_description].
+[create-4] [INFO] [1795806825.929384103] [ros_gz_sim]: Waiting messages on topic [robot_description].
+[create-4] [INFO] [1795806826.929500009] [ros_gz_sim]: Waiting messages on topic [robot_description].
+[create-4] [INFO] [1795806827.929606497] [ros_gz_sim]: Waiting messages on topic [robot_description].
+[create-4] [INFO] [1795806828.929711875] [ros_gz_sim]: Waiting messages on topic [robot_description].
+[create-4] [INFO] [1795806829.929817484] [ros_gz_sim]: Waiting messages on topic [robot_description].
+[create-4] [INFO] [1795806830.929921856] [ros_gz_sim]: Waiting messages on topic [robot_description].
+[create-4] [INFO] [1795806831.930025127] [ros_gz_sim]: Waiting messages on topic [robot_description].
+[create-4] [INFO] [1795806832.930126491] [ros_gz_sim]: Waiting messages on topic [robot_description].
+[create-4] [INFO] [1795806833.930248036] [ros_gz_sim]: Waiting messages on topic [robot_description].
+[create-4] [INFO] [1795806834.930374891] [ros_gz_sim]: Waiting messages on topic [robot_description].
+[create-4] [INFO] [1795806835.930445589] [ros_gz_sim]: Waiting messages on topic [robot_description].
+[create-4] [INFO] [1795806836.930555057] [ros_gz_sim]: Waiting messages on topic [robot_description].
+[create-4] [INFO] [1795806837.930655416] [ros_gz_sim]: Waiting messages on topic [robot_description].
+[create-4] [INFO] [1795806838.930756517] [ros_gz_sim]: Waiting messages on topic [robot_description].
+[create-4] [INFO] [1795806839.930861739] [ros_gz_sim]: Waiting messages on topic [robot_description].
+[create-4] [INFO] [1795806840.930963452] [ros_gz_sim]: Waiting messages on topic [robot_description].
+[create-4] [INFO] [1795806841.931064137] [ros_gz_sim]: Waiting messages on topic [robot_description].
+[create-4] [INFO] [1795806842.931166082] [ros_gz_sim]: Waiting messages on topic [robot_description].
+[create-4] [INFO] [1795806843.931352369] [ros_gz_sim]: Waiting messages on topic [robot_description].
+[create-4] [INFO] [1795806844.931441247] [ros_gz_sim]: Waiting messages on topic [robot_description].
+[create-4] [INFO] [1795806845.931542816] [ros_gz_sim]: Waiting messages on topic [robot_description].
+[create-4] [INFO] [1795806846.931643197] [ros_gz_sim]: Waiting messages on topic [robot_description].
+[create-4] [INFO] [1795806847.931744338] [ros_gz_sim]: Waiting messages on topic [robot_description].
+[create-4] [INFO] [1795806848.931849061] [ros_gz_sim]: Waiting messages on topic [robot_description].
+[create-4] [INFO] [1795806849.931950596] [ros_gz_sim]: Waiting messages on topic [robot_description].
+[create-4] [INFO] [1795806850.932053561] [ros_gz_sim]: Waiting messages on topic [robot_description].
+[create-4] [INFO] [1795806851.932160597] [ros_gz_sim]: Waiting messages on topic [robot_description].
+[create-4] [INFO] [1795806852.932269825] [ros_gz_sim]: Waiting messages on topic [robot_description].
+[create-4] [INFO] [1795806853.932383473] [ros_gz_sim]: Waiting messages on topic [robot_description].
+[create-4] [INFO] [1795806854.932497163] [ros_gz_sim]: Waiting messages on topic [robot_description].
+[create-4] [INFO] [1795806855.932600935] [ros_gz_sim]: Waiting messages on topic [robot_description].
+[create-4] [INFO] [1795806856.932705257] [ros_gz_sim]: Waiting messages on topic [robot_description].
+[create-4] [INFO] [1795806857.932805711] [ros_gz_sim]: Waiting messages on topic [robot_description].
+[create-4] [INFO] [1795806858.932906106] [ros_gz_sim]: Waiting messages on topic [robot_description].
+[create-4] [INFO] [1795806859.933010471] [ros_gz_sim]: Waiting messages on topic [robot_description].
+[create-4] [INFO] [1795806860.933114049] [ros_gz_sim]: Waiting messages on topic [robot_description].
+[create-4] [INFO] [1795806861.933228867] [ros_gz_sim]: Waiting messages on topic [robot_description].
+[create-4] [INFO] [1795806862.933697885] [ros_gz_sim]: Waiting messages on topic [robot_description].
+[create-4] [INFO] [1795806863.933800736] [ros_gz_sim]: Waiting messages on topic [robot_description].
+[create-4] [INFO] [1795806864.933903708] [ros_gz_sim]: Waiting messages on topic [robot_description].
+[create-4] [INFO] [1795806865.934005300] [ros_gz_sim]: Waiting messages on topic [robot_description].
+[create-4] [INFO] [1795806866.934107824] [ros_gz_sim]: Waiting messages on topic [robot_description].
+[create-4] [INFO] [1795806867.934217010] [ros_gz_sim]: Waiting messages on topic [robot_description].
+[create-4] [INFO] [1795806868.934331926] [ros_gz_sim]: Waiting messages on topic [robot_description].
+[create-4] [INFO] [1795806869.934442204] [ros_gz_sim]: Waiting messages on topic [robot_description].
+[create-4] [INFO] [1795806870.934552122] [ros_gz_sim]: Waiting messages on topic [robot_description].
+[create-4] [INFO] [1795806871.934659372] [ros_gz_sim]: Waiting messages on topic [robot_description].
+[create-4] [INFO] [1795806872.934764973] [ros_gz_sim]: Waiting messages on topic [robot_description].
+[create-4] [INFO] [1795806873.934871105] [ros_gz_sim]: Waiting messages on topic [robot_description].
+[create-4] [INFO] [1795806874.934977739] [ros_gz_sim]: Waiting messages on topic [robot_description].
+[create-4] [INFO] [1795806875.935086233] [ros_gz_sim]: Waiting messages on topic [robot_description].
+[create-4] [INFO] [1795806876.935194209] [ros_gz_sim]: Waiting messages on topic [robot_description].
+[create-4] [INFO] [1795806877.935307225] [ros_gz_sim]: Waiting messages on topic [robot_description].
+[create-4] [INFO] [1795806878.935426043] [ros_gz_sim]: Waiting messages on topic [robot_description].
+[create-4] [INFO] [1795806879.935537282] [ros_gz_sim]: Waiting messages on topic [robot_description].
+[create-4] [INFO] [1795806880.935640012] [ros_gz_sim]: Waiting messages on topic [robot_description].
+[create-4] [INFO] [1795806881.935744693] [ros_gz_sim]: Waiting messages on topic [robot_description].
+[create-4] [INFO] [1795806882.935849435] [ros_gz_sim]: Waiting messages on topic [robot_description].
+[create-4] [INFO] [1795806883.935950579] [ros_gz_sim]: Waiting messages on topic [robot_description].
+[create-4] [INFO] [1795806884.936057334] [ros_gz_sim]: Waiting messages on topic [robot_description].
+[create-4] [INFO] [1795806885.936161309] [ros_gz_sim]: Waiting messages on topic [robot_description].
+[create-4] [INFO] [1795806886.936262386] [ros_gz_sim]: Waiting messages on topic [robot_description].
+[create-4] [INFO] [1795806887.936367104] [ros_gz_sim]: Waiting messages on topic [robot_description].
+[create-4] [INFO] [1795806888.936441523] [ros_gz_sim]: Waiting messages on topic [robot_description].
+[create-4] [INFO] [1795806889.936549803] [ros_gz_sim]: Waiting messages on topic [robot_description].
+[create-4] [INFO] [1795806890.936941304] [ros_gz_sim]: Waiting messages on topic [robot_description].
+[create-4] [INFO] [1795806891.937045676] [ros_gz_sim]: Waiting messages on topic [robot_description].
+[create-4] [INFO] [1795806892.937149880] [ros_gz_sim]: Waiting messages on topic [robot_description].
+[create-4] [INFO] [1795806893.937251574] [ros_gz_sim]: Waiting messages on topic [robot_description].
+[create-4] [INFO] [1795806894.937351730] [ros_gz_sim]: Waiting messages on topic [robot_description].
+[create-4] [INFO] [1795806895.937441647] [ros_gz_sim]: Waiting messages on topic [robot_description].
+[create-4] [INFO] [1795806896.937550085] [ros_gz_sim]: Waiting messages on topic [robot_description].
+[create-4] [INFO] [1795806897.937680824] [ros_gz_sim]: Waiting messages on topic [robot_description].
+[create-4] [INFO] [1795806898.937799394] [ros_gz_sim]: Waiting messages on topic [robot_description].
+[create-4] [INFO] [1795806899.937910565] [ros_gz_sim]: Waiting messages on topic [robot_description].
+[create-4] [INFO] [1795806900.938013587] [ros_gz_sim]: Waiting messages on topic [robot_description].
+[create-4] [INFO] [1795806901.938119220] [ros_gz_sim]: Waiting messages on topic [robot_description].
+[create-4] [INFO] [1795806902.938221655] [ros_gz_sim]: Waiting messages on topic [robot_description].
+[create-4] [INFO] [1795806903.938321920] [ros_gz_sim]: Waiting messages on topic [robot_description].
+[create-4] [INFO] [1795806904.938424457] [ros_gz_sim]: Waiting messages on topic [robot_description].
+[create-4] [INFO] [1795806905.938550704] [ros_gz_sim]: Waiting messages on topic [robot_description].
+[create-4] [INFO] [1795806906.938664373] [ros_gz_sim]: Waiting messages on topic [robot_description].
+[create-4] [INFO] [1795806907.938775902] [ros_gz_sim]: Waiting messages on topic [robot_description].
+[create-4] [INFO] [1795806908.938885483] [ros_gz_sim]: Waiting messages on topic [robot_description].
+[create-4] [INFO] [1795806909.939012485] [ros_gz_sim]: Waiting messages on topic [robot_description].
+[create-4] [INFO] [1795806910.939119058] [ros_gz_sim]: Waiting messages on topic [robot_description].
+[create-4] [INFO] [1795806911.939220432] [ros_gz_sim]: Waiting messages on topic [robot_description].
+[create-4] [INFO] [1795806912.939322607] [ros_gz_sim]: Waiting messages on topic [robot_description].
+[create-4] [INFO] [1795806913.939431563] [ros_gz_sim]: Waiting messages on topic [robot_description].
+[create-4] [INFO] [1795806914.939541130] [ros_gz_sim]: Waiting messages on topic [robot_description].
+[WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+[create-4] [INFO] [1795806915.592647727] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[INFO] [topic_heartbeat-12]: sending signal 'SIGINT' to process[topic_heartbeat-12]
+[INFO] [job_roster-11]: sending signal 'SIGINT' to process[job_roster-11]
+[INFO] [mcu_standin_node-10]: sending signal 'SIGINT' to process[mcu_standin_node-10]
+[INFO] [health_monitor_node-9]: sending signal 'SIGINT' to process[health_monitor_node-9]
+[INFO] [ground_truth-8]: sending signal 'SIGINT' to process[ground_truth-8]
+[INFO] [coverage_meter-7]: sending signal 'SIGINT' to process[coverage_meter-7]
+[INFO] [component_container_isolated-5]: sending signal 'SIGINT' to process[component_container_isolated-5]
+[INFO] [create-4]: sending signal 'SIGINT' to process[create-4]
+[INFO] [robot_state_publisher-3]: sending signal 'SIGINT' to process[robot_state_publisher-3]
+[INFO] [parameter_bridge-2]: sending signal 'SIGINT' to process[parameter_bridge-2]
+[INFO] [gazebo-1]: sending signal 'SIGINT' to process[gazebo-1]
+[robot_state_publisher-3] [INFO] [1795806915.592677397] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[parameter_bridge-2] [INFO] [1795806915.592681277] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[gazebo-1] [1;36m[Dbg] [SignalHandler.cc:142] [0m[1;36mReceived signal[[0m[1;36m2[0m[1;36m].[0m
+[gazebo-1] [1;36m[Dbg] [ServerPrivate.cc:122] [0m[1;36mServer received signal[[0m[1;36m2[0m[1;36m][0m
+[gazebo-1] [1;36m[Dbg] [Sensors.cc:565] [0m[1;36mSensorsPrivate::Stop[0m[1;36m[0m
+[gazebo-1] [1;36m[Dbg] [Sensors.cc:391] [0m[1;36mRendering Thread initialized[0m[1;36m[0m
+[gazebo-1] [1;36m[Dbg] [Sensors.cc:551] [0m[1;36mSensorsPrivate::RenderThread stopped[0m[1;36m[0m
+[component_container_isolated-5] [INFO] [1795806915.593254255] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[component_container_isolated-5] [INFO] [1795806915.593307935] [map_server]: Running Nav2 LifecycleNode rcl preshutdown (map_server)
+[component_container_isolated-5] [INFO] [1795806915.593349834] [map_server]: Deactivating
+[component_container_isolated-5] [INFO] [1795806915.593363774] [map_server]: Destroying bond (map_server) to lifecycle manager.
+[component_container_isolated-5] [INFO] [1795806915.603542911] [map_server]: Cleaning up
+[component_container_isolated-5] [INFO] [1795806915.603576351] [map_server]: Destroying bond (map_server) to lifecycle manager.
+[component_container_isolated-5] [INFO] [1795806915.603582721] [amcl]: Running Nav2 LifecycleNode rcl preshutdown (amcl)
+[component_container_isolated-5] [INFO] [1795806915.603595091] [amcl]: Deactivating
+[component_container_isolated-5] [INFO] [1795806915.603606231] [amcl]: Destroying bond (amcl) to lifecycle manager.
+[component_container_isolated-5] [INFO] [1795806915.613762579] [amcl]: Cleaning up
+[component_container_isolated-5] [INFO] [1795806915.618265614] [amcl]: Destroying bond (amcl) to lifecycle manager.
+[component_container_isolated-5] [INFO] [1795806915.618291644] [controller_server]: Running Nav2 LifecycleNode rcl preshutdown (controller_server)
+[component_container_isolated-5] [INFO] [1795806915.618305524] [controller_server]: Cleaning up
+[component_container_isolated-5] [INFO] [1795806915.618314724] [controller_server]: Cleaning up controller: FollowPath of type regulated_pure_pursuit_controller::RegulatedPurePursuitController
+[component_container_isolated-5] [INFO] [1795806915.618356654] [local_costmap.local_costmap]: Cleaning up
+[component_container_isolated-5] [INFO] [1795806915.644761889] [controller_server]: Destroying bond (controller_server) to lifecycle manager.
+[component_container_isolated-5] [INFO] [1795806915.644790168] [lifecycle_manager_localization]: Running Nav2 LifecycleManager rcl preshutdown (lifecycle_manager_localization)
+[component_container_isolated-5] [INFO] [1795806915.644817878] [lifecycle_manager_localization]: [34m[1mTerminating bond timer...[0m[0m
+[component_container_isolated-5] [INFO] [1795806915.668745961] [smoother_server]: Running Nav2 LifecycleNode rcl preshutdown (smoother_server)
+[component_container_isolated-5] [INFO] [1795806915.668790381] [smoother_server]: Cleaning up
+[component_container_isolated-5] [INFO] [1795806915.673923815] [smoother_server]: Destroying bond (smoother_server) to lifecycle manager.
+[component_container_isolated-5] [INFO] [1795806915.673936015] [planner_server]: Running Nav2 LifecycleNode rcl preshutdown (planner_server)
+[component_container_isolated-5] [INFO] [1795806915.673947345] [planner_server]: Cleaning up
+[component_container_isolated-5] [INFO] [1795806915.681433911] [global_costmap.global_costmap]: Cleaning up
+[component_container_isolated-5] [INFO] [1795806915.684452091] [planner_server]: Cleaning up plugin GridBased of type NavfnPlanner
+[component_container_isolated-5] [INFO] [1795806915.684600370] [planner_server]: Destroying plugin GridBased of type NavfnPlanner
+[create-4] [ERROR] [1795806915.594828970] [ros_gz_sim]: Failed to get XML from topic [robot_description].
+[gazebo-1] [1;36m[Dbg] [gz.cc:434] [0m[1;36mShutting down gz-sim-server[0m[1;36m[0m
+[gazebo-1] [1;36m[Dbg] [SimulationRunner.cc:654] [0m[1;36mExiting postupdate worker thread ([0m[1;36mExiting postupdate worker thread ([Dbg] [SimulationRunner.cc:654] [0m[1;36mExiting postupdate worker thread ([0m[1;36m0[0m[1;36m0[0m[1;36m[Dbg] [SimulationRunner.cc:654] [0m[1;36mExiting postupdate worker thread ()[0m[1;36m[0m
+[gazebo-1] [1;36mExiting postupdate worker thread ([0m[1;36mExiting postupdate worker thread ([0m[1;36m2[0m[1;36m21[0m[1;36m)[0m[1;36m[0m
+[gazebo-1] [1;36m)[0m[1;36m[0m
+[gazebo-1] [1;36m)[0m[1;36m[0m
+[gazebo-1] [1;36m[Dbg] [Sensors.cc:565] [0m[1;36mSensorsPrivate::Stop[0m[1;36m[0m
+[coverage_meter-7] Traceback (most recent call last):
+[coverage_meter-7]   File "/ros_ws/install/oomwoo_sim_support/lib/oomwoo_sim_support/coverage_meter", line 33, in <module>
+[coverage_meter-7]     sys.exit(load_entry_point('oomwoo-sim-support', 'console_scripts', 'coverage_meter')())
+[coverage_meter-7]              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[coverage_meter-7]   File "/ros_ws/build/oomwoo_sim_support/oomwoo_sim_support/coverage_meter_node.py", line 382, in main
+[coverage_meter-7]     rclpy.spin(node)
+[coverage_meter-7]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/__init__.py", line 247, in spin
+[coverage_meter-7]     executor.spin_once()
+[coverage_meter-7]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/executors.py", line 926, in spin_once
+[coverage_meter-7]     self._spin_once_impl(timeout_sec)
+[coverage_meter-7]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/executors.py", line 918, in _spin_once_impl
+[coverage_meter-7]     raise handler.exception()
+[coverage_meter-7]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/task.py", line 286, in _execute_coroutine_step
+[coverage_meter-7]     result = coro.send(None)
+[coverage_meter-7]              ^^^^^^^^^^^^^^^
+[coverage_meter-7]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/executors.py", line 584, in handler
+[coverage_meter-7]     call_coroutine = take_from_wait_list(entity)
+[coverage_meter-7]                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[coverage_meter-7]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/executors.py", line 470, in _take_subscription
+[coverage_meter-7]     msg_info = sub.handle.take_message(sub.msg_type, sub.raw)
+[coverage_meter-7]                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[coverage_meter-7] RuntimeError: Unable to convert call argument '0' to Python object (#define PYBIND11_DETAILED_ERROR_MESSAGES or compile in debug mode for details)
+[job_roster-11] Traceback (most recent call last):
+[job_roster-11]   File "/ws/install/oomwoo_health_kit/lib/oomwoo_health_kit/job_roster", line 33, in <module>
+[job_roster-11]     sys.exit(load_entry_point('oomwoo-health-kit==0.0.1', 'console_scripts', 'job_roster')())
+[job_roster-11]              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[job_roster-11]   File "/ws/install/oomwoo_health_kit/lib/python3.12/site-packages/oomwoo_health_kit/job_roster_node.py", line 127, in main
+[job_roster-11]     rclpy.spin(node)
+[job_roster-11]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/__init__.py", line 247, in spin
+[job_roster-11]     executor.spin_once()
+[job_roster-11]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/executors.py", line 926, in spin_once
+[job_roster-11]     self._spin_once_impl(timeout_sec)
+[job_roster-11]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/executors.py", line 918, in _spin_once_impl
+[job_roster-11]     raise handler.exception()
+[job_roster-11]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/task.py", line 286, in _execute_coroutine_step
+[job_roster-11]     result = coro.send(None)
+[job_roster-11]              ^^^^^^^^^^^^^^^
+[job_roster-11]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/executors.py", line 584, in handler
+[job_roster-11]     call_coroutine = take_from_wait_list(entity)
+[job_roster-11]                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[job_roster-11]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/executors.py", line 470, in _take_subscription
+[job_roster-11]     msg_info = sub.handle.take_message(sub.msg_type, sub.raw)
+[job_roster-11]                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[job_roster-11] RuntimeError: Unable to convert call argument '0' to Python object (#define PYBIND11_DETAILED_ERROR_MESSAGES or compile in debug mode for details)
+[ground_truth-8] Traceback (most recent call last):
+[ground_truth-8]   File "/ros_ws/install/oomwoo_sim_support/lib/oomwoo_sim_support/ground_truth", line 33, in <module>
+[ground_truth-8]     sys.exit(load_entry_point('oomwoo-sim-support', 'console_scripts', 'ground_truth')())
+[ground_truth-8]              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[ground_truth-8]   File "/ros_ws/build/oomwoo_sim_support/oomwoo_sim_support/ground_truth_node.py", line 151, in main
+[ground_truth-8]     rclpy.spin(node)
+[ground_truth-8]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/__init__.py", line 247, in spin
+[ground_truth-8]     executor.spin_once()
+[ground_truth-8]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/executors.py", line 926, in spin_once
+[ground_truth-8]     self._spin_once_impl(timeout_sec)
+[ground_truth-8]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/executors.py", line 918, in _spin_once_impl
+[ground_truth-8]     raise handler.exception()
+[ground_truth-8]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/task.py", line 286, in _execute_coroutine_step
+[ground_truth-8]     result = coro.send(None)
+[ground_truth-8]              ^^^^^^^^^^^^^^^
+[ground_truth-8]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/executors.py", line 584, in handler
+[ground_truth-8]     call_coroutine = take_from_wait_list(entity)
+[ground_truth-8]                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[ground_truth-8]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/executors.py", line 470, in _take_subscription
+[ground_truth-8]     msg_info = sub.handle.take_message(sub.msg_type, sub.raw)
+[ground_truth-8]                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[ground_truth-8] RuntimeError: Unable to convert call argument '0' to Python object (#define PYBIND11_DETAILED_ERROR_MESSAGES or compile in debug mode for details)
+[parameter_bridge-2] [INFO] [1795806915.693594891] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[ERROR] [robot_state_publisher-3]: process has died [pid 26174, exit code -2, cmd '/opt/ros/jazzy/lib/robot_state_publisher/robot_state_publisher --ros-args -r __node:=robot_state_publisher --params-file /tmp/launch_params_ncmi_i9i'].
+[ERROR] [job_roster-11]: process has died [pid 26185, exit code -2, cmd '/ws/install/oomwoo_health_kit/lib/oomwoo_health_kit/job_roster --ros-args -r __node:=job_roster --params-file /tmp/launch_params_bzsrg3ai'].
+[ERROR] [topic_heartbeat-12]: process has died [pid 26188, exit code -2, cmd '/ws/install/oomwoo_health_kit/lib/oomwoo_health_kit/topic_heartbeat --ros-args -r __node:=topic_heartbeat --params-file /tmp/launch_params__n80sa8c'].
+[ERROR] [mcu_standin_node-10]: process has died [pid 26182, exit code -2, cmd '/ws/install/oomwoo_health_kit/lib/oomwoo_health_kit/mcu_standin_node --ros-args -r __node:=mcu_standin --params-file /tmp/launch_params_hs3b__ih -r cmd_vel_in:=cmd_vel -r cmd_vel:=cmd_vel_gated'].
+[ERROR] [health_monitor_node-9]: process has died [pid 26181, exit code -2, cmd '/ws/install/oomwoo_health_monitor/lib/oomwoo_health_monitor/health_monitor_node --ros-args -r __node:=health_monitor --params-file /tmp/launch_params_d_19jnp1'].
+[ERROR] [create-4]: process has died [pid 26175, exit code -2, cmd '/opt/ros/jazzy/lib/ros_gz_sim/create -name oomwoo_one -topic robot_description -timeout 180 -x -2.0 -y -0.5 -g -allow_renaming false --ros-args'].
+[ERROR] [coverage_meter-7]: process has died [pid 26179, exit code -2, cmd '/ros_ws/install/oomwoo_sim_support/lib/oomwoo_sim_support/coverage_meter --ros-args --params-file /tmp/launch_params_psot_8ks -r map:=/map -r ground_truth/pose:=/ground_truth/pose -r cleaning_active:=/coverage_planner/cleaning_active'].
+[ERROR] [ground_truth-8]: process has died [pid 26180, exit code -2, cmd '/ros_ws/install/oomwoo_sim_support/lib/oomwoo_sim_support/ground_truth --ros-args --params-file /tmp/launch_params_nqpudw4o -r odom:=/odom -r ~/pose:=/ground_truth/pose'].
+[ERROR] [gazebo-1]: process has died [pid 26172, exit code -2, cmd 'ruby /opt/ros/jazzy/opt/gz_tools_vendor/bin/gz sim -s -r --headless-rendering -v 4 /ros_ws/install/oomwoo_gazebo/share/oomwoo_gazebo/worlds/living_room.world --force-version 8'].
+[INFO] [launch]: process[gazebo-1] was required: shutting down launched system
+[ERROR] [launch]: Caught exception in launch (see debug for traceback): Cannot shutdown a ROS adapter that is not running
+[component_container_isolated-5] [INFO] [1795806915.704048458] [planner_server]: Destroying bond (planner_server) to lifecycle manager.
+[component_container_isolated-5] [INFO] [1795806915.704066518] [route_server]: Running Nav2 LifecycleNode rcl preshutdown (route_server)
+[component_container_isolated-5] [INFO] [1795806915.704077558] [route_server]: Cleaning up
+[INFO] [parameter_bridge-2]: process has finished cleanly [pid 26173]
+[component_container_isolated-5] [INFO] [1795806915.713220328] [route_server]: Destroying bond (route_server) to lifecycle manager.
+[component_container_isolated-5] [INFO] [1795806915.713232428] [behavior_server]: Running Nav2 LifecycleNode rcl preshutdown (behavior_server)
+[component_container_isolated-5] [INFO] [1795806915.713242808] [behavior_server]: Cleaning up
+[component_container_isolated-5] [INFO] [1795806915.714499464] [behavior_server]: Destroying bond (behavior_server) to lifecycle manager.
+[component_container_isolated-5] [INFO] [1795806915.714513324] [bt_navigator]: Running Nav2 LifecycleNode rcl preshutdown (bt_navigator)
+[component_container_isolated-5] [INFO] [1795806915.714529384] [bt_navigator]: Cleaning up
+[component_container_isolated-5] [INFO] [1795806915.727903471] [bt_navigator]: Completed Cleaning up
+[component_container_isolated-5] [INFO] [1795806915.727916751] [bt_navigator]: Destroying bond (bt_navigator) to lifecycle manager.
+[component_container_isolated-5] [INFO] [1795806915.727921101] [waypoint_follower]: Running Nav2 LifecycleNode rcl preshutdown (waypoint_follower)
+[component_container_isolated-5] [INFO] [1795806915.727929211] [waypoint_follower]: Cleaning up
+[component_container_isolated-5] [INFO] [1795806915.731251090] [waypoint_follower]: Destroying bond (waypoint_follower) to lifecycle manager.
+[component_container_isolated-5] [INFO] [1795806915.731260020] [velocity_smoother]: Running Nav2 LifecycleNode rcl preshutdown (velocity_smoother)
+[component_container_isolated-5] [INFO] [1795806915.731269730] [velocity_smoother]: Cleaning up
+[component_container_isolated-5] [INFO] [1795806915.731277100] [velocity_smoother]: Destroying bond (velocity_smoother) to lifecycle manager.
+[component_container_isolated-5] [INFO] [1795806915.731280220] [collision_monitor]: Running Nav2 LifecycleNode rcl preshutdown (collision_monitor)
+[component_container_isolated-5] [INFO] [1795806915.731287740] [collision_monitor]: Cleaning up
+[component_container_isolated-5] [INFO] [1795806915.731295780] [collision_monitor]: [PolygonStop]: Destroying Circle
+[component_container_isolated-5] [INFO] [1795806915.731315000] [collision_monitor]: [PolygonStop]: Destroying Polygon
+[component_container_isolated-5] [INFO] [1795806915.731319470] [collision_monitor]: [PolygonSlow]: Destroying Polygon
+[component_container_isolated-5] [INFO] [1795806915.731323060] [collision_monitor]: [FootprintApproach]: Destroying Polygon
+[component_container_isolated-5] [INFO] [1795806915.731326700] [collision_monitor]: [scan]: Destroying Scan
+[component_container_isolated-5] [INFO] [1795806915.732361396] [collision_monitor]: Destroying bond (collision_monitor) to lifecycle manager.
+[component_container_isolated-5] [INFO] [1795806915.732371216] [docking_server]: Running Nav2 LifecycleNode rcl preshutdown (docking_server)
+[component_container_isolated-5] [INFO] [1795806915.732380836] [docking_server]: Cleaning up docking_server
+[component_container_isolated-5] [INFO] [1795806915.738932205] [docking_server]: Destroying bond (docking_server) to lifecycle manager.
+[component_container_isolated-5] [INFO] [1795806915.738943705] [lifecycle_manager_navigation]: Running Nav2 LifecycleManager rcl preshutdown (lifecycle_manager_navigation)
+[component_container_isolated-5] Magick: abort due to signal 11 (SIGSEGV) "Segmentation Fault"...
+[ERROR] [component_container_isolated-5]: process has died [pid 26177, exit code -6, cmd '/opt/ros/jazzy/lib/rclcpp_components/component_container_isolated --ros-args --log-level info --ros-args -r __node:=nav2_container --params-file /tmp/launch_params_d9u_kphz --params-file /tmp/launch_params_vm_44ut3 -r /tf:=tf -r /tf_static:=tf_static'].

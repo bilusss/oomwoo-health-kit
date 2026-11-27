@@ -1,0 +1,106 @@
+== soak, by task (summarize.py --by-task)
+coverage_reactive_inode  default   sessions 1 (invalid 0)  sim_h 0.19  active_h 0.14  distance 0.07 km  soft_stops 12 {'detection': 12}, 12 while active = 84.6 per active h, 0 while idle (0-0.5 s after a harness gz action: 0, other: 12)  hb_gaps>0.2s 12  uncommanded 788
+   host load (1-min avg of the host, sampled every 10 s): median of session medians 5.9, max 18.8 of 12 logical cores
+   soft stops by blamed component(s): {'drive_supervision': 12}; by phase: {'en route': 12}
+   goals/attempts: {'coverage_run_cut_by_session_end': 1}
+   actions started: {'navigate_to_pose.started': 25, 'spin.started': 4, 'wait.started': 3}
+coverage_reactive_inode_tick20 default   sessions 10 (invalid 0)  sim_h 1.67  active_h 1.24  distance 0.73 km  soft_stops 14 {'unknown': 3, 'delivery_gap': 1, 'detection': 10}, 14 while active = 11.3 per active h, 0 while idle (0-0.5 s after a harness gz action: 0, other: 14)  hb_gaps>0.2s 11  uncommanded 73
+   host load (1-min avg of the host, sampled every 10 s): median of session medians 28.4, max 35.3 of 12 logical cores
+   soft stops by blamed component(s): {'(no aggregator episode)': 4, 'drive_supervision': 10}; by phase: {'en route': 14}
+   goals/attempts: {'coverage_run_cut_by_session_end': 10}
+   actions started: {'navigate_to_pose.started': 258, 'spin.started': 35, 'wait.started': 17, 'backup.started': 1}
+coverage_reactive_inode_win default   sessions 10 (invalid 0)  sim_h 1.67  active_h 1.28  distance 0.69 km  soft_stops 29 {'detection': 23, 'unknown': 6}, 29 while active = 22.7 per active h, 0 while idle (0-0.5 s after a harness gz action: 0, other: 29)  hb_gaps>0.2s 23  uncommanded 7769
+   host load (1-min avg of the host, sampled every 10 s): median of session medians 28.5, max 35.1 of 12 logical cores
+   soft stops by blamed component(s): {'drive_supervision': 23, '(no aggregator episode)': 6}; by phase: {'en route': 29}
+   goals/attempts: {'coverage_run_cut_by_session_end': 10}
+   actions started: {'navigate_to_pose.started': 289, 'spin.started': 85, 'wait.started': 66, 'backup.started': 3}
+
+== fault trials (summarize_faults.py)
+task / fault / profile | valid n | exposed | detected (any time) | detected within hold | gated zero s min/med/max | standstill s | distance m | rotation deg | not stopped at end | blamed | resumed | host load median/max (1-min avg) | aggregator first fault s min/med/max
+coverage_reactive_inode_tick20 / sigkill_coverage_fast / default | 10 | 10 | 10 | 10 | 0.51/0.54/0.60 | 0.69/0.73/0.79 | 0.18/0.21/0.24 | 0.80/2.20/6.40 | 0 | {'coverage_planner': 10, 'drive_supervision': 10} | 0 | 20.9/26.8 | 0.40/0.42/0.49
+coverage_reactive_inode_tick20 / sigstop_coverage_fast / default | 5 | 5 | 5 | 5 | 0.51/0.53/0.55 | 0.70/0.72/0.74 | 0.20/0.21/0.22 | 0.80/1.60/2.80 | 0 | {'coverage_planner': 5, 'drive_supervision': 5} | 5 | 19.9/22.7 | 0.41/0.42/0.44
+coverage_reactive_inode_win / sigkill_coverage_fast / default | 10 | 10 | 10 | 10 | 0.68/0.75/0.86 | 0.86/0.94/1.05 | 0.26/0.29/0.33 | 0.50/4.90/14.90 | 0 | {'coverage_planner': 10, 'drive_supervision': 10} | 0 | 20.8/26.2 | 0.57/0.64/0.75
+coverage_reactive_inode_win / sigstop_coverage_fast / default | 5 | 5 | 5 | 5 | 0.66/0.77/0.90 | 0.85/0.95/1.09 | 0.26/0.30/0.34 | 0.60/1.90/14.60 | 0 | {'coverage_planner': 5, 'drive_supervision': 5} | 5 | 19.6/21.9 | 0.56/0.67/0.78
+
+== command gaps / coverage (m10_stats.py)
+results/fullstack/m10/1/m10_trace_A.jsonl
+  session 1: sim 720.5 s (trace RTF 1.0), cmd 8005 (non-zero 7545), nonzero gap sim {'n': 7447, 'p50': 0.06, 'p95': 0.2, 'p99': 0.245, 'max': 1.868}, ratio_end 0.91544, t90 after first motion 525.5 s
+  session 2: sim 165.0 s (trace RTF 0.995), cmd 3010 (non-zero 2928), nonzero gap sim {'n': 2851, 'p50': 0.05, 'p95': 0.061, 'p99': 0.099, 'max': 0.205}, ratio_end 0.43335, t90 after first motion None s
+  pooled: {'gap_nonzero_sim': {'n': 10298, 'p50': 0.05, 'p95': 0.2, 'p99': 0.201, 'max': 1.868}, 'gap_nonzero_wall': {'n': 10298, 'p50': 0.0508, 'p95': 0.1999, 'p99': 0.2012, 'max': 1.8675}, 'gap_any_sim': {'n': 11012, 'p50': 0.05, 'p95': 0.2, 'p99': 0.201, 'max': 1.868}}
+results/fullstack/m10/1/m10_trace_B.jsonl
+  session 1: sim 617.5 s (trace RTF 0.995), cmd 10516 (non-zero 10153), nonzero gap sim {'n': 9918, 'p50': 0.05, 'p95': 0.061, 'p99': 0.07, 'max': 1.543}, ratio_end 0.91544, t90 after first motion 488.7 s
+  session 2: sim 618.1 s (trace RTF 0.996), cmd 10362 (non-zero 9944), nonzero gap sim {'n': 9679, 'p50': 0.05, 'p95': 0.061, 'p99': 0.07, 'max': 0.974}, ratio_end 0.91581, t90 after first motion 474.8 s
+  session 3: sim 616.1 s (trace RTF 0.996), cmd 10408 (non-zero 10033), nonzero gap sim {'n': 9768, 'p50': 0.05, 'p95': 0.061, 'p99': 0.071, 'max': 1.735}, ratio_end 0.92651, t90 after first motion 472.6 s
+  session 4: sim 617.6 s (trace RTF 0.996), cmd 10793 (non-zero 10235), nonzero gap sim {'n': 9940, 'p50': 0.05, 'p95': 0.061, 'p99': 0.07, 'max': 1.768}, ratio_end 0.91913, t90 after first motion 475.2 s
+  session 5: sim 619.5 s (trace RTF 0.995), cmd 10056 (non-zero 9721), nonzero gap sim {'n': 9474, 'p50': 0.05, 'p95': 0.061, 'p99': 0.072, 'max': 1.889}, ratio_end 0.92338, t90 after first motion 454.0 s
+  session 6: sim 617.0 s (trace RTF 0.995), cmd 10285 (non-zero 9945), nonzero gap sim {'n': 9724, 'p50': 0.05, 'p95': 0.061, 'p99': 0.071, 'max': 1.316}, ratio_end 0.91839, t90 after first motion 467.1 s
+  session 7: sim 618.4 s (trace RTF 0.997), cmd 10686 (non-zero 10271), nonzero gap sim {'n': 10023, 'p50': 0.05, 'p95': 0.061, 'p99': 0.07, 'max': 2.188}, ratio_end 0.92024, t90 after first motion 499.3 s
+  session 8: sim 616.5 s (trace RTF 0.996), cmd 10436 (non-zero 10104), nonzero gap sim {'n': 9871, 'p50': 0.05, 'p95': 0.061, 'p99': 0.07, 'max': 2.414}, ratio_end 0.92171, t90 after first motion 465.8 s
+  session 9: sim 619.2 s (trace RTF 0.995), cmd 10684 (non-zero 10333), nonzero gap sim {'n': 10050, 'p50': 0.05, 'p95': 0.061, 'p99': 0.07, 'max': 2.29}, ratio_end 0.92024, t90 after first motion 486.9 s
+  session 10: sim 616.4 s (trace RTF 0.996), cmd 10894 (non-zero 10451), nonzero gap sim {'n': 10204, 'p50': 0.05, 'p95': 0.061, 'p99': 0.071, 'max': 2.216}, ratio_end 0.92799, t90 after first motion 465.3 s
+  session 11: sim 55.6 s (trace RTF 0.998), cmd 314 (non-zero 298), nonzero gap sim {'n': 281, 'p50': 0.05, 'p95': 0.061, 'p99': 0.061, 'max': 0.068}, ratio_end 0.04801, t90 after first motion None s
+  session 12: sim 66.5 s (trace RTF 0.996), cmd 461 (non-zero 444), nonzero gap sim {'n': 426, 'p50': 0.05, 'p95': 0.061, 'p99': 0.061, 'max': 0.102}, ratio_end 0.05798, t90 after first motion None s
+  session 13: sim 61.6 s (trace RTF 0.997), cmd 327 (non-zero 311), nonzero gap sim {'n': 295, 'p50': 0.05, 'p95': 0.06, 'p99': 0.07, 'max': 0.1}, ratio_end 0.04801, t90 after first motion None s
+  session 14: sim 54.6 s (trace RTF 0.996), cmd 296 (non-zero 280), nonzero gap sim {'n': 263, 'p50': 0.05, 'p95': 0.061, 'p99': 0.069, 'max': 0.071}, ratio_end 0.04321, t90 after first motion None s
+  session 15: sim 52.5 s (trace RTF 0.997), cmd 294 (non-zero 278), nonzero gap sim {'n': 261, 'p50': 0.05, 'p95': 0.06, 'p99': 0.062, 'max': 0.071}, ratio_end 0.04265, t90 after first motion None s
+  session 16: sim 54.5 s (trace RTF 0.997), cmd 326 (non-zero 310), nonzero gap sim {'n': 293, 'p50': 0.05, 'p95': 0.061, 'p99': 0.07, 'max': 0.101}, ratio_end 0.04838, t90 after first motion None s
+  session 17: sim 58.1 s (trace RTF 0.997), cmd 310 (non-zero 294), nonzero gap sim {'n': 277, 'p50': 0.05, 'p95': 0.061, 'p99': 0.061, 'max': 0.062}, ratio_end 0.04579, t90 after first motion None s
+  session 18: sim 54.5 s (trace RTF 0.997), cmd 321 (non-zero 305), nonzero gap sim {'n': 288, 'p50': 0.05, 'p95': 0.061, 'p99': 0.071, 'max': 0.1}, ratio_end 0.04801, t90 after first motion None s
+  session 19: sim 57.6 s (trace RTF 0.997), cmd 328 (non-zero 312), nonzero gap sim {'n': 295, 'p50': 0.05, 'p95': 0.061, 'p99': 0.07, 'max': 0.1}, ratio_end 0.04708, t90 after first motion None s
+  session 20: sim 54.7 s (trace RTF 0.997), cmd 319 (non-zero 303), nonzero gap sim {'n': 286, 'p50': 0.05, 'p95': 0.061, 'p99': 0.071, 'max': 0.1}, ratio_end 0.04801, t90 after first motion None s
+  session 21: sim 62.5 s (trace RTF 0.996), cmd 922 (non-zero 868), nonzero gap sim {'n': 818, 'p50': 0.05, 'p95': 0.061, 'p99': 0.071, 'max': 0.134}, ratio_end 0.12131, t90 after first motion None s
+  session 22: sim 57.2 s (trace RTF 0.995), cmd 812 (non-zero 780), nonzero gap sim {'n': 752, 'p50': 0.05, 'p95': 0.06, 'p99': 0.069, 'max': 0.16}, ratio_end 0.1298, t90 after first motion None s
+  session 23: sim 59.5 s (trace RTF 0.996), cmd 865 (non-zero 816), nonzero gap sim {'n': 769, 'p50': 0.05, 'p95': 0.061, 'p99': 0.086, 'max': 0.152}, ratio_end 0.12371, t90 after first motion None s
+  session 24: sim 60.5 s (trace RTF 0.996), cmd 865 (non-zero 831), nonzero gap sim {'n': 796, 'p50': 0.05, 'p95': 0.061, 'p99': 0.1, 'max': 0.141}, ratio_end 0.12962, t90 after first motion None s
+  session 25: sim 64.4 s (trace RTF 0.996), cmd 832 (non-zero 800), nonzero gap sim {'n': 766, 'p50': 0.05, 'p95': 0.061, 'p99': 0.1, 'max': 0.169}, ratio_end 0.13128, t90 after first motion None s
+  pooled: {'gap_nonzero_sim': {'n': 105517, 'p50': 0.05, 'p95': 0.061, 'p99': 0.07, 'max': 2.414}, 'gap_nonzero_wall': {'n': 105516, 'p50': 0.0501, 'p95': 0.0608, 'p99': 0.0706, 'max': 2.4208}, 'gap_any_sim': {'n': 112672, 'p50': 0.05, 'p95': 0.061, 'p99': 0.07, 'max': 2.918}}
+results/fullstack/m10/2/m10_trace_C.jsonl
+  session 1: sim 616.9 s (trace RTF 0.995), cmd 8556 (non-zero 7862), nonzero gap sim {'n': 7736, 'p50': 0.058, 'p95': 0.2, 'p99': 0.203, 'max': 2.53}, ratio_end 0.89974, t90 after first motion None s
+  session 2: sim 618.1 s (trace RTF 0.996), cmd 7056 (non-zero 6262), nonzero gap sim {'n': 6141, 'p50': 0.059, 'p95': 0.2, 'p99': 0.399, 'max': 2.601}, ratio_end 0.89125, t90 after first motion None s
+  session 3: sim 618.2 s (trace RTF 0.996), cmd 7537 (non-zero 6938), nonzero gap sim {'n': 6830, 'p50': 0.059, 'p95': 0.2, 'p99': 0.399, 'max': 2.6}, ratio_end 0.899, t90 after first motion None s
+  session 4: sim 621.8 s (trace RTF 0.996), cmd 7893 (non-zero 7391), nonzero gap sim {'n': 7297, 'p50': 0.059, 'p95': 0.2, 'p99': 0.399, 'max': 2.6}, ratio_end 0.89549, t90 after first motion None s
+  session 5: sim 617.7 s (trace RTF 0.996), cmd 7096 (non-zero 6673), nonzero gap sim {'n': 6578, 'p50': 0.059, 'p95': 0.2, 'p99': 0.4, 'max': 2.6}, ratio_end 0.92061, t90 after first motion 453.9 s
+  session 6: sim 617.2 s (trace RTF 0.995), cmd 7105 (non-zero 6621), nonzero gap sim {'n': 6526, 'p50': 0.058, 'p95': 0.2, 'p99': 0.399, 'max': 2.409}, ratio_end 0.92928, t90 after first motion 431.4 s
+  session 7: sim 618.7 s (trace RTF 0.996), cmd 7528 (non-zero 7004), nonzero gap sim {'n': 6893, 'p50': 0.059, 'p95': 0.2, 'p99': 0.399, 'max': 2.601}, ratio_end 0.87352, t90 after first motion None s
+  session 8: sim 617.7 s (trace RTF 0.996), cmd 7997 (non-zero 7364), nonzero gap sim {'n': 7248, 'p50': 0.059, 'p95': 0.2, 'p99': 0.226, 'max': 2.6}, ratio_end 0.91377, t90 after first motion 556.3 s
+  session 9: sim 619.3 s (trace RTF 0.996), cmd 7515 (non-zero 7024), nonzero gap sim {'n': 6924, 'p50': 0.059, 'p95': 0.2, 'p99': 0.399, 'max': 1.041}, ratio_end 0.91654, t90 after first motion 501.7 s
+  session 10: sim 617.6 s (trace RTF 0.996), cmd 7971 (non-zero 7449), nonzero gap sim {'n': 7353, 'p50': 0.059, 'p95': 0.2, 'p99': 0.204, 'max': 2.6}, ratio_end 0.91193, t90 after first motion 527.9 s
+  session 11: sim 55.6 s (trace RTF 0.997), cmd 235 (non-zero 219), nonzero gap sim {'n': 213, 'p50': 0.059, 'p95': 0.2, 'p99': 0.202, 'max': 0.401}, ratio_end 0.04911, t90 after first motion None s
+  session 12: sim 55.6 s (trace RTF 0.997), cmd 237 (non-zero 221), nonzero gap sim {'n': 215, 'p50': 0.059, 'p95': 0.2, 'p99': 0.202, 'max': 0.4}, ratio_end 0.05133, t90 after first motion None s
+  session 13: sim 58.4 s (trace RTF 0.996), cmd 240 (non-zero 224), nonzero gap sim {'n': 219, 'p50': 0.059, 'p95': 0.2, 'p99': 0.202, 'max': 0.401}, ratio_end 0.05151, t90 after first motion None s
+  session 14: sim 53.6 s (trace RTF 0.997), cmd 235 (non-zero 218), nonzero gap sim {'n': 213, 'p50': 0.059, 'p95': 0.2, 'p99': 0.202, 'max': 0.401}, ratio_end 0.05133, t90 after first motion None s
+  session 15: sim 55.6 s (trace RTF 0.997), cmd 237 (non-zero 220), nonzero gap sim {'n': 215, 'p50': 0.059, 'p95': 0.2, 'p99': 0.202, 'max': 0.401}, ratio_end 0.05151, t90 after first motion None s
+  session 16: sim 58.6 s (trace RTF 0.997), cmd 232 (non-zero 216), nonzero gap sim {'n': 210, 'p50': 0.05, 'p95': 0.2, 'p99': 0.202, 'max': 0.202}, ratio_end 0.04561, t90 after first motion None s
+  session 17: sim 56.6 s (trace RTF 0.997), cmd 240 (non-zero 224), nonzero gap sim {'n': 218, 'p50': 0.059, 'p95': 0.2, 'p99': 0.201, 'max': 0.202}, ratio_end 0.04561, t90 after first motion None s
+  session 18: sim 58.5 s (trace RTF 0.997), cmd 231 (non-zero 215), nonzero gap sim {'n': 209, 'p50': 0.059, 'p95': 0.2, 'p99': 0.201, 'max': 0.401}, ratio_end 0.04505, t90 after first motion None s
+  session 19: sim 56.5 s (trace RTF 0.997), cmd 240 (non-zero 224), nonzero gap sim {'n': 218, 'p50': 0.059, 'p95': 0.2, 'p99': 0.201, 'max': 0.201}, ratio_end 0.04357, t90 after first motion None s
+  session 20: sim 56.4 s (trace RTF 0.996), cmd 230 (non-zero 214), nonzero gap sim {'n': 209, 'p50': 0.059, 'p95': 0.199, 'p99': 0.201, 'max': 0.203}, ratio_end 0.04561, t90 after first motion None s
+  session 21: sim 60.3 s (trace RTF 0.995), cmd 464 (non-zero 432), nonzero gap sim {'n': 422, 'p50': 0.06, 'p95': 0.201, 'p99': 0.4, 'max': 0.443}, ratio_end 0.13312, t90 after first motion None s
+  session 22: sim 60.3 s (trace RTF 0.995), cmd 464 (non-zero 432), nonzero gap sim {'n': 422, 'p50': 0.06, 'p95': 0.201, 'p99': 0.4, 'max': 0.443}, ratio_end 0.13312, t90 after first motion None s
+  session 23: sim 59.5 s (trace RTF 0.996), cmd 454 (non-zero 422), nonzero gap sim {'n': 411, 'p50': 0.06, 'p95': 0.201, 'p99': 0.4, 'max': 0.45}, ratio_end 0.12482, t90 after first motion None s
+  session 24: sim 59.5 s (trace RTF 0.998), cmd 463 (non-zero 431), nonzero gap sim {'n': 421, 'p50': 0.06, 'p95': 0.201, 'p99': 0.4, 'max': 0.44}, ratio_end 0.13239, t90 after first motion None s
+  session 25: sim 61.1 s (trace RTF 1.0), cmd 434 (non-zero 401), nonzero gap sim {'n': 390, 'p50': 0.06, 'p95': 0.201, 'p99': 0.4, 'max': 0.401}, ratio_end 0.13091, t90 after first motion None s
+  pooled: {'gap_nonzero_sim': {'n': 73731, 'p50': 0.059, 'p95': 0.2, 'p99': 0.399, 'max': 2.601}, 'gap_nonzero_wall': {'n': 73731, 'p50': 0.0595, 'p95': 0.201, 'p99': 0.3996, 'max': 2.6246}, 'gap_any_sim': {'n': 80810, 'p50': 0.058, 'p95': 0.2, 'p99': 0.399, 'max': 2.929}}
+
+== planner CPU (cpu_cores_by_process, per soak session)
+m10_A coverage_reactive_inode valid container 4.886 planner {}
+m10_B_soak coverage_reactive_inode_tick20 valid container 5.135 planner {}
+m10_B_soak coverage_reactive_inode_tick20 valid container 5.09 planner {}
+m10_B_soak coverage_reactive_inode_tick20 valid container 5.092 planner {}
+m10_B_soak coverage_reactive_inode_tick20 valid container 5.111 planner {}
+m10_B_soak coverage_reactive_inode_tick20 valid container 5.165 planner {}
+m10_B_soak coverage_reactive_inode_tick20 valid container 5.15 planner {}
+m10_B_soak coverage_reactive_inode_tick20 valid container 5.095 planner {}
+m10_B_soak coverage_reactive_inode_tick20 valid container 5.103 planner {}
+m10_B_soak coverage_reactive_inode_tick20 valid container 5.098 planner {}
+m10_B_soak coverage_reactive_inode_tick20 valid container 5.097 planner {}
+m10_C_soak coverage_reactive_inode_win valid container 5.073 planner {}
+m10_C_soak coverage_reactive_inode_win valid container 5.085 planner {}
+m10_C_soak coverage_reactive_inode_win valid container 5.099 planner {}
+m10_C_soak coverage_reactive_inode_win valid container 5.094 planner {}
+m10_C_soak coverage_reactive_inode_win valid container 5.071 planner {}
+m10_C_soak coverage_reactive_inode_win valid container 5.078 planner {}
+m10_C_soak coverage_reactive_inode_win valid container 5.09 planner {}
+m10_C_soak coverage_reactive_inode_win valid container 5.095 planner {}
+m10_C_soak coverage_reactive_inode_win valid container 5.091 planner {}
+m10_C_soak coverage_reactive_inode_win valid container 5.079 planner {}
