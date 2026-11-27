@@ -86,7 +86,7 @@ def idle_event(e):
 
 COVERAGE_TASKS = ("coverage", "coverage_reactive", "coverage_reactive_cmd30",   # every task whose workload is "coverage" (test checks tasks.TASKS)
                   "coverage_inode", "coverage_reactive_inode", "coverage_inode_recon", "coverage_reactive_inode_recon",
-                  "coverage_reactive_inode_tick20", "coverage_reactive_inode_win")
+                  "coverage_reactive_inode_tick20", "coverage_reactive_inode_win", "coverage_inode_tick5")
 
 
 def harness_related(soft_wall, action_epochs):

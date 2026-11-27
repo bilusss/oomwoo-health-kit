@@ -5,9 +5,9 @@ cd "$(dirname "${BASH_SOURCE[0]}")/.."
 R=results/fullstack/m10; P=$R/published
 python3 bench/fullstack/collect_m9.py --src $R --out $P
 {
-  echo "== soak, by task (summarize.py --by-task)"; python3 bench/fullstack/summarize.py --by-task $P/soak_m10_*.jsonl
-  echo; echo "== fault trials (summarize_faults.py)"; python3 bench/fullstack/summarize_faults.py $P/faults_m10.jsonl --label=m10_B_faults,m10_C_faults
-  echo; echo "== command gaps / coverage (m10_stats.py)"; python3 bench/fullstack/m10_stats.py $R/1/m10_trace_A.jsonl $R/1/m10_trace_B.jsonl $R/2/m10_trace_C.jsonl
+  echo "== soak, by task (summarize.py --by-task)"; for f in $P/soak_m10_*.jsonl; do echo "-- $(basename $f)"; python3 bench/fullstack/summarize.py --by-task $f; done   # per file: A2 and E share a task name, one call would merge them
+  echo; echo "== fault trials (summarize_faults.py)"; python3 bench/fullstack/summarize_faults.py $P/faults_m10.jsonl --label=m10_A2_faults,m10_B_faults,m10_C_faults,m10_D_faults,m10_E_faults,m10_F_faults,m10_G_faults,m10_H_faults,m10_I_faults
+  echo; echo "== command gaps / coverage (m10_stats.py)"; python3 bench/fullstack/m10_stats.py $(ls $R/*/m10_trace_*.jsonl)
   echo; echo "== planner CPU (cpu_cores_by_process, per soak session)"
   python3 - <<'PY'
 import glob, json

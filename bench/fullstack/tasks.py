@@ -74,6 +74,11 @@ TASKS = {
     "coverage_reactive_inode_tick20": dict(localization="amcl", world="living_room.world", spawn=LIVING_ROOM_SPAWN, job="coverage_support",
                                            workload="coverage", watch="nav_watch_amcl_reactive.yaml", roster="nav_rosters_amcl_reactive_inode.yaml",
                                            nav=True, planner="reactive", inode=("coverage_planner",), planner_params={"tick_hz": 20.0}),
+    # M10j: the nav2 executor with the tick explicitly at the old 5 Hz (the overlay of the PR check defaults tick_hz to 20 Hz;
+    # coverage_inode then runs at 20 Hz)
+    "coverage_inode_tick5": dict(localization="amcl", world="living_room.world", spawn=LIVING_ROOM_SPAWN, job="coverage_support",
+                                 workload="coverage", watch="nav_watch_amcl.yaml", roster="nav_rosters_amcl_inode.yaml", nav=True,
+                                 planner="nav2", inode=("coverage_planner",), planner_params={"tick_hz": 5.0}),
     # M10 (option C): 5 Hz tick, drive_supervision window 0.60 s
     "coverage_reactive_inode_win": dict(localization="amcl", world="living_room.world", spawn=LIVING_ROOM_SPAWN, job="coverage_support",
                                         workload="coverage", watch="nav_watch_amcl_reactive_win60.yaml", roster="nav_rosters_amcl_reactive_inode.yaml",
