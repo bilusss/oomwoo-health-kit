@@ -5,6 +5,7 @@
 #   build            clone xbattlax/health-monitor at OHK_AGG_REF (default b2b9796) and colcon-build it plus this kit into the
 #                    shared volume ohk-sim-ws (one throwaway container ohk-sim-build; the sim containers mount it read-only).
 #   overlay-build    M9: colcon-build oomwoo_health_beat, oomwoo_dock and oomwoo_coverage from a local oomwoo-ros2-tools checkout
+#                    (M11: OHK_OVERLAY_PKGS="..." picks the packages, OHK_OVERLAY_VOL=<name> another volume, also for `up`)
 #                    (OHK_TOOLS_REPO, default ~/projects/oomwoo-ros2-tools; the branch with the in-node heartbeats) into the volume
 #                    ohk-overlay, on top of the image's /ros_ws. Records the checkout's commit in /overlay/.overlay_built.
 #   up N [--gpu]     (re)create N containers from makerspet/oomwoo:jazzy-dev; each has its own network namespace and its own
@@ -26,7 +27,8 @@
 set -euo pipefail
 IMAGE=makerspet/oomwoo:jazzy-dev
 VOL=ohk-sim-ws
-OVL=ohk-overlay
+OVL="${OHK_OVERLAY_VOL:-ohk-overlay}"          # M11: OHK_OVERLAY_VOL=<name> keeps a separate overlay volume
+OVL_PKGS="${OHK_OVERLAY_PKGS:-oomwoo_health_beat oomwoo_dock oomwoo_coverage}"
 TOOLS_REPO="${OHK_TOOLS_REPO:-$HOME/projects/oomwoo-ros2-tools}"
 AGG_URL=https://github.com/xbattlax/health-monitor.git
 AGG_COMMIT="${OHK_AGG_REF:-b2b9796}"
@@ -52,18 +54,22 @@ xrun() {  # exec as host user in container $1: xrun NAME cmd...
 }
 
 overlay_build() {
-  [ -d "$TOOLS_REPO/src/oomwoo_health_beat" ] || { echo "no oomwoo_health_beat in $TOOLS_REPO (OHK_TOOLS_REPO)" >&2; exit 3; }
+  for p in $OVL_PKGS; do
+    [ -d "$TOOLS_REPO/src/$p" ] || { echo "no $p in $TOOLS_REPO (OHK_TOOLS_REPO; OHK_OVERLAY_PKGS=\"$OVL_PKGS\")" >&2; exit 3; }
+  done
   local sha; sha="$(git -C "$TOOLS_REPO" rev-parse HEAD)$(git -C "$TOOLS_REPO" diff --quiet HEAD -- 2>/dev/null || echo -dirty)"
   docker volume create "$OVL" >/dev/null
-  docker run --rm -u 0 -v "$OVL:/overlay" "$IMAGE" chown "$UIDGID" /overlay 2>&1 | grep -v 'Visit https' || true
+  # an EMPTY named volume takes the image's /overlay owner (root) again on every mount: leave a file in it
+  docker run --rm -u 0 -v "$OVL:/overlay" "$IMAGE" bash -c "touch /overlay/.keep && chown $UIDGID /overlay /overlay/.keep" 2>&1 \
+    | grep -v 'Visit https' || true
   docker rm -f ohk-sim-build >/dev/null 2>&1 || true
   docker run --rm --name ohk-sim-build --init -u "$UIDGID" -e HOME=/tmp -e PYTHONDONTWRITEBYTECODE=1 -w /overlay \
     -v "$OVL:/overlay" -v "$TOOLS_REPO:/tools-src:ro" "$IMAGE" bash -c '
       set -e
       source /opt/ros/jazzy/setup.bash
-      colcon build --base-paths /tools-src/src --packages-select oomwoo_health_beat oomwoo_dock oomwoo_coverage --event-handlers console_direct+
+      colcon build --base-paths /tools-src/src --packages-select '"$OVL_PKGS"' --event-handlers console_direct+
       echo "'"$sha"'" > /overlay/.overlay_built' 2>&1 | grep -v 'Visit https'
-  echo "overlay built from $TOOLS_REPO at $sha"
+  echo "overlay $OVL ($OVL_PKGS) built from $TOOLS_REPO at $sha"
 }
 
 build() {
