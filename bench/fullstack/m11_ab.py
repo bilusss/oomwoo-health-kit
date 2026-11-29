@@ -68,8 +68,10 @@ def perm_p(a, b, n_mc=200000, seed=1):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--res", default="results/fullstack/m11")
+    ap.add_argument("--pairs", help="A:B[,C:D...] labels to compare instead of the M11 default")
     a = ap.parse_args()
-    for la, lb in PAIRS:
+    pairs = [tuple(x.split(":")) for x in a.pairs.split(",")] if a.pairs else PAIRS
+    for la, lb in pairs:
         A, B = runs(a.res, la), runs(a.res, lb)
         if not A or not B:
             print(f"{la} {len(A)} runs, {lb} {len(B)} runs: nothing to compare yet")

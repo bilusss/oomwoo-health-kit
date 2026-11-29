@@ -15,7 +15,8 @@ source /ros_ws/install/setup.bash
 [ -f /overlay_ws/install/setup.bash ] && source /overlay_ws/install/setup.bash
 [ -f "$HOME/oomwoo-dev/install/setup.bash" ] && source "$HOME/oomwoo-dev/install/setup.bash"
 # M11 (kit copy only): an OHK_OVERLAY=1 container's patched packages, after the image's
-[ -f /overlay/install/local_setup.bash ] && source /overlay/install/local_setup.bash
+# OHK_SKIP_OVERLAY=1: run the image's stock packages in an overlay container (stock/patched A/B on one container set)
+[ "${OHK_SKIP_OVERLAY:-0}" != 1 ] && [ -f /overlay/install/local_setup.bash ] && source /overlay/install/local_setup.bash
 echo "[run] oomwoo_coverage from $(ros2 pkg prefix oomwoo_coverage)"
 # any extra CLI args (e.g. `./run_coverage_regression.sh gui:=true`) are
 # forwarded to the launch, on top of whatever LAUNCH_ARGS carries
