@@ -14,9 +14,9 @@ Setup: full-stack sim, two instances side by side, packages built from oomwoo-ro
 The "both" build has the same planner behaviour as ros2-tools branch `escape-back-out-and-bumper-reflex`.
 
 **Cause** (`bench/fullstack/amcl_error.py`, traces from `bench/fullstack/wedge_trace.py`):
-1. A pass ends about 5 cm from the sofa. The robot turns and drives nose-first into it, then slides along the face with a bumper pressed.
+1. A pass ends about 5 cm from the sofa. The robot turns and drives nose-first into it, then slides along the face with a bumper pressed; AMCL's error rises from about 0.05 m to 0.15-0.2 m.
 2. After 1.5 s the held-bumper peel-off reverses at 0.12 m/s while turning 0.6 rad/s away from the contact. The turn swings the robot's back toward the sofa, so the reverse pushes into it.
-3. During that 80° turn, AMCL's error grows from 0.15-0.2 m to 0.5-0.7 m and 22-27°. Odometry stays within about 0.1 m and 3° of ground truth, so the error is AMCL's, not wheel slip.
+3. During that 80° turn, AMCL's error grows from 0.15-0.2 m to 0.5-0.7 m and 22-27°. Odometry drifts only about 0.1 m and 3°, so most of the error is AMCL's, not wheel slip.
 4. The robot stays near the face, the error stays above 0.3 m for 158-258 s, and waypoints are skipped until the run plateaus.
 
 **Results**, reactive executor (`bench/fullstack/m14_escape_ab.py`; contact, escapes and skips are medians per run):
@@ -34,7 +34,7 @@ The "both" build has the same planner behaviour as ros2-tools branch `escape-bac
 - **Escape only** (M16): test_room still 8/11. The robot still reaches the sofa face, and a later wedge escape, a straight reverse while it faces away from the sofa, pushes into it.
 - **Both**: AMCL's maximum error per test_room run is 0.19-0.30 m, against 0.19-2.51 m on `jazzy`, where 3 runs had it above 0.3 m for over 30 s.
 - **nav2 executor**, where only the escape change applies: test_room 6/6 vs 3/3 (efficiency at 90 % 0.890-0.931 vs 0.889-0.930); living_room reached 90 % in 3 of 4 runs (efficiency at 90 % 0.471-0.521) vs 2 valid `jazzy` runs (0.478, 0.493).
-- **Left out**: 7 of the 110 runs failed Nav2 bring-up on an rmw `change_state` timeout, on `jazzy` and "both". Two of them are the ros2-tools #11 case: `bt_navigator` rejected 3522 and 3596 goals.
+- **Left out**: 7 of the 110 runs failed Nav2 bring-up on an rmw `change_state` timeout, on `jazzy` and "both". Three of them are the ros2-tools #11 case: `bt_navigator` rejected 3516, 3522 and 3596 goals.
 
 # M10 (2026-11-24): `tick_hz` for the reactive coverage executor
 
