@@ -1,3 +1,41 @@
+# M14-M18 (2026-11-30 and 12-01): the test_room sofa failure and the bumper escape
+
+Question: on `jazzy` 7ca8ef5, 3 of 11 test_room runs with the reactive executor end at coverage 0.86-0.90, all at the sofa's left face. Why, and does a different escape and/or a bumper reflex fix it without costing living_room?
+
+Setup: full-stack sim, two instances side by side, packages built from oomwoo-ros2-tools branches into overlay volumes (`tools/m15_chain.sh` to `m18_chain.sh`). Labels in `results/fullstack/m14` to `m18`:
+
+| build (overlay) | labels |
+|---|---|
+| `jazzy` 7ca8ef5 (j1) | `tr_reactive`, `lr_reactive`, `tr_nav2`, `lr_nav2` (M14, M18 instance 2) |
+| bumper reflex only, 7f5936d (j2) | `tr_reflex`, `lr_reflex` (M15) |
+| escape change only, 95b8f90 (j3) | `tr_back`, `lr_back`, `tr_back_nav2`, `lr_back_nav2` (M16) |
+| both, 31171fd (j4) | `tr_both`, `lr_both` (M17, M18 instance 1) |
+
+The "both" build has the same planner behaviour as ros2-tools branch `escape-back-out-and-bumper-reflex`.
+
+**Cause** (`bench/fullstack/amcl_error.py`, traces from `bench/fullstack/wedge_trace.py`):
+1. A pass ends about 5 cm from the sofa. The robot turns and drives nose-first into it, then slides along the face with a bumper pressed.
+2. After 1.5 s the held-bumper peel-off reverses at 0.12 m/s while turning 0.6 rad/s away from the contact. The turn swings the robot's back toward the sofa, so the reverse pushes into it.
+3. During that 80° turn, AMCL's error grows from 0.15-0.2 m to 0.5-0.7 m and 22-27°. Odometry stays within about 0.1 m and 3° of ground truth, so the error is AMCL's, not wheel slip.
+4. The robot stays near the face, the error stays above 0.3 m for 158-258 s, and waypoints are skipped until the run plateaus.
+
+**Results**, reactive executor (`bench/fullstack/m14_escape_ab.py`; contact, escapes and skips are medians per run):
+
+| world | build | runs | pass / reached 90 % | coverage | eff. at 90 % (median) | final eff. (median) | contact s | escapes | skips |
+|---|---|---|---|---|---|---|---|---|---|
+| test_room | `jazzy` | 15 | 12 / 12 | 0.859-0.986 | 0.907 | 0.742 | 2 | 1 | 3 |
+| test_room | both | 19 | 19 / 19 | 0.973-0.989 | 0.902 | 0.718 | 4 | 1 | 4 |
+| living_room | `jazzy` | 11 | 0 / 7 | 0.893-0.916 | 0.483 | 0.457 | 26 | 15 | 16 |
+| living_room | escape only | 6 | 0 / 4 | 0.881-0.923 | 0.524 | 0.513 | 20 | 11.5 | 11 |
+| living_room | reflex only | 6 | 0 / 4 | 0.895-0.922 | 0.487 | 0.442 | 39 | 19 | 21 |
+| living_room | both | 9 | 0 / 7 | 0.894-0.928 | 0.551 | 0.533 | 23 | 12 | 12 |
+
+- **Reflex only** (M15): test_room 11/11, with no escapes at the sofa face, but living_room spends longer in contact.
+- **Escape only** (M16): test_room still 8/11. The robot still reaches the sofa face, and a later wedge escape, a straight reverse while it faces away from the sofa, pushes into it.
+- **Both**: AMCL's maximum error per test_room run is 0.19-0.30 m, against 0.19-2.51 m on `jazzy`, where 3 runs had it above 0.3 m for over 30 s.
+- **nav2 executor**, where only the escape change applies: test_room 6/6 vs 3/3 (efficiency at 90 % 0.890-0.931 vs 0.889-0.930); living_room reached 90 % in 3 of 4 runs (efficiency at 90 % 0.471-0.521) vs 2 valid `jazzy` runs (0.478, 0.493).
+- **Left out**: 7 of the 110 runs failed Nav2 bring-up on an rmw `change_state` timeout, on `jazzy` and "both". Two of them are the ros2-tools #11 case: `bt_navigator` rejected 3522 and 3596 goals.
+
 # M10 (2026-11-24): `tick_hz` for the reactive coverage executor
 
 Question: the reactive coverage executor publishes `/cmd_vel` from a 5 Hz timer, and the kit's `drive_supervision` window is 0.30 s. Does a faster tick (B) or a wider window (C) remove the false soft stops, and what does each cost in fault-detection time?
