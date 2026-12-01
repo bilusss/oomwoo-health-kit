@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  M19: let a ROS 2 service wait longer for its client before dropping a response.
+
+  rmw_fastrtps (Jazzy, rmw_fastrtps_shared_cpp/src/rmw_response.cpp) only sends a
+  response once the server's response writer has matched the client's response
+  reader. It waits for that match for the writer's reliability.max_blocking_time
+  (Fast DDS default 100 ms), then drops the response with
+  "failed to send response ... client will not receive response".
+  A client that waits without a timeout (Nav2 Jazzy's lifecycle manager) then
+  hangs for good.
+
+  Service response writers load a data_writer profile named "service" when
+  FASTRTPS_DEFAULT_PROFILES_FILE points at a file that has one
+  (rmw_fastrtps_cpp/src/rmw_service.cpp). Only max_blocking_time differs from the
+  Fast DDS defaults here; rmw still applies the ROS QoS on top.
+-->
+<profiles xmlns="http://www.eprosima.com/XMLSchemas/fastRTPS_Profiles">
+  <data_writer profile_name="service">
+    <qos>
+      <reliability>
+        <kind>RELIABLE</kind>
+        <max_blocking_time>
+          <sec>5</sec>
+          <nanosec>0</nanosec>
+        </max_blocking_time>
+      </reliability>
+    </qos>
+  </data_writer>
+</profiles>
