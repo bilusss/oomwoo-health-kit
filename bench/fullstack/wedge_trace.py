@@ -33,7 +33,8 @@ REL = QoSProfile(reliability=ReliabilityPolicy.RELIABLE, durability=DurabilityPo
 BE = QoSProfile(reliability=ReliabilityPolicy.BEST_EFFORT, durability=DurabilityPolicy.VOLATILE, history=HistoryPolicy.KEEP_LAST, depth=5)
 LATCH = QoSProfile(reliability=ReliabilityPolicy.RELIABLE, durability=DurabilityPolicy.TRANSIENT_LOCAL, history=HistoryPolicy.KEEP_LAST, depth=1)
 LOG_NODES = ("coverage_planner", "controller_server", "planner_server", "behavior_server", "bt_navigator", "coverage_meter",
-             "coverage_regression_runner", "amcl", "velocity_smoother", "collision_monitor")
+             "coverage_regression_runner", "amcl", "velocity_smoother", "collision_monitor",
+             "bump_map", "global_costmap", "local_costmap")   # M23: the tactile layer
 
 
 def yaw_of(q):
