@@ -166,7 +166,7 @@ def _point(mask, cell):
 
 
 def plan(mod, free, reachable, res, ox, oy, seed, opts):
-    if opts.get('phase') == 'auto' and opts.get('rows') == 'lattice':
+    if opts.get('phase') == 'auto' and opts.get('rows') in ('lattice', 'anchored'):
         best = None
         step = max(1, int(round(2 * opts.get('cleaning_radius', 0.20) / res)))
         for ph in range(step):
@@ -258,6 +258,22 @@ def _plan(mod, free, reachable, res, ox, oy, seed, opts):
             if major[-1] != n_major - 1:
                 major.append(n_major - 1)
             return major
+        if rows_mode == 'anchored':
+            # passes evenly spaced (at most step apart) between two anchors: an edge that faces an obstacle is its
+            # own anchor; an edge that opens onto a neighbouring cell anchors on the cell's outermost lattice line,
+            # so neighbours continue each other's spacing across the shared boundary
+            base = cd['c_lo'] if vertical else cd['r0']
+            phase = int(opts.get('phase', 0))
+            lat = [i for i in range(n_major) if (base + i - phase) % step == 0]
+            lo_open, hi_open = faces_floor(cd, 0, -1), faces_floor(cd, n_major - 1, +1)
+            if not lat:
+                return [n_major // 2]
+            a = lat[0] if lo_open else 0
+            b = lat[-1] if hi_open else n_major - 1
+            if b <= a:
+                return [a]
+            k = -(-(b - a) // step)            # intervals, ceil
+            return sorted({a + round(j * (b - a) / k) for j in range(k + 1)})
         # map-wide lattice: absolute index (row or column) % step == 0
         base = cd['c_lo'] if vertical else cd['r0']
         phase = int(opts.get('phase', 0))

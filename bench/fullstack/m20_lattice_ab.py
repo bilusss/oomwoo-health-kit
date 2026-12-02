@@ -11,8 +11,9 @@ import glob
 import json
 import re
 import statistics as st
+import sys
 
-BUILDS = {'1': 'lattice', '2': 'jazzy'}
+BUILDS = {'1': 'lattice', '2': 'jazzy'}   # m20: lattice v1 23fe64d; m21: lattice v2 afb0aa6
 
 
 def trace_stats(f):
@@ -38,12 +39,14 @@ def med(v):
 
 
 def main():
+    # python3 bench/fullstack/m20_lattice_ab.py [m20|m21]: m21 = lattice v2 (afb0aa6) on inst1, jazzy on inst2
+    sub = sys.argv[1] if len(sys.argv) > 1 else 'm20'
     labels = ('lr_reactive', 'lr_nav2', 'tr_reactive', 'tr_nav2')
     print(f'{"label":12s} {"build":8s} runs valid pass r90 {"coverage":13s} {"eff@90 med (range)":22s} '
           f'final med  wps  contact esc skip  t90 med')
     for lab in labels:
         for inst, build in BUILDS.items():
-            ds = sorted(glob.glob(f'results/fullstack/m20/{inst}/{lab}/run*'),
+            ds = sorted(glob.glob(f'results/fullstack/{sub}/{inst}/{lab}/run*'),
                         key=lambda s: int(re.search(r'run(\d+)', s).group(1)))
             reps, excl = [], []
             for d in ds:

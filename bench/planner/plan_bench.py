@@ -159,6 +159,8 @@ class Run:
         self.ncov = 0
         self.legs = {'pass': 0.0, 'transit': 0.0}
         self.transits = []            # (from, to, path length, straight distance, phase)
+        self.noise = float(os.environ.get('OHK_NOISE', '0'))
+        self.rng = np.random.default_rng(int(os.environ.get('OHK_SEED', '0')))
         self.phase = 'main'
         self.stamp(start_xy)
 
@@ -193,8 +195,11 @@ class Run:
     def drive_line(self, a, b, kind):
         d = math.dist(a, b)
         n = max(1, int(d / (self.res * 0.5)))
+        # tracking error: the robot drives the leg offset sideways by a constant drawn per leg (OHK_NOISE m, sigma)
+        off = self.rng.normal(0.0, self.noise) if self.noise > 0 and d > 0 else 0.0
+        nx, ny = ((-(b[1] - a[1]) / d, (b[0] - a[0]) / d) if d > 0 else (0.0, 0.0))
         for i in range(1, n + 1):
-            p = (a[0] + (b[0] - a[0]) * i / n, a[1] + (b[1] - a[1]) * i / n)
+            p = (a[0] + (b[0] - a[0]) * i / n + off * nx, a[1] + (b[1] - a[1]) * i / n + off * ny)
             self.path += d / n
             self.legs[kind] += d / n
             self.stamp(p)
