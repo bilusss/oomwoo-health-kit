@@ -1,6 +1,7 @@
 # M23: tactile obstacle layer, on vs off (GitHub Actions, 2026-12-02/03)
 
-Branch `tactile-obstacle-layer` 5796a04 (fork bilusss/oomwoo-ros2-tools), same build on both arms; only the launch flag
+Branch `tactile-obstacle-layer` 5796a04 (fork bilusss/oomwoo-ros2-tools; the branch was then squashed to 76b3f51, same
+tree), same build on both arms; only the launch flag
 differs: inst 1 `tactile:=true`, inst 2 `tactile:=false`. One headless run per GitHub-hosted runner (ubuntu-24.04,
 4 vCPU), workflow `sim-ab.yml` on the fork's `exp-ab` branch, recorder and wrapper from this kit (`tools/gh_exp_run.sh`).
 Raw runs: `results/fullstack/m23gh/<inst>/<label>/runN`.
