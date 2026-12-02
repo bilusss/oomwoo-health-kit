@@ -34,7 +34,8 @@ def runs(sub, inst, label):
 
 def main():
     sub, label = sys.argv[1], sys.argv[2]
-    for inst, name in (('1', 'lattice'), ('2', 'jazzy')):
+    names = sys.argv[3].split(',') if len(sys.argv) > 3 else ['lattice', 'jazzy']
+    for inst, name in (('1', names[0]), ('2', names[1])):
         cells, objs, n = collections.Counter(), collections.Counter(), 0
         for _, c, o in runs(sub, inst, label):
             cells += c
