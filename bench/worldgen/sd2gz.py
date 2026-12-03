@@ -1576,18 +1576,23 @@ class Apartment:
         else:
             reach_c = lab == lab[sy, sx]
         clean = ndimage.binary_dilation(reach_c, structure=disk_struct(0.20 / MAP_RES)) & robo_free
-        # the meter's denominator, as coverage_meter_node computes it from the map (edge margin left out)
-        mfree = free
-        lab2, _ = ndimage.label(mfree)
-        mreach = lab2 == lab2[sy, sx] if lab2[sy, sx] else mfree
-        mdriv = mreach & ~ndimage.binary_dilation(~mfree, structure=disk)
-        mclean = ndimage.binary_dilation(mdriv, structure=disk_struct(0.20 / MAP_RES)) & mreach
+        # the meter's denominator exactly as coverage_meter_node computes it from the map: 4-connected flood fill
+        # from the start, robot radius 3 cells, cleaning radius 4, edge margin 3 (each a 4-neighbour dilation)
+        four = ndimage.generate_binary_structure(2, 1)
+
+        def dil4(m, r):
+            return ndimage.binary_dilation(m, structure=four, iterations=r) if r else m
+        lab2, _ = ndimage.label(free, structure=four)
+        mreach = lab2 == lab2[sy, sx] if lab2[sy, sx] else free
+        mdriv = mreach & ~dil4(~free, 3)
+        mclean = dil4(mdriv, 4) & mreach & ~dil4(~free, 3)
         cell = MAP_RES ** 2
         self.stats = dict(
             floor_m2=round(self.floor.area, 2), rooms=len(self.rooms),
             map_free_m2=round(free.sum() * cell, 2), meter_cleanable_m2=round(mclean.sum() * cell, 2),
             robot_cleanable_m2=round(clean.sum() * cell, 2),
             map_cleanable_but_blocked_m2=round((mclean & ~clean).sum() * cell, 2),
+            robot_share_of_meter=round(float((mclean & clean).sum() / max(mclean.sum(), 1)), 3),
             bump_only_m2=round(any_(bump_only).sum() * cell, 2),
             wall_boxes=len(self.wall_rects), parts=sum(len(i.parts) for i in self.items),
             items=sum(1 for i in self.items if not i.fixed), fittings=len(self.fitting_items),
@@ -1836,8 +1841,8 @@ def render(apt, path, title, day2=False):
                 fill(ax, it.fp, fc='none', ec='#2a8a3a', lw=0.6, ls='--', zorder=3)
     ax.add_patch(FancyArrow(x, y, 0.35 * math.cos(yaw), 0.35 * math.sin(yaw), width=0.06, color='#d22', zorder=7))
     s = apt.stats
-    ax.set_title(f"robot's view: map at 8.8 cm  |  cleanable {s['robot_cleanable_m2']} m², map promises "
-                 f"{s['meter_cleanable_m2']} m²", fontsize=10)
+    ax.set_title(f"robot's view: map at 8.8 cm  |  coverage_meter counts {s['meter_cleanable_m2']} m², the robot can "
+                 f"reach {100 * s['robot_share_of_meter']:.1f} % of it", fontsize=10)
     extra = [Line2D([], [], color='#d91a73', lw=6, label='seen now, free on the day-1 map')] if day2 else []
     ax.legend(handles=extra + [Line2D([], [], color='#141414', lw=6, label='LiDAR sees it (map: occupied)'),
                        Line2D([], [], color='#fa8c1a', lw=6, label='bumper only: under the LiDAR plane'),

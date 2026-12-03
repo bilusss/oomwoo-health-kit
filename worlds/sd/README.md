@@ -44,25 +44,27 @@ calls free. On GitHub Actions: `"world": "sd:<name>:day2"`.
 
 ## The suite
 
-`meter m2`: what coverage_meter counts as cleanable from the map. `robot m2`: what the robot can physically reach and
-clean (the difference is mostly behind low obstacles). `bump-only m2`: footprint of the things under the LiDAR plane.
-`axis`: share of the wall length on the two main axes (below 1: angled walls).
+`meter m2`: what coverage_meter counts as cleanable from the map (its own rule: reachable from the start, the 15 cm
+band along every obstacle left to wall-following). `robot reaches`: the share of that the robot can physically
+clean (the rest is mostly behind things under the LiDAR plane). `bump-only m2`: footprint of the things under the
+LiDAR plane. `axis`: share of the wall length on the two main axes (below 1: angled walls).
 
-| world | m2 | rooms | roles | pieces | meter m2 | robot m2 | bump-only m2 | axis |
+| world | m2 | rooms | roles | pieces | meter m2 | robot reaches | bump-only m2 | axis |
 |---|---|---|---|---|---|---|---|---|
-| `sd_9a72d277` | 45 | 5 | bath, living, hall, kitchen, bedroom | 16 | 34.3 | 33.5 | 0.34 | 1.00 |
-| `sd_d41feb2e` | 47 | 5 | kitchen, bedroom, living, bath, hall | 19 | 37.7 | 37.4 | 0.35 | 1.00 |
-| `sd_4622525a` | 55 | 5 | bath, kitchen, bedroom, living, hall | 16 | 42.4 | 41.9 | 0.44 | 1.00 |
-| `sd_01e6ff14` | 65 | 5 | bedroom, hall, kitchen, bath, living | 16 | 54.3 | 53.1 | 0.86 | 0.93 |
-| `sd_c75a7f14` | 70 | 6 | bedroom, bedroom2, kitchen, living, hall, bath | 22 | 53.7 | 52.5 | 0.45 | 0.99 |
-| `sd_4a785828` | 89 | 6 | kitchen, bedroom2, hall, bedroom, living, bath | 25 | 75.2 | 74.3 | 0.63 | 1.00 |
-| `sd_9f259b03` | 92 | 7 | 2x bath, living, bedroom, kitchen, bedroom2, hall | 24 | 78.9 | 78.3 | 0.17 | 1.00 |
-| `sd_43f2fe58` | 95 | 9 | kitchen, 2x bath, living, 2x hall, bedroom, 2x kids | 24 | 74.7 | 73.8 | 1.30 | 0.82 |
-| `sd_ac7ce973` | 99 | 7 | 2x bath, kitchen, bedroom, bedroom2, living, hall | 25 | 81.8 | 81.6 | 0.21 | 1.00 |
-| `sd_f9cb46b7` | 101 | 8 | 2x kids, kitchen, hall, 2x bath, bedroom, living | 29 | 85.3 | 83.9 | 0.56 | 0.99 |
+| `sd_9a72d277` | 45 | 5 | bath, living, hall, kitchen, bedroom | 16 | 25.5 | 99.0 % | 0.34 | 1.00 |
+| `sd_d41feb2e` | 47 | 5 | kitchen, bedroom, living, bath, hall | 19 | 27.4 | 99.7 % | 0.35 | 1.00 |
+| `sd_4622525a` | 55 | 5 | bath, kitchen, bedroom, living, hall | 16 | 31.4 | 99.5 % | 0.44 | 1.00 |
+| `sd_01e6ff14` | 65 | 5 | bedroom, hall, kitchen, bath, living | 16 | 42.2 | 98.7 % | 0.86 | 0.93 |
+| `sd_c75a7f14` | 70 | 6 | bedroom, bedroom2, kitchen, living, hall, bath | 22 | 38.5 | 99.2 % | 0.45 | 0.99 |
+| `sd_4a785828` | 89 | 6 | kitchen, bedroom2, hall, bedroom, living, bath | 25 | 59.6 | 99.5 % | 0.63 | 1.00 |
+| `sd_9f259b03` | 92 | 7 | 2x bath, living, bedroom, kitchen, bedroom2, hall | 24 | 61.8 | 99.7 % | 0.17 | 1.00 |
+| `sd_43f2fe58` | 95 | 9 | kitchen, 2x bath, living, 2x hall, bedroom, 2x kids | 24 | 55.8 | 99.4 % | 1.30 | 0.82 |
+| `sd_ac7ce973` | 99 | 7 | 2x bath, kitchen, bedroom, bedroom2, living, hall | 25 | 65.6 | 99.9 % | 0.21 | 1.00 |
+| `sd_f9cb46b7` | 101 | 8 | 2x kids, kitchen, hall, 2x bath, bedroom, living | 29 | 66.4 | 98.9 % | 0.56 | 0.99 |
 
 Picked by `bench/worldgen/` from 300 candidates (residential, one floor, 30 to 140 m2, sampled evenly by size): plans
-where every room is furnished, the robot reaches at least 97 % of what the map promises and the walls need at most
+where every room is furnished, the robot reaches at least 97 % of what the map promises (an earlier, looser
+count) and the walls need at most
 350 boxes, two or three per size band, three of them with angled walls. Each folder holds `<name>.world`,
 `<name>.yaml` + `.pgm`, `spawn.args` (launch arguments for the start pose), `<name>.json` (rooms, every piece with its
 variant, stats) and `<name>_plan.png` (the plan and the robot's view).
