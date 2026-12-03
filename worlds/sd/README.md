@@ -48,6 +48,13 @@ doors half shut (30 to 60 degrees). A move is kept only if it hits no wall and n
 `<name>_day2.json` lists the moves; in `<name>_day2_plan.png` magenta marks what the LiDAR sees now on cells the map
 calls free. On GitHub Actions: `"world": "sd:<name>:day2"`.
 
+## Tidy (`<name>_tidy.world`, `<name>_tidy.yaml`)
+
+The same flat with nothing loose on the floor (no shoes, toys, bags, laundry baskets, bowls, scale, umbrella stand,
+bean bag), with its own map: what a robot meets on a schedule after the floor was picked up. Furniture, fittings,
+doors and the start are the same. On GitHub Actions: `"world": "sd:<name>:tidy"` (the scripts take
+`<name><variant>.yaml` when there is one, else the day-1 map).
+
 ## The suite
 
 `meter m2`: what coverage_meter counts as cleanable from the map (its own rule: reachable from the start, the 15 cm
@@ -87,4 +94,4 @@ To regenerate (the dataset stays outside the repo):
     uv run --no-project --with pandas --with pyarrow --with shapely python -I bench/worldgen/sd_extract.py \
         <swiss-dwellings>/geometries.csv candidates.parquet 60
     uv run --no-project --with pandas --with pyarrow --with shapely --with numpy --with scipy --with matplotlib \
-        python -I bench/worldgen/sd2gz.py candidates.parquet worlds/sd 9a72d277 d41feb2e ... --day2
+        python -I bench/worldgen/sd2gz.py candidates.parquet worlds/sd 9a72d277 d41feb2e ... --day2 --tidy

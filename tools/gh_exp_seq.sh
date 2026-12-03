@@ -27,10 +27,11 @@ world_args() {   # sets WARGS (and RUNNER_ARGS, WALL for the apartments) for wor
       WARGS="$WARGS map:=$SIM/maps/living_room.yaml x_pose:=0.32 y_pose:=1.59 yaw:=0.0 robot_radius:=0.18" ;;
     sd:*)  # a furnished Swiss Dwellings apartment from worlds/sd (bench/worldgen/sd2gz.py): bigger, so more time.
       # sd:<name>:day2 = the same flat a day later (chairs, small things, doors moved) against the day-1 map
-      local N=${1#sd:} V="" D
+      local N=${1#sd:} V="" D M
       case "$N" in *:*) V="_${N#*:}"; N=${N%%:*} ;; esac; D=/kit/worlds/sd/$N
       [ -f "$D/$N$V.world" ] || { echo "no world $D/$N$V.world"; return 1; }
-      WARGS="world:=$D/$N$V.world map:=$D/$N.yaml $(cat "$D/spawn.args")"
+      M=$D/$N$V.yaml; [ -f "$M" ] || M=$D/$N.yaml     # day2 runs on the day-1 map; tidy has its own
+      WARGS="world:=$D/$N$V.world map:=$M $(cat "$D/spawn.args")"
       RUNNER_ARGS="-p max_sim_time_s:=5400.0"; WALL=10800 ;;
     *) echo "unknown WORLD $1"; return 1 ;;
   esac

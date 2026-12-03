@@ -59,6 +59,8 @@ SOURCE = ('Swiss Dwellings v3.0.0 (Archilyse AG), CC BY 4.0, https://zenodo.org/
 PUSHABLE = {'shoes': 0.6, 'toy': 0.15, 'bag': 1.0, 'laundry_basket': 1.0, 'pet_bowls': 0.4, 'scale': 1.2,
             'bin': 1.5, 'umbrella_stand': 1.0, 'bean_bag': 2.0}
 PUSH_MU = 0.3
+# What a tidy flat does not have on the floor (the furniture, fittings and doors stay as they are)
+LOOSE = ('shoes', 'toy', 'bag', 'laundry_basket', 'pet_bowls', 'scale', 'umbrella_stand', 'bean_bag')
 
 MAT = {
     'wall': (0.86, 0.85, 0.83), 'floor': (0.74, 0.62, 0.47), 'white': (0.95, 0.95, 0.94), 'kick': (0.25, 0.25, 0.26),
@@ -1513,10 +1515,13 @@ class Apartment:
                       indent=1)
 
     # ------------------------------------------------------------------------------------------- output
-    def build(self):
+    def build(self, tidy=False):
         self.fittings()
         self.leaves()
         self.furnish()
+        if tidy:
+            self.items = [i for i in self.items if i.kind not in LOOSE]
+            self.notes.append('tidy: nothing loose on the floor')
         self.raster()
 
     def raster(self):
@@ -1902,6 +1907,8 @@ def main():
     ap.add_argument('--seed', type=int, default=1)
     ap.add_argument('--stats', help='no worlds: write one CSV line of stats per apartment to this file')
     ap.add_argument('--day2', action='store_true', help='also write <name>_day2.world: the flat a day later')
+    ap.add_argument('--tidy', action='store_true',
+                    help='also write <name>_tidy.world/.yaml: the same flat with nothing loose on the floor')
     args = ap.parse_args()
     if args.stats:
         df = pd.read_parquet(args.candidates)
@@ -1931,6 +1938,13 @@ def main():
         meta = apt.write(d, name)
         render(apt, os.path.join(d, f'{name}_plan.png'), f'{name}  ({apt.floor.area:.0f} m², {len(apt.rooms)} rooms, '
                                                           f'seed {args.seed})')
+        if args.tidy:
+            tidy = Apartment(load(df, apt_id), apt_id, args.seed)
+            tidy.build(tidy=True)
+            tidy.write(d, name + '_tidy')
+            render(tidy, os.path.join(d, f'{name}_tidy_plan.png'), f'{name}, tidy ({tidy.floor.area:.0f} m²)')
+            assert open(os.path.join(d, 'spawn.args')).read() == f'x_pose:={apt.spawn[0]:.3f} y_pose:={apt.spawn[1]:.3f} ' \
+                f'yaw:={apt.spawn[2]:.4f}\n'
         if args.day2:
             moves = apt.day2(int(hashlib.sha256(f'{apt_id}:day2'.encode()).hexdigest()[:8], 16))
             apt.write_day2(d, name)
