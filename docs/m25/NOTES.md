@@ -58,3 +58,19 @@ Nav2 StaticLayer (global costmap use_maximum: true) that the planner reads too.
   jambs stay open) but wrong for the planner's waypoint skip (do not send the robot back where it bumped).
   v3 (tactile-v3 6fde6fc = v2 + joined contacts 49c0b71 + planner skip on every contact, /bump_map, 0.20 m):
   tac3 (v1 vs v3, same batch) and m28gh (v3 vs v1, test_room_low + living_room) queued.
+
+## m27gh (sim-ab run 47075196162): v2 vs v2 + joined contacts (49c0b71), same batch
+
+| label | build | runs | reached 90 % | eff@90 med | contact s med (mean, repeat share) | escapes | skips |
+|---|---|---|---|---|---|---|---|
+| tl_reactive | v2 | 8 | 8 | 0.722 | 32.8 (33.6, 38 %) | 21 | 20 |
+| tl_reactive | join | 8 | 6 | 0.726 | 31.1 (39.4, 61 %) | 22 | 25 |
+| tl_nav2 | v2 | 6 | 6 | 0.758 | 20.9 (21.6, 28 %) | 14 | 14 |
+| tl_nav2 | join | 6 | 6 | 0.740 | 29.2 (30.5, 44 %) | 20 | 18 |
+| lr_reactive | v2 | 6 | 5 | 0.543 | 16.5 | 9 | 7 |
+| lr_reactive | join | 6 | 5 | 0.538 | 20.1 | 11 | 8 |
+
+- Joining does not help; if anything it is worse. And the same v2 build did better here than in m25gh (tl_reactive
+  8/8 and 38 % repeats, against 6/8 and 60 %): the "v2 re-touches the boxes more" reading of m25gh was mostly
+  batch-to-batch noise. Lesson: compare builds only inside one batch; 6-8 runs per cell separate big effects only.
+- v3 (6fde6fc) carries the join (costmap_join_distance 0.35 in the sim launch); if v3 wins, re-check it without.
