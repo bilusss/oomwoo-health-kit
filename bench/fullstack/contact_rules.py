@@ -112,9 +112,19 @@ def git_show(ref, path):
 _maps = {}
 
 
+MAP_OVERRIDE = None    # --map: a map yaml on disk for runs outside worlds/sd (test_room_low, living_room)
+
+
 def run_map(run_dir):
-    loop = open(os.path.join(run_dir, 'loop.log')).read()
+    loop = open(os.path.join(run_dir, 'loop.log')).read() if os.path.exists(os.path.join(run_dir, 'loop.log')) else ''
     m = re.search(r'world=sd:(\S+)', loop)
+    if MAP_OVERRIDE:
+        key = ('file', MAP_OVERRIDE)
+        if key not in _maps:
+            y = open(MAP_OVERRIDE).read()
+            img = re.search(r'image:\s*(\S+)', y).group(1)
+            _maps[key] = Map(y, open(os.path.join(os.path.dirname(MAP_OVERRIDE), img), 'rb').read())
+        return _maps[key], os.path.basename(MAP_OVERRIDE)
     if not m:
         return None, None
     parts = m.group(1).split(':')
@@ -274,7 +284,10 @@ def main():
     ap.add_argument('runs', nargs='+')
     ap.add_argument('--pose', default='gt', choices=('gt', 'amcl', 'amcl_nobias'))
     ap.add_argument('--list', default='', help='print every kept mapped contact of this rule')
+    ap.add_argument('--map', default='', help='map yaml for runs outside worlds/sd')
     a = ap.parse_args()
+    global MAP_OVERRIDE
+    MAP_OVERRIDE = a.map or None
     R = rules()
     tot = defaultdict(lambda: [0, 0, 0, 0])     # rule -> [mapped, mapped kept, unmapped, unmapped kept]
     kinds = defaultdict(lambda: [0, 0])          # kind -> [mapped, unmapped]
