@@ -37,3 +37,23 @@ escapes, skip = waypoints given up; no run passes the 0.80 efficiency gate in th
   does not act there: the same trap as without it (off run 7 ended on plateau at 0.686).
 - living_room: the layer is meant to stay out of the way (brushes against mapped furniture are ignored); contact time
   drops from 24.4 to 13.5 s per run, coverage and efficiency are unchanged.
+
+## M24: the contact map kept across cleanings (GitHub Actions run 46990120993)
+
+Same branch on both arms, test_room_low, reactive executor, `tactile:=true`. A job runs 5 cleanings one after the other
+in one container (`tools/gh_exp_seq.sh`); 4 jobs per arm. Arm "kept" adds `tactile_map:=/out/tactile.json`, so bump_map
+starts cleaning k with the contacts of cleanings 1..k-1; arm "fresh" starts every cleaning with an empty map.
+`python3 bench/fullstack/seq_learning.py m24gh tl_reactive` (means over the 4 sequences):
+
+| cleaning | kept: reached 90 % | t90 s | contact s, all | on the boxes | contacts in the file | fresh: reached 90 % | t90 s | contact s, all | on the boxes |
+|---|---|---|---|---|---|---|---|---|---|
+| 1 | 4/4 | 566 | 22.4 | 19.0 | 45 | 3/4 | 587 | 43.3 | 19.5 |
+| 2 | 4/4 | 536 | 7.2 | 5.6 | 61 | 2/4 | 567 | 64.4 | 17.7 |
+| 3 | 4/4 | 524 | 2.4 | 1.0 | 67 | 3/4 | 560 | 29.0 | 16.7 |
+| 4 | 4/4 | 516 | 0.9 | 0.1 | 69 | 3/4 | 578 | 30.8 | 18.3 |
+| 5 | 4/4 | 519 | 1.0 | 0.6 | 71 | 4/4 | 562 | 22.8 | 18.2 |
+
+- Kept: the time against the boxes drops from 19 s in the first cleaning to under 1 s from the fourth on, and all 20
+  cleanings reach 90 % (fresh: 15/20, the boxes cost about 18 s in every cleaning). Time to 90 % drops by about 50 s.
+- The file keeps growing slowly (45 to 71 contact cells): later cleanings still add a few touches at new spots around
+  the same boxes. Nothing is ever forgotten, so a moved chair would stay in the map; a decay rule is not in this branch.

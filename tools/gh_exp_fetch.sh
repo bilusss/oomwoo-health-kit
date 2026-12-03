@@ -8,7 +8,7 @@ TMP=$(mktemp -d)
 gh run download "$RUN" -R bilusss/oomwoo-ros2-tools -D "$TMP"
 for d in "$TMP"/*/; do
   a=$(basename "$d")                       # <name>-<inst>-<label>-run<k>
-  name=${a%%-*}; rest=${a#*-}; inst=${rest%%-*}; rest=${rest#*-}; label=${rest%-run*}; run=${rest##*-}
+  name=${a%%-*}; rest=${a#*-}; inst=${rest%%-*}; rest=${rest#*-}; label=${rest%-*}; run=${rest##*-}
   dest=results/fullstack/$name/$inst/$label/$run
   # a sequence artifact (<...>-seq<j>, made by gh_exp_seq.sh) holds run1..runN: keep it whole as <label>_seq<j>
   case "$run" in seq*) dest=results/fullstack/$name/$inst/${label}_$run ;; esac
