@@ -38,3 +38,31 @@ Fixes (kit 6d75847, 4e6108c): light things are free bodies with real mass and fl
 baskets, bowls, scale, bins, umbrella stands, bean bags), office chairs roll (10 kg, caster friction 0.03), and door
 leaves open until they rest on a wall (about 170 degrees) or on the first thing in their way. Dining chairs stay
 static: they are a real trap, and the robot cannot push 5 kg on felt pads.
+
+## sd1b (run 47027676997, kit 6d75847: light things pushable, doors resting on walls; office chairs still static)
+
+| world | jazzy cov | t90 | contact s | tactile cov | t90 | contact s |
+|---|---|---|---|---|---|---|
+| sd_9a72d277 (45 m2) | 0.931 | 653 | 71 | 0.898 sweep | - | 44 |
+| sd_d41feb2e (47 m2) | 0.860 sweep | - | 274 | 0.118 plateau | - | 11 |
+| sd_4622525a (55 m2) | 0.916 | 874 | 137 | 0.664 plateau | - | 37 |
+| sd_01e6ff14 (65 m2) | 0.462 plateau | - | 247 | 0.914 | 1281 | 103 |
+| sd_c75a7f14 (70 m2) | 0.477 plateau | - | 210 | 0.899 sweep | - | 150 |
+| sd_4a785828 (89 m2) | 0.507 plateau | - | 255 | 0.636 plateau | - | 72 |
+| sd_9f259b03 (92 m2) | 0.950 | 1536 | 201 | 0.898 sweep | - | 76 |
+| sd_43f2fe58 (95 m2) | 0.612 plateau | - | 293 | 0.614 plateau | - | 57 |
+| sd_ac7ce973 (99 m2) | 0.959 | 1406 | 141 | 0.954 | 1356 | 60 |
+| sd_f9cb46b7 (101 m2) | 0.136 plateau | - | 105 | 0.145 plateau | - | 16 |
+
+- Most runs now end their sweep near 0.9; 4/10 jazzy and 2/10 tactile runs reach 90 % (three tactile runs end at
+  0.898-0.899). One run per cell, so arm differences per apartment are noise; the contact time is not: tactile
+  median ~60 s vs jazzy ~225 s.
+- What still ends runs early (where the robot stayed for good, `scratchpad stuck.py` logic, same as sd1):
+  - real traps: under the round pedestal table between chair legs, on the 3 cm base plate (sd_01e6ff14 jazzy);
+    between two legs of a TV unit on legs (0.30 m gap, sd_4a785828 jazzy); a 6 cm toy under the robot
+    (sd_f9cb46b7 jazzy); the five-arm base of a static office chair (sd_43f2fe58 jazzy; chairs roll since 4e6108c);
+  - planner loops with the robot free to move: touching a door-jamb corner with the escape budget spent, skipping
+    every waypoint until the plateau rule (sd_c75a7f14 jazzy: the whole south half of the flat never visited);
+    oscillating between two points in a kitchen after its contacts with a bin it had pushed away were kept as
+    obstacles (sd_d41feb2e tactile). The second one is the tactile layer's missing decay: a pushed object leaves
+    phantom contacts.
