@@ -1687,12 +1687,18 @@ class Apartment:
             k = it.kind
             names[k] = names.get(k, 0) + 1
             it.name = f'{k}_{names[k]}'
-            out += model_xml(it.name, it.parts, PUSHABLE.get(it.kind))
+            if it.kind == 'desk' and it.chunks:
+                # the office chair rolls on casters: a free body the robot can push (10 kg, caster friction 0.03)
+                i0, i1 = it.chunks[0][:2]
+                out += model_xml(it.name, it.parts[:i0] + it.parts[i1:])
+                out += model_xml(it.name + '_chair', it.parts[i0:i1], 10.0, mu=0.03)
+            else:
+                out += model_xml(it.name, it.parts, PUSHABLE.get(it.kind))
         out += ['  </world>', '</sdf>', '']
         return '\n'.join(out)
 
 
-def model_xml(name, parts, mass=None):
+def model_xml(name, parts, mass=None, mu=PUSH_MU):
     out = [f'    <model name="{name}">', f'      <static>{"false" if mass else "true"}</static>', '      <link name="link">']
     fric = ''
     if mass:
@@ -1705,7 +1711,7 @@ def model_xml(name, parts, mass=None):
         out.append(f'        <inertial><pose>{cx:.4f} {cy:.4f} {cz:.4f} 0 0 0</pose><mass>{mass}</mass><inertia>'
                    f'<ixx>{ixx:.6f}</ixx><ixy>0</ixy><ixz>0</ixz><iyy>{iyy:.6f}</iyy><iyz>0</iyz><izz>{izz:.6f}</izz>'
                    '</inertia></inertial>')
-        fric = (f'<surface><friction><ode><mu>{PUSH_MU}</mu><mu2>{PUSH_MU}</mu2></ode></friction></surface>')
+        fric = (f'<surface><friction><ode><mu>{mu}</mu><mu2>{mu}</mu2></ode></friction></surface>')
     for i, p in enumerate(parts):
         zc, h = (p.z0 + p.z1) / 2, p.z1 - p.z0
         if h <= 0:

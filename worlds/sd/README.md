@@ -27,7 +27,8 @@ heights (and no meshes: gpu_lidar under llvmpipe misses them):
   walk-in or tray with a curtain, toilet wall-hung or standing, and a clutter level per flat (0 tidy to 2).
 - Light things are free bodies with their real mass and a floor friction of 0.3, so the robot pushes them as a real
   one does: shoes (0.6 kg a pair), toys, bags, laundry baskets, pet bowls, the bathroom scale, bins, umbrella stands,
-  bean bags. Static, they acted as 6 cm kerbs the robot wedged on (first GitHub runs, sd1).
+  bean bags; office chairs roll (10 kg, caster friction 0.03). Static, the small things acted as 6 cm kerbs the
+  robot wedged on, and the five-arm chair bases held it for minutes (first GitHub runs, sd1).
 - Doors are left open the way people leave them: swung until the leaf rests on the wall it hangs in (about 170
   degrees) or on whatever stops it first; square to the wall only when nothing does.
 
