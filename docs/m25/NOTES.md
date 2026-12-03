@@ -40,3 +40,21 @@ Nav2 StaticLayer (global costmap use_maximum: true) that the planner reads too.
 
 - Kept: 19/20 reach 90 %, contact with the boxes falls to about 1 s by the 5th cleaning (v1, M24: 0.6 s), t90 about
   85 s shorter than fresh from the 2nd cleaning on. Forgetting does not undo the kept map here: the boxes do not move.
+
+## tac2 (sim-ab run 47063298309): jazzy vs v1 vs v2 in the 10 lived-in apartments, 2 reactive runs each
+
+| arm | reached 90 % | coverage median | contact s per run: walls / dining / all |
+|---|---|---|---|
+| jazzy 7ca8ef5 | 6/20 | 0.654 | 51.7 / 49.6 / ~190 |
+| v1 76b3f51 | 9/20 | 0.894 | 14.7 / 27.0 / ~60 |
+| v2 acc2a5a | 4/20 | 0.742 | 33.0 / 22.7 / ~80 |
+
+- v2 is worse than v1 here, and the difference is at the walls. A contact with a wall is explained by the map, so
+  v2 leaves it out of everything, and the planner sends the robot back to the same wall spot on later passes. v1's
+  0.10 m rule kept about half of the wall contacts (estimates that landed more than 0.10 m off the wall cells), and its
+  planner skipped waypoints near them. Example, sd_c75a7f14 v2 run 1: 641 contact rows at one wall spot in 100 s,
+  escape budget spent ("no more reverses this run"), the robot pressed to the wall until the plateau rule.
+- So "explained by the map" is right for Nav2 (a brushed wall is not a new obstacle; passages between brushed
+  jambs stay open) but wrong for the planner's waypoint skip (do not send the robot back where it bumped).
+  v3 (tactile-v3 6fde6fc = v2 + joined contacts 49c0b71 + planner skip on every contact, /bump_map, 0.20 m):
+  tac3 (v1 vs v3, same batch) and m28gh (v3 vs v1, test_room_low + living_room) queued.
