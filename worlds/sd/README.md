@@ -1,0 +1,74 @@
+# Furnished apartments for the coverage regression
+
+Ten real floor plans, furnished by rules, as Gazebo worlds with the map a 2D-LiDAR robot would build of them.
+
+**Floor plans:** Swiss Dwellings v3.0.0 by Archilyse AG, licensed CC BY 4.0, https://zenodo.org/records/7788422.
+Changes made here: each plan is rotated to its main wall axis; the doors between rooms are open (leaf at 90 degrees),
+the entrance and balcony doors closed, a store room behind a single door shut in most plans; walls are rebuilt as
+boxes from the floor outline; furniture is added. The fixed fittings (kitchen units, bathtub, shower, toilet, basin,
+washing machine, built-in cupboards) are the dataset's. Generator: `bench/worldgen/sd2gz.py`, seed 1.
+
+![suite](suite.png)
+
+## What is modelled, and why
+
+What matters to a robot vacuum is the height of things, so every piece is a set of boxes and cylinders with real
+heights (and no meshes: gpu_lidar under llvmpipe misses them):
+
+- LiDAR plane at 8.8 cm: the map (`<name>.pgm`) is the section at that height, written the way SLAM leaves it (faces
+  it can see occupied, the inside of walls and furniture unknown).
+- Under the LiDAR, over the bumper (1.25 to 7.9 cm): shower trays, bathroom scales, the discs under floor lamps,
+  coat stands and pedestal tables, the arms of office-chair bases, cantilever chair tubes, shoes under 8.8 cm, toys,
+  pet bowls. Free on the map, solid to the robot.
+- What the robot drives under (its top is at 9.7 cm): beds on legs (16 to 24 cm), sofas and cabinets on legs
+  (12 to 16 cm), wall-hung toilets, basins, vanities and TV units, kitchen units (12 cm plinth set back 6 cm), table
+  and chair tops. Only the legs are on the map.
+- Variants are drawn per piece (seeded): bed on legs or solid, sofa on legs, low or skirted, shower enclosure,
+  walk-in or tray with a curtain, toilet wall-hung or standing, and a clutter level per flat (0 tidy to 2).
+
+Placement rules: beds with the headboard to a wall and 55 cm free at the sides (single beds along a wall, head in a
+corner), wardrobes away from windows with 70 cm in front, the sofa on the wall with the most depth ahead and the TV
+unit on the facing wall, coffee table 42 cm in front of the sofa, dining tables near the kitchen or a window with room
+to pull the chairs out, desks under windows, shoes and a shoe cabinet by the entrance, the dock against a living-room
+or hall wall with 1 m free in front (the robot starts there). Door swings, the approach to every door and the front
+of every fitting stay free, and after each piece a 50 cm walkway must still join the doors to every bed side,
+wardrobe front, chair and sofa.
+
+## The suite
+
+`meter m2`: what coverage_meter counts as cleanable from the map. `robot m2`: what the robot can physically reach and
+clean (the difference is mostly behind low obstacles). `bump-only m2`: footprint of the things under the LiDAR plane.
+`axis`: share of the wall length on the two main axes (below 1: angled walls).
+
+| world | m2 | rooms | roles | pieces | meter m2 | robot m2 | bump-only m2 | axis |
+|---|---|---|---|---|---|---|---|---|
+| `sd_9a72d277` | 45 | 5 | bath, living, hall, kitchen, bedroom | 16 | 34.3 | 33.5 | 0.34 | 1.00 |
+| `sd_d41feb2e` | 47 | 5 | kitchen, bedroom, living, bath, hall | 19 | 37.7 | 37.4 | 0.35 | 1.00 |
+| `sd_4622525a` | 55 | 5 | bath, kitchen, bedroom, living, hall | 16 | 42.4 | 41.9 | 0.44 | 1.00 |
+| `sd_01e6ff14` | 65 | 5 | bedroom, hall, kitchen, bath, living | 16 | 54.3 | 53.1 | 0.86 | 0.93 |
+| `sd_c75a7f14` | 70 | 6 | bedroom, bedroom2, kitchen, living, hall, bath | 22 | 53.7 | 52.5 | 0.45 | 0.99 |
+| `sd_4a785828` | 89 | 6 | kitchen, bedroom2, hall, bedroom, living, bath | 25 | 75.2 | 74.3 | 0.63 | 1.00 |
+| `sd_9f259b03` | 92 | 7 | 2x bath, living, bedroom, kitchen, bedroom2, hall | 24 | 78.9 | 78.3 | 0.17 | 1.00 |
+| `sd_43f2fe58` | 95 | 9 | kitchen, 2x bath, living, 2x hall, bedroom, 2x kids | 24 | 74.7 | 73.8 | 1.30 | 0.82 |
+| `sd_ac7ce973` | 99 | 7 | 2x bath, kitchen, bedroom, bedroom2, living, hall | 25 | 81.8 | 81.6 | 0.21 | 1.00 |
+| `sd_f9cb46b7` | 101 | 8 | 2x kids, kitchen, hall, 2x bath, bedroom, living | 29 | 85.3 | 83.9 | 0.56 | 0.99 |
+
+Picked by `bench/worldgen/` from 300 candidates (residential, one floor, 30 to 140 m2, sampled evenly by size): plans
+where every room is furnished, the robot reaches at least 97 % of what the map promises and the walls need at most
+350 boxes, two or three per size band, three of them with angled walls. Each folder holds `<name>.world`,
+`<name>.yaml` + `.pgm`, `spawn.args` (launch arguments for the start pose), `<name>.json` (rooms, every piece with its
+variant, stats) and `<name>_plan.png` (the plan and the robot's view).
+
+## Running
+
+    ros2 launch oomwoo_sim_support coverage_regression.launch.py world:=$PWD/worlds/sd/sd_c75a7f14/sd_c75a7f14.world \
+        map:=$PWD/worlds/sd/sd_c75a7f14/sd_c75a7f14.yaml $(cat worlds/sd/sd_c75a7f14/spawn.args)
+
+On GitHub Actions (fork, `exp-ab`): a case with `"world": "sd:sd_c75a7f14"`; the runs get 5400 s of sim time.
+
+To regenerate (the dataset stays outside the repo):
+
+    uv run --no-project --with pandas --with pyarrow --with shapely python -I bench/worldgen/sd_extract.py \
+        <swiss-dwellings>/geometries.csv candidates.parquet 60
+    uv run --no-project --with pandas --with pyarrow --with shapely --with numpy --with scipy --with matplotlib \
+        python -I bench/worldgen/sd2gz.py candidates.parquet worlds/sd 9a72d277 d41feb2e ...

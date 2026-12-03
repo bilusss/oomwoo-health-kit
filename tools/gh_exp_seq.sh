@@ -20,8 +20,19 @@ case "$WORLD" in
   living_room)
     WARGS="world:=$(ros2 pkg prefix oomwoo_gazebo)/share/oomwoo_gazebo/worlds/living_room.world"
     WARGS="$WARGS map:=$SIM/maps/living_room.yaml x_pose:=0.32 y_pose:=1.59 yaw:=0.0 robot_radius:=0.18" ;;
+  sd:*)  # a furnished Swiss Dwellings apartment from worlds/sd (bench/worldgen/sd2gz.py): bigger, so more time
+    N=${WORLD#sd:}; D=/kit/worlds/sd/$N
+    [ -f "$D/$N.world" ] || { echo "no world $D/$N.world"; echo "rc=3" > /out/rc; exit 0; }
+    WARGS="world:=$D/$N.world map:=$D/$N.yaml $(cat "$D/spawn.args")"
+    export RUNNER_ARGS="-p max_sim_time_s:=5400.0"; WALL=10800 ;;
   *) echo "unknown WORLD $WORLD"; echo "rc=3" > /out/rc; exit 0 ;;
 esac
+# the shared wrapper is not edited (local chains run it); runner parameters go into a copy
+WRAP=/kit/tools/m11_run_coverage_regression.sh
+if [ -n "${RUNNER_ARGS:-}" ]; then
+  sed 's|report_path:="$REPORT_DIR/run$i.json"|& ${RUNNER_ARGS}|' "$WRAP" > /tmp/m11_run.sh
+  WRAP=/tmp/m11_run.sh
+fi
 for k in $(seq 1 "${SEQ:-1}"); do
   d=/out/run$k
   mkdir -p "$d"
@@ -31,7 +42,7 @@ for k in $(seq 1 "${SEQ:-1}"); do
   echo "$(date -Is) run $k start world=$WORLD executor=$EXECUTOR args=$ARGS" >> /out/loop.log
   rm -rf /tmp/coverage_runs.*
   LOG=$d/cov.log LAUNCH_ARGS="$WARGS executor:=$EXECUTOR $ARGS" \
-    timeout 5400 bash /kit/tools/m11_run_coverage_regression.sh > "$d/run.out" 2>&1
+    timeout "${WALL:-5400}" bash "$WRAP" > "$d/run.out" 2>&1
   rc=$?
   kill -TERM "$tp" 2>/dev/null
   for _ in $(seq 20); do kill -0 "$tp" 2>/dev/null || break; sleep 0.5; done
