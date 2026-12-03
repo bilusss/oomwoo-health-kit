@@ -40,5 +40,9 @@ With overlap 0 (results `m22_ov0`, `m22gh_ov0`) v3 leaves seams: 1/12 living_roo
   16/20); locally the two are even (8/16 vs 8/16). The same build, so the difference is the platform's timing: the
   lattice has less slack for it.
 - In test_room it passes, at slightly lower efficiency than jazzy (0.85-0.88 vs 0.90).
-- Not ready for upstream. Next: where the lattice's living_room runs stop short (coverage maps of the GH runs that
-  ended below 0.90) before any further change; the PR draft stays held.
+- Where the floor is left (`bench/fullstack/miss_runs.py m22gh2 lr_reactive <living_room.yaml> out.png lattice,jazzy`,
+  `miss_lr_reactive_gh.png`): not seams on open floor. Both arms miss the floor among the chair and table legs; the
+  lattice misses more of it (cells missed in at least half the runs: 1.37 vs 1.15 m2; mean missed share 0.111 vs
+  0.100), jazzy more along the right wall. So the lattice's loss is in clutter, which the furnished apartments
+  (worlds/sd) have plenty of: test it there before any change.
+- Not ready for upstream; the PR draft stays held.
