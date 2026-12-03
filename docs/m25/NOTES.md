@@ -126,9 +126,31 @@ in a chair ring stays there, skipping one waypoint every 6 s as "stuck", until t
 - Cost: more time escaping (eff@90 about 0.46-0.53 instead of 0.55-0.64 where both reach 90 %).
 - Jazzy at 25 here: median 0.856; in tac2 the same build scored 0.654. Bimodal runs (about 0.9 or about 0.3-0.6) make
   batch medians jump; only same-batch comparisons count.
-- Next (esc2, run 47106719337 + esc2lr 47106724847): branch escape-budget-arg fd4ae9b adds escape_window_sec (the cap
-  counts only the last N seconds); stock vs 25 per 600 s vs 100 per run in the apartments, stock vs 25 per 600 s in
-  living_room.
+- How sure (Fisher exact for "reached 90 %", permutation test on the mean coverage, 20 runs per arm):
+
+| comparison | reached 90 % | p | mean coverage | p |
+|---|---|---|---|---|
+| tac2 v1 vs v2 | 9 vs 4 | 0.18 | 0.733 vs 0.681 | 0.51 |
+| tac2 v1 vs jazzy | 9 vs 6 | 0.51 | 0.733 vs 0.712 | 0.77 |
+| tac3 v1 vs v3 | 7 vs 5 | 0.73 | 0.791 vs 0.626 | 0.03 |
+| esc1 100 vs 25 | 11 vs 9 | 0.75 | 0.802 vs 0.692 | 0.16 |
+
+  Runs ending wedged after the budget, esc1: 4 vs 14 of 20, p = 0.004. So the solid findings are the contact time
+  (tactile about a third), v3's lower coverage and the wedges after the budget; "v1 beats v2" is a preference for the
+  simpler version that did not do worse, not a measured win.
+
+### esc2 / esc2lr: the window arm crashed (my bug); esc3 instead
+
+- esc2lr (sim-ab run 47106724847, fd4ae9b): living_room reactive x6, stock 5/6 reached 90 %; with
+  `escape_window:=600` all 6 ended on plateau at 0.035. The planner died at its first escape: early in a sim run
+  (sim time about 5 s) `now - Duration(600 s)` is a negative Time and rclpy raises ("Nanoseconds value must not be
+  negative"). The unit test started its clock at 1000 s, so it never got there. Fix: the window in plain seconds,
+  test from 5 s (escape-budget-arg b07ee0d; combined branch tactile-v1-escwin 1e97484).
+- esc2 (47106719337) cancelled: its window arm had the same crash, and the other arms alone are not worth a batch.
+- esc3 (sim-ab run 47109878043, build 1e97484): {off, tactile v1} x {25 per run, 25 per 600 s, 100 per run};
+  living_room reactive x4 + the 10 apartments x2 = 144 runs. inst 1 stock, 2 window, 3 100, 4 tactile,
+  5 tactile + window, 6 tactile + 100. Summaries: `sd_summary.py esc3 stock,win,e100,tac,tacwin,tac100`,
+  `m20_lattice_ab.py esc3 stock,win,e100,tac,tacwin,tac100`, `budget_end.py`.
 
 ## M25 local (this machine, tools/m25_chain.sh): v2 acc2a5a on vs off, same protocol as M23 local (v1)
 

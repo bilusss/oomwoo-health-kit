@@ -34,7 +34,7 @@ def contact_kinds(trace):
 
 def main():
     sub = sys.argv[1]
-    names = dict(zip(('1', '2', '3', '4'), sys.argv[2].split(','))) if len(sys.argv) > 2 else {}
+    names = dict(zip((str(i) for i in range(1, 10)), sys.argv[2].split(','))) if len(sys.argv) > 2 else {}
     labels = sorted({os.path.basename(d) for d in glob.glob(f'results/fullstack/{sub}/*/*')})
     print(f'{"world":14s} {"arm":8s} {"cov":>6s} {"t90":>6s} {"eff90":>6s} {"final":>6s} {"end":16s} {"contact":>7s} '
           f'{"esc":>3s} {"skip":>4s}  touched most (s)')

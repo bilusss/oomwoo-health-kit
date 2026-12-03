@@ -42,7 +42,9 @@ def main():
     # python3 bench/fullstack/m20_lattice_ab.py [m20|m21]: m21 = lattice v2 (afb0aa6) on inst1, jazzy on inst2
     sub = sys.argv[1] if len(sys.argv) > 1 else 'm20'
     if len(sys.argv) > 2:      # M23: names for inst1,inst2, e.g. tactile,off
-        BUILDS.update(zip(('1', '2'), sys.argv[2].split(',')))
+        names = sys.argv[2].split(',')
+        BUILDS.clear()
+        BUILDS.update(zip((str(i) for i in range(1, len(names) + 1)), names))
     labels = ('lr_reactive', 'lr_nav2', 'tr_reactive', 'tr_nav2', 'tl_reactive', 'tl_nav2')
     print(f'{"label":12s} {"build":8s} runs valid pass r90 {"coverage":13s} {"eff@90 med (range)":22s} '
           f'final med  wps  contact esc skip  t90 med')
