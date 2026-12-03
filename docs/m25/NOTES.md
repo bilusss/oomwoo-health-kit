@@ -74,3 +74,41 @@ Nav2 StaticLayer (global costmap use_maximum: true) that the planner reads too.
   8/8 and 38 % repeats, against 6/8 and 60 %): the "v2 re-touches the boxes more" reading of m25gh was mostly
   batch-to-batch noise. Lesson: compare builds only inside one batch; 6-8 runs per cell separate big effects only.
 - v3 (6fde6fc) carries the join (costmap_join_distance 0.35 in the sim launch); if v3 wins, re-check it without.
+
+## tac3 (sim-ab run 47078964795): v1 vs v3 in the apartments, same batch; m28gh (47078969073): v3 vs v1 elsewhere
+
+| tac3 arm | reached 90 % | coverage median |
+|---|---|---|
+| v1 76b3f51 | 7/20 | 0.872 |
+| v3 6fde6fc | 5/20 | 0.663 |
+
+| m28gh label | v3 reached 90 % | v1 reached 90 % | contact s med v3 / v1 | repeat share v3 / v1 |
+|---|---|---|---|---|
+| lr_reactive | 6/6 | 3/6 | 20.0 / 17.6 | |
+| tl_reactive | 7/8 | 8/8 | 29.1 / 22.3 | 44 % / 23 % |
+| tl_nav2 | 6/6 | 6/6 | 24.4 / 21.9 | |
+
+- v3 does not recover v1's apartment results. v1 is still the best tactile variant there (tac2 and tac3), and
+  in test_room_low it re-touches less. The contact-rule bench (classification accuracy) did not predict the
+  end-to-end result: more "phantom" marking near furniture and walls does no harm on average and keeps the robot
+  out of trouble spots; its rare failure (a closed passage) costs less than the gain.
+
+## The escape budget is what ends most apartment runs (`bench/fullstack/budget_end.py`)
+
+The stock planner allows 25 escapes per run (held-bumper peel-offs + wedge reverses together, `max_escapes`); after
+that "escape budget spent; pruning pockets and continuing (no more reverses this run)": a robot pressed to a wall or
+in a chair ring stays there, skipping one waypoint every 6 s as "stuck", until the plateau rule ends the run.
+
+| batch, arm | runs | budget spent | then 10+ "stuck" skips |
+|---|---|---|---|
+| sd2 jazzy | 20 | 19 | 17 |
+| sd2 v1 | 20 | 17 | 12 |
+| tac2 jazzy / v1 / v2 | 20 each | 18 / 17 / 20 | 16 / 14 / 17 |
+| tac3 v1 / v3 | 20 each | 19 / 18 | 15 / 15 |
+
+- 25 was set in living_room (about 20 m2 of floor, 10-15 escapes per run); the apartments have 34-85 m2 of
+  cleanable floor and far more furniture. Example: tac3 v3 sd_4622525a run 1, budget spent at 676 s with 0.67
+  covered, then 30 waypoints skipped as stuck in 180 s, plateau at 0.667.
+- esc1 (sim-ab run 47093030743): jazzy + a max_escapes launch arg (branch escape-budget-arg), 25 vs 100, the 10
+  apartments x 2. If a larger budget lifts the apartment runs, the cap should scale with the run (per time or per
+  floor area) rather than be a fixed count.
