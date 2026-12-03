@@ -102,3 +102,23 @@ Percentages kept as new obstacles:
   "explained" with the arc rule at registration pose, forgets a contact the robot centre comes within 0.06 m of
   (`clear_radius`: a pushed bin's contacts go once the robot drives on), and publishes /bump_map/costmap (grid with
   /map's geometry) for a Nav2 StaticLayer, so forgotten contacts leave the costmap; the planner reads the same grid.
+
+## sd2 (run 47030683983, kit 881190c): tidy vs lived-in, jazzy vs tactile v1 (76b3f51)
+
+Office chairs roll since 4e6108c. Tidy (`_t`) = the same flat with nothing loose on the floor (no shoes, toys, bags,
+baskets, bowls, scale, umbrella stand, bean bag) and its own map. One reactive run per cell.
+
+| arm | lived-in: reached 90 % | contact s, median | tidy: reached 90 % | contact s, median |
+|---|---|---|---|---|
+| jazzy | 3/10 | 188 | 4/10 | 223 |
+| tactile v1 | 4/10 | 47 | 3/10 | 68 |
+
+- Tidying up did not help either arm: what stops jazzy is furniture, not loose things. Where jazzy ended parked for
+  good (scratchpad stuck.py): under the round pedestal table between the chairs (sd_01e6ff14, both variants), between
+  the legs of the TV unit (sd_4a785828, both), wedged by the sofa and the armchair (sd_f9cb46b7, both), at the floor
+  lamp's base (sd_9f259b03 tidy), at a rolling office chair (sd_43f2fe58 lived-in: it rolls, but the robot still
+  ends up on its base), against walls with the escape budget spent (sd_43f2fe58 tidy, sd_4622525a lived-in).
+- Tactile v1 cuts contact time to a quarter but ends 6/20 runs on a plateau with little contact (sd_9a72d277 0.380,
+  sd_d41feb2e tidy 0.118 again, sd_f9cb46b7 0.138/0.313, sd_c75a7f14 tidy 0.456, sd_9f259b03 0.571): planner loops
+  around phantom obstacles, the failure contact_rules.py traced to the 0.10 m rule (above). That is what v2 is for.
+- One run per cell: the per-apartment differences are mostly noise; the contact time is not.
