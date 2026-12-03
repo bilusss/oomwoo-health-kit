@@ -1633,7 +1633,7 @@ class Apartment:
         with open(os.path.join(out_dir, f'{name}.yaml'), 'w') as f:
             f.write(f'image: {name}.pgm\nmode: trinary\nresolution: {MAP_RES}\n'
                     f'origin: [{self.ox:.3f}, {self.oy:.3f}, 0]\nnegate: 0\noccupied_thresh: 0.65\n'
-                    f'free_thresh: 0.25\n')
+                    f'free_thresh: 0.196\n')
         x, y, yaw = self.spawn
         with open(os.path.join(out_dir, 'spawn.args'), 'w') as f:
             f.write(f'x_pose:={x:.3f} y_pose:={y:.3f} yaw:={yaw:.4f}\n')
