@@ -66,3 +66,39 @@ static: they are a real trap, and the robot cannot push 5 kg on felt pads.
     oscillating between two points in a kitchen after its contacts with a bin it had pushed away were kept as
     obstacles (sd_d41feb2e tactile). The second one is the tactile layer's missing decay: a pushed object leaves
     phantom contacts.
+
+### Correction: why sd_d41feb2e tactile ended at 0.118
+
+The trace says more than the summary above. 77-120 s: the robot had pushed the bin east and sat where the bin had
+been, boxed in by the contacts it had left on the bin's west face (0.3 m away, kept as obstacles). 150-330 s: it
+went back and forth between (-1.21, 2.92) and (-1.47, 2.78), skipping every waypoint east of the door jamb: its
+contacts with the jamb corner and the door leaf, both on the map, were placed more than 0.10 m from the mapped cells,
+counted as new obstacles, and closed the 0.55 m passage for the planner and for Nav2.
+
+## Contact rules on the recorded contacts (bench/fullstack/contact_rules.py)
+
+Every contact of the 80 sd1/sd1b runs (both arms: the recorder logs the Gazebo contact point and the touched collision
+in every run), replayed through bump_map's registration (fresh 0.3 s, refractory 0.8 s, left/right/both). Truth: a
+contact is "mapped" when its true point is within 0.075 m of an occupied/unknown cell of the run's map (5120 contacts),
+else "unmapped" (2189: desks' and coffee tables' legs under the scan plane, lamp bases, toys, the scale, shoes).
+Percentages kept as new obstacles:
+
+| rule | pose | mapped kept (phantoms) | unmapped kept (the point of the layer) |
+|---|---|---|---|
+| est10: estimate along the approach, dropped within 0.10 m of the map (tactile-obstacle-layer) | truth | 49.4 % | 97.4 % |
+| est10h: the same, estimate along the heading | truth | 16.7 % | 96.3 % |
+| arc5: dropped when the map has an obstacle within 0.05 m of the bumper half that fired | truth | 8.4 % | 96.6 % |
+| est10 | AMCL | 49.0 % | 81.5 % |
+| est10h | AMCL | 29.9 % | 79.3 % |
+| arc5 | AMCL | 19.6 % | 77.7 % |
+
+- The approach direction (motion over the last 0.5 s) is more than 30 degrees off the heading at 31 % of the contacts
+  and more than 90 at 7 %: the robot is turning or backing when the bumper fires. Estimate to true point (unmapped
+  contacts, true pose): along the approach median 0.087 m, p90 0.212; along the heading 0.068, p90 0.128.
+- AMCL sits about (-0.02, -0.025) m from the true pose in every apartment run, and in living_room/test_room on GH
+  too: nav2_amcl puts a cell's centre on its corner (navigation2 issue #6833, open since 2026-11-20). With that bias
+  taken out (`--pose amcl_nobias`) arc5 keeps 17.1 % / 79.7 %; the rest is AMCL's noise (median 0.05 m).
+- Result: tactile-v2 (ros2-tools fb1ae0f): bump_map places contacts along the heading (`place_along`), decides
+  "explained" with the arc rule at registration pose, forgets a contact the robot centre comes within 0.06 m of
+  (`clear_radius`: a pushed bin's contacts go once the robot drives on), and publishes /bump_map/costmap (grid with
+  /map's geometry) for a Nav2 StaticLayer, so forgotten contacts leave the costmap; the planner reads the same grid.
