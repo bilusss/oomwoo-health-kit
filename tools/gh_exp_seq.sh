@@ -20,10 +20,11 @@ case "$WORLD" in
   living_room)
     WARGS="world:=$(ros2 pkg prefix oomwoo_gazebo)/share/oomwoo_gazebo/worlds/living_room.world"
     WARGS="$WARGS map:=$SIM/maps/living_room.yaml x_pose:=0.32 y_pose:=1.59 yaw:=0.0 robot_radius:=0.18" ;;
-  sd:*)  # a furnished Swiss Dwellings apartment from worlds/sd (bench/worldgen/sd2gz.py): bigger, so more time
-    N=${WORLD#sd:}; D=/kit/worlds/sd/$N
-    [ -f "$D/$N.world" ] || { echo "no world $D/$N.world"; echo "rc=3" > /out/rc; exit 0; }
-    WARGS="world:=$D/$N.world map:=$D/$N.yaml $(cat "$D/spawn.args")"
+  sd:*)  # a furnished Swiss Dwellings apartment from worlds/sd (bench/worldgen/sd2gz.py): bigger, so more time.
+    # sd:<name>:day2 = the same flat a day later (chairs, small things, doors moved) against the day-1 map
+    N=${WORLD#sd:}; V=""; case "$N" in *:*) V="_${N#*:}"; N=${N%%:*} ;; esac; D=/kit/worlds/sd/$N
+    [ -f "$D/$N$V.world" ] || { echo "no world $D/$N$V.world"; echo "rc=3" > /out/rc; exit 0; }
+    WARGS="world:=$D/$N$V.world map:=$D/$N.yaml $(cat "$D/spawn.args")"
     export RUNNER_ARGS="-p max_sim_time_s:=5400.0"; WALL=10800 ;;
   *) echo "unknown WORLD $WORLD"; echo "rc=3" > /out/rc; exit 0 ;;
 esac

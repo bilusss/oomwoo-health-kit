@@ -34,6 +34,14 @@ or hall wall with 1 m free in front (the robot starts there). Door swings, the a
 of every fitting stay free, and after each piece a 50 cm walkway must still join the doors to every bed side,
 wardrobe front, chair and sofa.
 
+## A day later (`<name>_day2.world`)
+
+The same flat after a day of living in it, to be run against the day-1 map: dining and desk chairs pulled out or
+pushed in, shoes, toys, bags, baskets, lamps, bins and pet bowls moved by 10 to 50 cm, and about a third of the open
+doors half shut (30 to 60 degrees). A move is kept only if it hits no wall and no other piece at robot height.
+`<name>_day2.json` lists the moves; in `<name>_day2_plan.png` magenta marks what the LiDAR sees now on cells the map
+calls free. On GitHub Actions: `"world": "sd:<name>:day2"`.
+
 ## The suite
 
 `meter m2`: what coverage_meter counts as cleanable from the map. `robot m2`: what the robot can physically reach and
@@ -71,4 +79,4 @@ To regenerate (the dataset stays outside the repo):
     uv run --no-project --with pandas --with pyarrow --with shapely python -I bench/worldgen/sd_extract.py \
         <swiss-dwellings>/geometries.csv candidates.parquet 60
     uv run --no-project --with pandas --with pyarrow --with shapely --with numpy --with scipy --with matplotlib \
-        python -I bench/worldgen/sd2gz.py candidates.parquet worlds/sd 9a72d277 d41feb2e ...
+        python -I bench/worldgen/sd2gz.py candidates.parquet worlds/sd 9a72d277 d41feb2e ... --day2

@@ -145,6 +145,8 @@ class Item:
     fixed: bool = False              # from the dataset
     access: list = None              # zones that must stay reachable on foot (default: the clear zones)
     top: tuple = None                # kitchen counter: frame, width, depth (for the sink and hob)
+    chunks: list = None              # movable sub-assemblies: (first part, end part, pivot, pull-out direction)
+    hinge: tuple = None              # door leaf: hinge point, direction of the opening, room normal
 
 
 def legs4(F, u0, v0, u1, v1, inset, s, z1, mat):
@@ -306,7 +308,7 @@ def mk_dining(F, rng, shape, W, D, n_side, chair_variant):
     """Table with chairs on its long sides (rect), around it (round) or on the front only (wall). F at the centre."""
     wood = pick(rng, ['oak', 'walnut', 'white'])
     cmat = pick(rng, ['oak', 'walnut', 'black', 'white'])
-    p, fps, clears = [], [], []
+    p, fps, clears, chunks = [], [], [], []
     if shape == 'round':
         r = W / 2
         p += [F.cyl(0, 0, 0.26, 0.0, 0.03, 'metal'), F.cyl(0, 0, 0.06, 0.03, 0.72, 'metal'),
@@ -316,6 +318,7 @@ def mk_dining(F, rng, shape, W, D, n_side, chair_variant):
             a = math.pi / 4 + k * math.pi / 2
             G = F.sub(math.cos(a) * (r + 0.44), math.sin(a) * (r + 0.44), a + math.pi / 2)
             cp, cfp = mk_chair(G, rng, chair_variant, cmat)
+            chunks.append((len(p), len(p) + len(cp), G.pt(0, 0.24), -G.vec(0, 1)))
             p += cp
             fps.append(cfp)
             clears.append(G.rect(-0.22, -0.35, 0.22, 0.0))
@@ -330,11 +333,14 @@ def mk_dining(F, rng, shape, W, D, n_side, chair_variant):
                 v = side * (D / 2 + 0.44)       # seat back edge; its front is 4 cm under the table edge
                 G = F.sub(u, v, 0.0 if side < 0 else math.pi)
                 cp, cfp = mk_chair(G, rng, chair_variant, cmat)
+                chunks.append((len(p), len(p) + len(cp), G.pt(0, 0.24), -G.vec(0, 1)))
                 p += cp
                 fps.append(cfp)
                 clears.append(G.rect(-0.22, -0.35, 0.22, 0.0))
     name = f'{shape} {W:.1f}x{D:.1f}' if shape != 'round' else f'round {W:.1f}'
-    return Item('dining', f'{name}, {len(clears)} chairs {chair_variant}', p, unary_union(fps), clears)
+    it = Item('dining', f'{name}, {len(clears)} chairs {chair_variant}', p, unary_union(fps), clears)
+    it.chunks = chunks
+    return it
 
 
 def mk_desk(F, rng, W, D, variant):
@@ -350,6 +356,7 @@ def mk_desk(F, rng, W, D, variant):
         p += legs4(F, -W / 2, 0, W / 2, D, 0.03, 0.04, 0.72, 'metal')
     # office chair, pushed half under the desk: five-arm base under the LiDAR plane, only its hub reaches it
     G = F.sub(0.0, D + 0.08)
+    c0 = len(p)
     for k in range(5):
         a = math.pi / 2 + k * 2 * math.pi / 5
         H = G.sub(0, 0, a - math.pi / 2)
@@ -359,7 +366,9 @@ def mk_desk(F, rng, W, D, variant):
           G.box(-0.25, -0.25, 0.25, 0.25, 0.45, 0.53, 'charcoal', collide=False),
           G.box(-0.23, 0.22, 0.23, 0.27, 0.53, 1.05, 'charcoal', collide=False)]
     fp = unary_union([F.rect(-W / 2, 0, W / 2, D), G.circle(0, 0, 0.34)])
-    return Item('desk', f'{variant} {W:.1f}, office chair', p, fp, [F.rect(-W / 2, D, W / 2, D + 0.75)])
+    it = Item('desk', f'{variant} {W:.1f}, office chair', p, fp, [F.rect(-W / 2, D, W / 2, D + 0.75)])
+    it.chunks = [(c0, len(p), G.pt(0, 0), F.vec(0, 1))]
+    return it
 
 
 def mk_simple(F, kind, variant, parts, fp, clear=None):
@@ -628,6 +637,7 @@ class Apartment:
             if d.kind != 'inner':
                 continue
             it = Item('door_leaf', 'open 90', [F.box(u0, 0.0, u1, L, 0.01, 2.0, 'door')], leaf, room=rid, fixed=True)
+            it.hinge = (h, udir, n)
             self.items.append(it)
             room.fps.append(leaf)
             d.leaf_arc = (h, udir, n, L)
@@ -1380,6 +1390,110 @@ class Apartment:
                     return
         raise RuntimeError('no place for the dock')
 
+
+    # ------------------------------------------------------------------------------------------- a day later
+    MOVABLE = ('toy', 'shoes', 'bag', 'laundry_basket', 'bean_bag', 'pet_bowls', 'scale', 'umbrella_stand',
+               'coat_stand', 'floor_lamp', 'bin')
+
+    def lidar_occ(self, pred=lambda p: p.lidar, walls=True):
+        """Map cells the current parts that satisfy pred cover (by default: what the LiDAR plane hits, walls too)."""
+        X, Y, fx, fy, nx, ny, k, wall = self._grid
+        lid = wall.copy() if walls else np.zeros_like(wall)
+        for it in self.items:
+            for p in it.parts:
+                if not pred(p):
+                    continue
+                g = p.footprint()
+                b = g.bounds
+                i0, i1 = max(0, int((b[0] - self.ox) / FINE) - 1), min(fx, int((b[2] - self.ox) / FINE) + 2)
+                j0, j1 = max(0, int((b[1] - self.oy) / FINE) - 1), min(fy, int((b[3] - self.oy) / FINE) + 2)
+                if i1 <= i0 or j1 <= j0:
+                    continue
+                msk = shapely.contains_xy(g, X[j0:j1, i0:i1], Y[j0:j1, i0:i1])
+                if not msk.any():
+                    cx = min(max(int((g.centroid.x - self.ox) / FINE), 0), fx - 1)
+                    cy = min(max(int((g.centroid.y - self.oy) / FINE), 0), fy - 1)
+                    msk[min(max(cy - j0, 0), msk.shape[0] - 1), min(max(cx - i0, 0), msk.shape[1] - 1)] = True
+                lid[j0:j1, i0:i1] |= msk
+        return lid.reshape(ny, k, nx, k).any(axis=(1, 3))
+
+    def day2(self, seed):
+        """The same flat a day later, against the day-1 map: dining and desk chairs pulled out or pushed in, shoes,
+        toys, bags, baskets, lamps and bins moved, about a third of the open doors half shut. Each move is kept only
+        if it hits no wall and no other piece (at robot height) and stays on the floor."""
+        from shapely.strtree import STRtree
+        rng = np.random.default_rng(seed)
+        moves = []
+
+        def low(parts):
+            return [q.footprint() for q in parts if q.collide and q.z0 < 0.25]
+
+        def moved(parts, pivot, ang, dx, dy):
+            c, s = math.cos(ang), math.sin(ang)
+            out = []
+            for q in parts:
+                x, y = q.x - pivot[0], q.y - pivot[1]
+                out.append(Part(q.kind, pivot[0] + c * x - s * y + dx, pivot[1] + s * x + c * y + dy, q.yaw + ang,
+                                q.sx, q.sy, q.z0, q.z1, q.mat, q.collide))
+            return out
+
+        def try_move(it, i0, i1, propose, label):
+            mine = set(range(i0, i1))
+            others = [g for jt in self.items for j, q in enumerate(jt.parts)
+                      if not (jt is it and j in mine) and q.collide and q.z0 < 0.25 for g in [q.footprint()]]
+            others.append(self.band)
+            tree = STRtree(others)
+            for _ in range(25):
+                pivot, ang, dx, dy = propose()
+                new = moved(it.parts[i0:i1], pivot, ang, dx, dy)
+                fps = low(new)
+                if not fps or not all(self.floor_buf.contains(g) for g in fps):
+                    continue
+                if any(others[j].intersection(g).area > 1e-4 for g in fps for j in tree.query(g)):
+                    continue
+                it.parts[i0:i1] = new
+                moves.append(f'{it.name or it.kind}: {label} ({math.degrees(ang):+.0f} deg, {math.hypot(dx, dy):.2f} m)')
+                return True
+            return False
+        for it in self.items:
+            if it.kind == 'door_leaf' and it.hinge is not None and rng.random() < 0.35:
+                h, udir, n = it.hinge
+                sgn = 1.0 if n[0] * udir[1] - n[1] * udir[0] > 0 else -1.0
+                th = math.radians(float(rng.uniform(30, 60)))
+                try_move(it, 0, len(it.parts), lambda: (h, sgn * th, 0.0, 0.0), 'half shut')
+            elif it.chunks:
+                for i0, i1, pivot, out_dir in it.chunks:
+                    if rng.random() < 0.7:
+                        def prop(pivot=pivot, out_dir=out_dir):
+                            d = float(rng.uniform(0.05, 0.35)) if it.kind == 'dining' else float(rng.uniform(0.1, 0.5))
+                            side = float(rng.uniform(-0.08, 0.08))
+                            dx, dy = out_dir * d + np.array([-out_dir[1], out_dir[0]]) * side
+                            ang = math.radians(float(rng.uniform(-15, 15) if it.kind == 'dining' else rng.uniform(-90, 90)))
+                            return pivot, ang, float(dx), float(dy)
+                        try_move(it, i0, i1, prop, 'chair moved')
+            elif it.kind in self.MOVABLE and rng.random() < 0.8:
+                c = it.fp.centroid
+
+                def prop(c=c):
+                    r, a = float(rng.uniform(0.1, 0.45)), float(rng.uniform(0, 2 * math.pi))
+                    return (c.x, c.y), math.radians(float(rng.uniform(-35, 35))), r * math.cos(a), r * math.sin(a)
+                try_move(it, 0, len(it.parts), prop, 'moved')
+        self.day2_moves = moves
+        occ2 = self.lidar_occ()
+        self.day2_new = occ2 & (self.map_img == 254)       # what the LiDAR sees now on cells the map calls free
+        self.day2_gone = ~occ2 & (self.map_img == 0) & self.map_free_c_near
+        self.bump_only = self.lidar_occ(lambda p: p.blocks and not p.lidar, walls=False)
+        return moves
+
+    def write_day2(self, out_dir, name):
+        with open(os.path.join(out_dir, f'{name}_day2.world'), 'w') as f:
+            f.write(self.sdf(name + '_day2', note='Day-2 variant: the same flat a day later, run against the day-1 map '
+                                                  f'{name}.yaml (chairs, small things and some doors moved).'))
+        with open(os.path.join(out_dir, f'{name}_day2.json'), 'w') as f:
+            json.dump(dict(name=name + '_day2', map=f'{name}.yaml', moves=self.day2_moves,
+                           new_obstacle_cells=int(self.day2_new.sum()), gone_cells=int(self.day2_gone.sum())), f,
+                      indent=1)
+
     # ------------------------------------------------------------------------------------------- output
     def build(self):
         self.fittings()
@@ -1401,6 +1515,7 @@ class Apartment:
         X, Y = np.meshgrid(xs, ys)
         shapely.prepare(self.band)
         wall = shapely.contains_xy(self.band, X, Y)
+        self._grid = (X, Y, fx, fy, nx, ny, k, wall)
         flo = shapely.contains_xy(self.floor, X, Y)
         self.wall_rects = merge_rects(wall, self.ox, self.oy, FINE)
         lid = wall.copy()
@@ -1444,6 +1559,7 @@ class Apartment:
         img[free] = 254
         img[occ & near] = 0
         self.map_img = img
+        self.map_free_c_near = near
         self.map_free = free
         # what the robot can physically reach and clean, vs what the map promises
         block_c = any_(blk)
@@ -1505,7 +1621,7 @@ class Apartment:
             json.dump(meta, f, indent=1)
         return meta
 
-    def sdf(self, name):
+    def sdf(self, name, note=''):
         x, y, yaw = self.spawn
         out = ['<?xml version="1.0" ?>',
                f'<!-- {name}: furnished apartment for the coverage regression, generated by',
@@ -1514,7 +1630,8 @@ class Apartment:
                f'     apartment {self.id}. Changes: rotated to the main wall axis, inner doors open',
                '     (leaf at 90 degrees), entrance and balcony doors closed, walls rebuilt as boxes from the floor',
                f'     outline, furniture added by rules (seed {self.seed}). Spawn: x_pose:={x:.3f} y_pose:={y:.3f}',
-               f'     yaw:={yaw:.4f}. Primitives only: gpu_lidar under llvmpipe misses meshes. -->',
+               f'     yaw:={yaw:.4f}. Primitives only: gpu_lidar under llvmpipe misses meshes.' + (f'\n     {note}' if note else '')
+               + ' -->',
                '<sdf version="1.8">', '  <world name="default">',
                '    <physics type="ode">', '      <real_time_update_rate>200</real_time_update_rate>',
                '      <max_step_size>0.005</max_step_size>', '      <real_time_factor>1</real_time_factor>',
@@ -1652,7 +1769,7 @@ def load(df, apt_id):
 
 
 # ----------------------------------------------------------------------------------------------- preview
-def render(apt, path, title):
+def render(apt, path, title, day2=False):
     import matplotlib
     matplotlib.use('Agg')
     import matplotlib.pyplot as plt
@@ -1707,6 +1824,8 @@ def render(apt, path, title):
     rgb[only & (img == 254)] = (0.98, 0.55, 0.1)
     blocked = apt.map_free & ~apt.robot_clean & ~only
     rgb[blocked] = (0.65, 0.78, 0.95)
+    if day2:
+        rgb[apt.day2_new] = (0.85, 0.1, 0.45)
     ext = (apt.ox, apt.ox + img.shape[1] * MAP_RES, apt.oy, apt.oy + img.shape[0] * MAP_RES)
     ax.imshow(rgb, origin='lower', extent=ext, interpolation='nearest')
     # outlines of what the robot drives under
@@ -1719,7 +1838,8 @@ def render(apt, path, title):
     s = apt.stats
     ax.set_title(f"robot's view: map at 8.8 cm  |  cleanable {s['robot_cleanable_m2']} m², map promises "
                  f"{s['meter_cleanable_m2']} m²", fontsize=10)
-    ax.legend(handles=[Line2D([], [], color='#141414', lw=6, label='LiDAR sees it (map: occupied)'),
+    extra = [Line2D([], [], color='#d91a73', lw=6, label='seen now, free on the day-1 map')] if day2 else []
+    ax.legend(handles=extra + [Line2D([], [], color='#141414', lw=6, label='LiDAR sees it (map: occupied)'),
                        Line2D([], [], color='#fa8c1a', lw=6, label='bumper only: under the LiDAR plane'),
                        Line2D([], [], color='#a6c7f2', lw=6, label='free on the map, out of the robot\'s reach'),
                        Line2D([], [], color='#2a8a3a', lw=1, ls='--', label='furniture it can drive under'),
@@ -1739,6 +1859,7 @@ def main():
     ap.add_argument('apartments', nargs='+', help='APARTMENT_ID or APARTMENT_ID=NAME')
     ap.add_argument('--seed', type=int, default=1)
     ap.add_argument('--stats', help='no worlds: write one CSV line of stats per apartment to this file')
+    ap.add_argument('--day2', action='store_true', help='also write <name>_day2.world: the flat a day later')
     args = ap.parse_args()
     if args.stats:
         df = pd.read_parquet(args.candidates)
@@ -1768,6 +1889,11 @@ def main():
         meta = apt.write(d, name)
         render(apt, os.path.join(d, f'{name}_plan.png'), f'{name}  ({apt.floor.area:.0f} m², {len(apt.rooms)} rooms, '
                                                           f'seed {args.seed})')
+        if args.day2:
+            moves = apt.day2(int(hashlib.sha256(f'{apt_id}:day2'.encode()).hexdigest()[:8], 16))
+            apt.write_day2(d, name)
+            render(apt, os.path.join(d, f'{name}_day2_plan.png'), f'{name}, a day later ({len(moves)} changes)',
+                   day2=True)
         print(name, json.dumps(meta['stats']), '; '.join(apt.notes))
 
 
