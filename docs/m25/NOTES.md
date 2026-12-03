@@ -112,3 +112,20 @@ in a chair ring stays there, skipping one waypoint every 6 s as "stuck", until t
 - esc1 (sim-ab run 47093030743): jazzy + a max_escapes launch arg (branch escape-budget-arg), 25 vs 100, the 10
   apartments x 2. If a larger budget lifts the apartment runs, the cap should scale with the run (per time or per
   floor area) rather than be a fixed count.
+
+### esc1 (sim-ab run 47093030743): jazzy, max_escapes 25 vs 100, 10 apartments x 2, same build
+
+| arm | reached 90 % | coverage mean / median | budget spent, then 10+ stuck skips |
+|---|---|---|---|
+| 25 (stock) | 9/20 | 0.692 / 0.856 | 19 / 14 |
+| 100 | 11/20 | 0.802 / 0.905 | 7 / 4 |
+
+- Per apartment (mean of the 2 runs): sd_f9cb46b7 0.23 -> 0.90, sd_43f2fe58 0.60 -> 0.90, sd_c75a7f14 0.70 -> 0.93,
+  sd_4a785828 0.32 -> 0.50; about equal in five; worse in sd_01e6ff14 (0.46 -> 0.35, the floor lamp's base instead
+  of the dining table) and sd_ac7ce973 (one early plateau at 0.647 with 22 escapes, budget not involved).
+- Cost: more time escaping (eff@90 about 0.46-0.53 instead of 0.55-0.64 where both reach 90 %).
+- Jazzy at 25 here: median 0.856; in tac2 the same build scored 0.654. Bimodal runs (about 0.9 or about 0.3-0.6) make
+  batch medians jump; only same-batch comparisons count.
+- Next (esc2, run 47106719337 + esc2lr 47106724847): branch escape-budget-arg fd4ae9b adds escape_window_sec (the cap
+  counts only the last N seconds); stock vs 25 per 600 s vs 100 per run in the apartments, stock vs 25 per 600 s in
+  living_room.
