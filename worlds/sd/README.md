@@ -25,6 +25,11 @@ heights (and no meshes: gpu_lidar under llvmpipe misses them):
   and chair tops. Only the legs are on the map.
 - Variants are drawn per piece (seeded): bed on legs or solid, sofa on legs, low or skirted, shower enclosure,
   walk-in or tray with a curtain, toilet wall-hung or standing, and a clutter level per flat (0 tidy to 2).
+- Light things are free bodies with their real mass and a floor friction of 0.3, so the robot pushes them as a real
+  one does: shoes (0.6 kg a pair), toys, bags, laundry baskets, pet bowls, the bathroom scale, bins, umbrella stands,
+  bean bags. Static, they acted as 6 cm kerbs the robot wedged on (first GitHub runs, sd1).
+- Doors are left open the way people leave them: swung until the leaf rests on the wall it hangs in (about 170
+  degrees) or on whatever stops it first; square to the wall only when nothing does.
 
 Placement rules: beds with the headboard to a wall and 55 cm free at the sides (single beds along a wall, head in a
 corner), wardrobes away from windows with 70 cm in front, the sofa on the wall with the most depth ahead and the TV
@@ -51,15 +56,15 @@ LiDAR plane. `axis`: share of the wall length on the two main axes (below 1: ang
 
 | world | m2 | rooms | roles | pieces | meter m2 | robot reaches | bump-only m2 | axis |
 |---|---|---|---|---|---|---|---|---|
-| `sd_9a72d277` | 45 | 5 | bath, living, hall, kitchen, bedroom | 16 | 25.5 | 99.0 % | 0.34 | 1.00 |
-| `sd_d41feb2e` | 47 | 5 | kitchen, bedroom, living, bath, hall | 19 | 27.4 | 99.7 % | 0.35 | 1.00 |
-| `sd_4622525a` | 55 | 5 | bath, kitchen, bedroom, living, hall | 16 | 31.4 | 99.5 % | 0.44 | 1.00 |
+| `sd_9a72d277` | 45 | 5 | bath, living, hall, kitchen, bedroom | 15 | 25.3 | 100.0 % | 0.09 | 1.00 |
+| `sd_d41feb2e` | 47 | 5 | kitchen, bedroom, living, bath, hall | 19 | 29.3 | 99.2 % | 0.46 | 1.00 |
+| `sd_4622525a` | 55 | 5 | bath, kitchen, bedroom, living, hall | 15 | 35.9 | 99.5 % | 0.45 | 1.00 |
 | `sd_01e6ff14` | 65 | 5 | bedroom, hall, kitchen, bath, living | 16 | 42.2 | 98.7 % | 0.86 | 0.93 |
-| `sd_c75a7f14` | 70 | 6 | bedroom, bedroom2, kitchen, living, hall, bath | 22 | 38.5 | 99.2 % | 0.45 | 0.99 |
-| `sd_4a785828` | 89 | 6 | kitchen, bedroom2, hall, bedroom, living, bath | 25 | 59.6 | 99.5 % | 0.63 | 1.00 |
-| `sd_9f259b03` | 92 | 7 | 2x bath, living, bedroom, kitchen, bedroom2, hall | 24 | 61.8 | 99.7 % | 0.17 | 1.00 |
-| `sd_43f2fe58` | 95 | 9 | kitchen, 2x bath, living, 2x hall, bedroom, 2x kids | 24 | 55.8 | 99.4 % | 1.30 | 0.82 |
-| `sd_ac7ce973` | 99 | 7 | 2x bath, kitchen, bedroom, bedroom2, living, hall | 25 | 65.6 | 99.9 % | 0.21 | 1.00 |
+| `sd_c75a7f14` | 70 | 6 | bedroom, bedroom2, kitchen, living, hall, bath | 20 | 39.1 | 99.3 % | 0.34 | 0.99 |
+| `sd_4a785828` | 89 | 6 | kitchen, bedroom2, hall, bedroom, living, bath | 24 | 60.0 | 99.0 % | 0.66 | 1.00 |
+| `sd_9f259b03` | 92 | 7 | 2x bath, living, bedroom, kitchen, bedroom2, hall | 24 | 62.3 | 99.9 % | 0.25 | 1.00 |
+| `sd_43f2fe58` | 95 | 9 | kitchen, 2x bath, living, 2x hall, bedroom, 2x kids | 24 | 56.1 | 99.4 % | 1.30 | 0.82 |
+| `sd_ac7ce973` | 99 | 7 | 2x bath, kitchen, bedroom, bedroom2, living, hall | 25 | 65.8 | 99.9 % | 0.21 | 1.00 |
 | `sd_f9cb46b7` | 101 | 8 | 2x kids, kitchen, hall, 2x bath, bedroom, living | 29 | 66.4 | 98.9 % | 0.56 | 0.99 |
 
 Picked by `bench/worldgen/` from 300 candidates (residential, one floor, 30 to 140 m2, sampled evenly by size): plans

@@ -53,6 +53,12 @@ OUTDOOR = {'BALCONY', 'LOGGIA', 'TERRACE', 'PATIO', 'WINTERGARTEN', 'GARDEN'}
 PRIVACY = {'BATHROOM': 6, 'STOREROOM': 5, 'BEDROOM': 4, 'ROOM': 4, 'STUDIO': 3, 'KITCHEN': 2, 'KITCHEN_DINING': 2,
            'DINING': 2, 'LIVING_ROOM': 1, 'LIVING_DINING': 1, 'CORRIDOR': 0}
 SOURCE = ('Swiss Dwellings v3.0.0 (Archilyse AG), CC BY 4.0, https://zenodo.org/records/7788422')
+# Light things a robot vacuum pushes around instead of jamming on them: free bodies with their real mass (kg) and a
+# floor friction of 0.3. The robot (2.9 kg, wheel friction 0.2) can push up to about 5 N; static shoes behaved like
+# a 6 cm kerb the robot wedged on (sd1). Chairs, lamps, coat stands and furniture stay static.
+PUSHABLE = {'shoes': 0.6, 'toy': 0.15, 'bag': 1.0, 'laundry_basket': 1.0, 'pet_bowls': 0.4, 'scale': 1.2,
+            'bin': 1.5, 'umbrella_stand': 1.0, 'bean_bag': 2.0}
+PUSH_MU = 0.3
 
 MAT = {
     'wall': (0.86, 0.85, 0.83), 'floor': (0.74, 0.62, 0.47), 'white': (0.95, 0.95, 0.94), 'kick': (0.25, 0.25, 0.26),
@@ -605,13 +611,16 @@ class Apartment:
                                                       o['p0'] + o['n'] * 0.5])))
 
     def leaves(self):
-        """Open every inner door to 90 degrees. Of the two rooms and two hinge sides, take the one whose leaf and swing
-        stay out of the other doors' approach zones and off the fittings; then the usual habits: into the more private
-        room, hinge on the side nearer a corner, so the open leaf rests along that wall."""
+        """Open every inner door the way doors are left open: swung until the leaf rests against the wall it hangs in
+        (stop at about 170 degrees) or against a wall across its swing, whichever it meets first; 90 degrees only when
+        nothing stops it sooner. Of the two rooms and two hinge sides, take the one whose leaf and swing stay out of the
+        other doors' approach zones and off the fittings and whose leaf ends closest to a wall; then the habit of
+        swinging into the more private room."""
         zones = {id(d): [Polygon([a - (b - a) / (np.linalg.norm(b - a) + 1e-9) * 0.1, b + (b - a) /
                                   (np.linalg.norm(b - a) + 1e-9) * 0.1, b + n * 0.7, a + n * 0.7])
                          for a, b, n in d.faces.values()] for d in self.doors}
         fits_u = self.feat_union
+        shapely.prepare(self.band)
         for d in self.doors:
             if d.kind not in ('inner', 'entrance') or not d.faces:
                 continue
@@ -621,42 +630,51 @@ class Apartment:
             for rid in rooms:
                 a, b, n = d.faces[rid]
                 for h, o in ((a, b), (b, a)):
-                    leaf, swing, F, u0, u1, L, udir = self._leaf_geom(d, h, o, n)
+                    th = self._leaf_stop(d, h, o, n) if d.kind == 'inner' else math.pi / 2
+                    leaf, swing, part, L, udir = self._leaf_geom(d, h, o, n, th)
+                    end = Point(h + L * (math.cos(th) * udir + math.sin(th) * n))
                     cost = 10 * swing.intersection(others).area + 20 * leaf.intersection(others).area
                     cost += 20 * swing.intersection(fits_u).area + 0.5 * (rid != d.swing)
-                    cost += 0.3 * (self._to_corner(h, o, n) > self._to_corner(o, h, n) + 0.05)
+                    cost += 1.5 * min(end.distance(self.band), 0.6) if d.kind == 'inner' else 0.0
                     cost += 2.0 * swing.difference(self.floor).area
                     cost += float(self.rng.uniform(0, 0.05))
                     if best is None or cost < best[0]:
-                        best = (cost, rid, h, o, n)
-            _, rid, h, o, n = best
+                        best = (cost, rid, h, o, n, th)
+            _, rid, h, o, n, th = best
             d.swing = rid
-            leaf, swing, F, u0, u1, L, udir = self._leaf_geom(d, h, o, n)
+            leaf, swing, part, L, udir = self._leaf_geom(d, h, o, n, th)
             room = self.rooms[rid]
             room.keep.append(swing)
             if d.kind != 'inner':
                 continue
-            it = Item('door_leaf', 'open 90', [F.box(u0, 0.0, u1, L, 0.01, 2.0, 'door')], leaf, room=rid, fixed=True)
+            it = Item('door_leaf', f'open {math.degrees(th):.0f}', [part], leaf, room=rid, fixed=True)
             it.hinge = (h, udir, n)
             self.items.append(it)
             room.fps.append(leaf)
-            d.leaf_arc = (h, udir, n, L)
+            d.leaf_arc = (h, udir, n, L, th)
 
-    def _to_corner(self, e, other, n):
-        away = (e - other) / (np.linalg.norm(e - other) + 1e-9)
-        for k in range(1, 13):
-            if not self.floor.contains(Point(e + away * 0.05 * k + n * 0.08)):
-                return 0.05 * k
-        return 9.0
+    def _leaf_stop(self, d, h, o, n):
+        """Largest opening angle in [90, 170] degrees at which the leaf touches no wall or fitting and its swing
+        crosses no fitting."""
+        for deg in range(170, 89, -4):
+            th = math.radians(deg)
+            leaf, swing, _, _, _ = self._leaf_geom(d, h, o, n, th)
+            if leaf.intersection(self.band).area < 2e-4 and leaf.intersection(self.feat_union).area < 2e-4 \
+                    and swing.intersection(self.feat_union).area < 2e-3 and self.floor_buf.contains(leaf):
+                return th
+        return math.pi / 2
 
-    def _leaf_geom(self, d, h, o, n):
+    def _leaf_geom(self, d, h, o, n, th=math.pi / 2):
+        """Leaf opened th from shut (0: across the opening, pi/2: square to the wall, pi: flat on the wall)."""
         L = d.width - 0.02
         udir = (o - h) / (np.linalg.norm(o - h) + 1e-9)
-        arc = [h] + [h + (L + 0.05) * (math.cos(t) * udir + math.sin(t) * n) for t in np.linspace(0, math.pi / 2, 13)]
-        yaw = math.atan2(n[1], n[0]) - math.pi / 2
-        F = Frame(h[0], h[1], yaw)
-        u0, u1 = (0.0, 0.04) if np.dot(F.vec(1, 0), udir) > 0 else (-0.04, 0.0)
-        return F.rect(u0, 0.0, u1, L), Polygon(arc), F, u0, u1, L, udir
+        dv = math.cos(th) * udir + math.sin(th) * n            # along the leaf, from the hinge
+        tv = math.sin(th) * udir - math.cos(th) * n            # across it, the side the 4 cm thickness goes
+        leaf = Polygon([h, h + L * dv, h + L * dv + 0.04 * tv, h + 0.04 * tv])
+        c = h + 0.5 * L * dv + 0.02 * tv
+        part = Part('box', float(c[0]), float(c[1]), math.atan2(dv[1], dv[0]), L, 0.04, 0.01, 2.0, 'door', True)
+        arc = [h] + [h + (L + 0.05) * (math.cos(t) * udir + math.sin(t) * n) for t in np.linspace(0, th, 25)]
+        return leaf, Polygon(arc).buffer(0), part, L, udir
 
     def _roles(self):
         living = {'LIVING_ROOM', 'LIVING_DINING', 'STUDIO', 'KITCHEN_DINING'}
@@ -1621,6 +1639,7 @@ class Apartment:
             spawn=dict(x=round(x, 3), y=round(y, 3), yaw=round(yaw, 4)), stats=self.stats, notes=self.notes,
             rooms=[dict(id=r.rid, type=r.sub, role=r.role, m2=round(r.area, 2)) for r in self.rooms],
             items=[dict(name=i.name, kind=i.kind, variant=i.variant, room=i.room, fixed=i.fixed,
+                        pushable_kg=PUSHABLE.get(i.kind),
                         x=round(i.fp.centroid.x, 3), y=round(i.fp.centroid.y, 3)) for i in self.items])
         with open(os.path.join(out_dir, f'{name}.json'), 'w') as f:
             json.dump(meta, f, indent=1)
@@ -1668,13 +1687,25 @@ class Apartment:
             k = it.kind
             names[k] = names.get(k, 0) + 1
             it.name = f'{k}_{names[k]}'
-            out += model_xml(it.name, it.parts)
+            out += model_xml(it.name, it.parts, PUSHABLE.get(it.kind))
         out += ['  </world>', '</sdf>', '']
         return '\n'.join(out)
 
 
-def model_xml(name, parts):
-    out = [f'    <model name="{name}">', '      <static>true</static>', '      <link name="link">']
+def model_xml(name, parts, mass=None):
+    out = [f'    <model name="{name}">', f'      <static>{"false" if mass else "true"}</static>', '      <link name="link">']
+    fric = ''
+    if mass:
+        cps = [p for p in parts if p.collide and p.z1 > p.z0]
+        b = unary_union([p.footprint() for p in cps]).bounds
+        z0, z1 = min(p.z0 for p in cps), max(p.z1 for p in cps)
+        cx, cy, cz = (b[0] + b[2]) / 2, (b[1] + b[3]) / 2, (z0 + z1) / 2
+        dx, dy, dz = b[2] - b[0], b[3] - b[1], z1 - z0
+        ixx, iyy, izz = mass / 12 * (dy * dy + dz * dz), mass / 12 * (dx * dx + dz * dz), mass / 12 * (dx * dx + dy * dy)
+        out.append(f'        <inertial><pose>{cx:.4f} {cy:.4f} {cz:.4f} 0 0 0</pose><mass>{mass}</mass><inertia>'
+                   f'<ixx>{ixx:.6f}</ixx><ixy>0</ixy><ixz>0</ixz><iyy>{iyy:.6f}</iyy><iyz>0</iyz><izz>{izz:.6f}</izz>'
+                   '</inertia></inertial>')
+        fric = (f'<surface><friction><ode><mu>{PUSH_MU}</mu><mu2>{PUSH_MU}</mu2></ode></friction></surface>')
     for i, p in enumerate(parts):
         zc, h = (p.z0 + p.z1) / 2, p.z1 - p.z0
         if h <= 0:
@@ -1687,7 +1718,7 @@ def model_xml(name, parts):
         r, g, b = MAT[p.mat]
         mat = f'<material><ambient>{r} {g} {b} 1</ambient><diffuse>{r} {g} {b} 1</diffuse></material>'
         if p.collide:
-            out.append(f'        <collision name="c{i}">{pose}<geometry>{geo}</geometry></collision>')
+            out.append(f'        <collision name="c{i}">{pose}<geometry>{geo}</geometry>{fric}</collision>')
         out.append(f'        <visual name="v{i}">{pose}<geometry>{geo}</geometry>{mat}</visual>')
     out += ['      </link>', '    </model>']
     return out
@@ -1800,8 +1831,8 @@ def render(apt, path, title, day2=False):
             fill(ax, d.poly.intersection(apt.band), fc='#9b7b5a' if d.kind == 'entrance' else '#c9b79e', ec='none',
                  zorder=2)
         if getattr(d, 'leaf_arc', None) is not None:
-            h, udir, n, L = d.leaf_arc
-            t = np.linspace(0, math.pi / 2, 20)
+            h, udir, n, L, th = d.leaf_arc
+            t = np.linspace(0, th, 30)
             pts = h + L * (np.cos(t)[:, None] * udir + np.sin(t)[:, None] * n)
             ax.plot(pts[:, 0], pts[:, 1], color='#999', lw=0.6, ls=':', zorder=3)
     parts = [(p, it) for it in apt.items for p in it.parts]

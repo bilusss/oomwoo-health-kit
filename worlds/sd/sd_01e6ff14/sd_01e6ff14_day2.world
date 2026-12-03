@@ -563,15 +563,15 @@
     <model name="door_leaf_1">
       <static>true</static>
       <link name="link">
-        <collision name="c0"><pose>-0.6309 -5.8316 1.0050 0 0 -3.14179</pose><geometry><box><size>0.0400 1.2800 1.9900</size></box></geometry></collision>
-        <visual name="v0"><pose>-0.6309 -5.8316 1.0050 0 0 -3.14179</pose><geometry><box><size>0.0400 1.2800 1.9900</size></box></geometry><material><ambient>0.94 0.93 0.91 1</ambient><diffuse>0.94 0.93 0.91 1</diffuse></material></visual>
+        <collision name="c0"><pose>-0.6309 -5.8316 1.0050 0 0 -1.57099</pose><geometry><box><size>1.2800 0.0400 1.9900</size></box></geometry></collision>
+        <visual name="v0"><pose>-0.6309 -5.8316 1.0050 0 0 -1.57099</pose><geometry><box><size>1.2800 0.0400 1.9900</size></box></geometry><material><ambient>0.94 0.93 0.91 1</ambient><diffuse>0.94 0.93 0.91 1</diffuse></material></visual>
       </link>
     </model>
     <model name="door_leaf_2">
       <static>true</static>
       <link name="link">
-        <collision name="c0"><pose>0.7238 3.5414 1.0050 0 0 -0.74808</pose><geometry><box><size>0.0400 0.8800 1.9900</size></box></geometry></collision>
-        <visual name="v0"><pose>0.7238 3.5414 1.0050 0 0 -0.74808</pose><geometry><box><size>0.0400 0.8800 1.9900</size></box></geometry><material><ambient>0.94 0.93 0.91 1</ambient><diffuse>0.94 0.93 0.91 1</diffuse></material></visual>
+        <collision name="c0"><pose>0.7678 3.4985 1.0050 0 0 0.68309</pose><geometry><box><size>0.8800 0.0400 1.9900</size></box></geometry></collision>
+        <visual name="v0"><pose>0.7678 3.4985 1.0050 0 0 0.68309</pose><geometry><box><size>0.8800 0.0400 1.9900</size></box></geometry><material><ambient>0.94 0.93 0.91 1</ambient><diffuse>0.94 0.93 0.91 1</diffuse></material></visual>
       </link>
     </model>
     <model name="sofa_1">
@@ -784,11 +784,12 @@
       </link>
     </model>
     <model name="shoes_1">
-      <static>true</static>
+      <static>false</static>
       <link name="link">
-        <collision name="c0"><pose>0.9025 7.0900 0.0315 0 0 -3.14159</pose><geometry><box><size>0.1050 0.2800 0.0630</size></box></geometry></collision>
+        <inertial><pose>0.8400 7.0900 0.0315 0 0 0</pose><mass>0.6</mass><inertia><ixx>0.004119</ixx><ixy>0</ixy><ixz>0</ixz><iyy>0.002844</iyy><iyz>0</iyz><izz>0.006565</izz></inertia></inertial>
+        <collision name="c0"><pose>0.9025 7.0900 0.0315 0 0 -3.14159</pose><geometry><box><size>0.1050 0.2800 0.0630</size></box></geometry><surface><friction><ode><mu>0.3</mu><mu2>0.3</mu2></ode></friction></surface></collision>
         <visual name="v0"><pose>0.9025 7.0900 0.0315 0 0 -3.14159</pose><geometry><box><size>0.1050 0.2800 0.0630</size></box></geometry><material><ambient>0.56 0.39 0.25 1</ambient><diffuse>0.56 0.39 0.25 1</diffuse></material></visual>
-        <collision name="c1"><pose>0.7775 7.0900 0.0315 0 0 -3.14159</pose><geometry><box><size>0.1050 0.2800 0.0630</size></box></geometry></collision>
+        <collision name="c1"><pose>0.7775 7.0900 0.0315 0 0 -3.14159</pose><geometry><box><size>0.1050 0.2800 0.0630</size></box></geometry><surface><friction><ode><mu>0.3</mu><mu2>0.3</mu2></ode></friction></surface></collision>
         <visual name="v1"><pose>0.7775 7.0900 0.0315 0 0 -3.14159</pose><geometry><box><size>0.1050 0.2800 0.0630</size></box></geometry><material><ambient>0.56 0.39 0.25 1</ambient><diffuse>0.56 0.39 0.25 1</diffuse></material></visual>
       </link>
     </model>
@@ -803,9 +804,10 @@
       </link>
     </model>
     <model name="scale_1">
-      <static>true</static>
+      <static>false</static>
       <link name="link">
-        <collision name="c0"><pose>1.6188 3.7123 0.0150 0 0 -0.40948</pose><geometry><box><size>0.3000 0.3000 0.0300</size></box></geometry></collision>
+        <inertial><pose>1.6188 3.7123 0.0150 0 0 0</pose><mass>1.2</mass><inertia><ixx>0.015664</ixx><ixy>0</ixy><ixz>0</ixz><iyy>0.015664</iyy><iyz>0</iyz><izz>0.031148</izz></inertia></inertial>
+        <collision name="c0"><pose>1.6188 3.7123 0.0150 0 0 -0.40948</pose><geometry><box><size>0.3000 0.3000 0.0300</size></box></geometry><surface><friction><ode><mu>0.3</mu><mu2>0.3</mu2></ode></friction></surface></collision>
         <visual name="v0"><pose>1.6188 3.7123 0.0150 0 0 -0.40948</pose><geometry><box><size>0.3000 0.3000 0.0300</size></box></geometry><material><ambient>0.7 0.85 0.9 1</ambient><diffuse>0.7 0.85 0.9 1</diffuse></material></visual>
       </link>
     </model>
