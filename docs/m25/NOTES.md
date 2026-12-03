@@ -129,3 +129,16 @@ in a chair ring stays there, skipping one waypoint every 6 s as "stuck", until t
 - Next (esc2, run 47106719337 + esc2lr 47106724847): branch escape-budget-arg fd4ae9b adds escape_window_sec (the cap
   counts only the last N seconds); stock vs 25 per 600 s vs 100 per run in the apartments, stock vs 25 per 600 s in
   living_room.
+
+## M25 local (this machine, tools/m25_chain.sh): v2 acc2a5a on vs off, same protocol as M23 local (v1)
+
+| label | v2 on: reached 90 % | off | contact s on / off | v1 on (M23) | off (M23) |
+|---|---|---|---|---|---|
+| lr_reactive (10) | 6/10 | 10/10 | 22.0 / 25.5 | 2/10 | 8/10 |
+| lr_nav2 (6) | 6/6 | 5/6 | 19.4 / 30.9 | 2/6 | 4/6 |
+| tr_nav2 (3) | 3/3 | 3/3 | 1.7 / 1.4 | 3/3 | 3/3 |
+
+- On this (fast) machine the layer costs living_room some coverage with the reactive executor (runs end at
+  0.87-0.90: skipped waypoints near contacts), v1 much more than v2; with nav2 v2 is ahead of off. On GitHub
+  (slower runners) neither version lost anything in living_room. The 90 % line in living_room sits inside the run
+  spread (off: 0.900-0.931), so a 1-2 % loss decides it.
