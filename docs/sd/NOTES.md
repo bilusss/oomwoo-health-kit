@@ -77,7 +77,7 @@ counted as new obstacles, and closed the 0.55 m passage for the planner and for 
 
 ## Contact rules on the recorded contacts (bench/fullstack/contact_rules.py)
 
-Every contact of the 80 sd1/sd1b runs (both arms: the recorder logs the Gazebo contact point and the touched collision
+Every contact of the 40 sd1/sd1b runs (10 apartments x 2 arms x 2 batches; the recorder logs the Gazebo contact point and the touched collision
 in every run), replayed through bump_map's registration (fresh 0.3 s, refractory 0.8 s, left/right/both). Truth: a
 contact is "mapped" when its true point is within 0.075 m of an occupied/unknown cell of the run's map (5120 contacts),
 else "unmapped" (2189: desks' and coffee tables' legs under the scan plane, lamp bases, toys, the scale, shoes).

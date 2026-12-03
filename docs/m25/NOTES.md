@@ -106,8 +106,8 @@ in a chair ring stays there, skipping one waypoint every 6 s as "stuck", until t
 | tac2 jazzy / v1 / v2 | 20 each | 18 / 17 / 20 | 16 / 14 / 17 |
 | tac3 v1 / v3 | 20 each | 19 / 18 | 15 / 15 |
 
-- 25 was set in living_room (about 20 m2 of floor, 10-15 escapes per run); the apartments have 34-85 m2 of
-  cleanable floor and far more furniture. Example: tac3 v3 sd_4622525a run 1, budget spent at 676 s with 0.67
+- 25 was set in living_room (13.6 m2 cleanable by the coverage meter, 10-15 escapes per run); the apartments have
+  25-66 m2 cleanable by the meter (worlds/sd/README) and far more furniture. Example: tac3 v3 sd_4622525a run 1, budget spent at 676 s with 0.67
   covered, then 30 waypoints skipped as stuck in 180 s, plateau at 0.667.
 - esc1 (sim-ab run 47093030743): jazzy + a max_escapes launch arg (branch escape-budget-arg), 25 vs 100, the 10
   apartments x 2. If a larger budget lifts the apartment runs, the cap should scale with the run (per time or per
