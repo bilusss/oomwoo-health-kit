@@ -152,6 +152,30 @@ in a chair ring stays there, skipping one waypoint every 6 s as "stuck", until t
   5 tactile + window, 6 tactile + 100. Summaries: `sd_summary.py esc3 stock,win,e100,tac,tacwin,tac100`,
   `m20_lattice_ab.py esc3 stock,win,e100,tac,tacwin,tac100`, `budget_end.py`.
 
+### esc3 results (fetched 2026-12-13; build 1e97484 = tactile v1 + escape-budget-arg b07ee0d)
+
+Apartments, 20 runs per arm (`sd_summary.py esc3 ... > s.txt; uv run --no-project --with scipy python
+bench/fullstack/arm_stats.py s.txt`; p against stock: Fisher for "reached 90 %", permutation for the mean):
+
+| arm | reached 90 % | p | coverage mean / median | p | budget spent, then 10+ stuck skips | contact s/run |
+|---|---|---|---|---|---|---|
+| stock (25 per run) | 6/20 | | 0.726 / 0.759 | | 20 / 16 | 183 |
+| 25 per 600 s | 12/20 | 0.11 | 0.765 / 0.910 | 0.57 | 17 / 13 | 184 |
+| 100 per run | 11/20 | 0.20 | 0.786 / 0.915 | 0.40 | 8 / 6 | 145 |
+| tactile | 9/20 | 0.51 | 0.749 / 0.888 | 0.75 | 18 / 13 | 62 |
+| tactile + window | 9/20 | 0.51 | 0.781 / 0.888 | 0.41 | 14 / 11 | 66 |
+| tactile + 100 | 11/20 | 0.20 | 0.761 / 0.906 | 0.64 | 0 / 0 | 58 |
+
+- living_room x4 per arm: all arms alike (0.89-0.91 mean, 3/4 reach 90 % except tactile and tactile + 100 at 1/4,
+  p 0.49); contact 27 s stock vs 17-20 s with tactile.
+- Replicated: a larger cap cuts the runs that end wedged after the budget (stock 16/20 vs 100: 6/20, as esc1 14 vs 4);
+  the window alone does not (13/20): the robot burns 25 escapes inside 600 s in the same trap. Tactile cuts contact
+  time to about a third again. None of the arms lifts "reached 90 %" significantly at 20 runs; per-apartment means
+  swing 0.4 <-> 0.9 between runs of the same arm, so the batches are too small for that.
+- Takeaway for the PRs: escape budget = launch args with defaults unchanged, the data as "the cap is spent in most
+  apartment runs, then the robot stays wedged"; no claim of a coverage gain. Wedges at furniture (dining chairs,
+  floor-lamp bases, armchair) are the main reason apartment runs stop short.
+
 ## M25 local (this machine, tools/m25_chain.sh): v2 acc2a5a on vs off, same protocol as M23 local (v1)
 
 | label | v2 on: reached 90 % | off | contact s on / off | v1 on (M23) | off (M23) |
