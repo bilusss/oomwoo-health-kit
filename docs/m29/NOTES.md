@@ -43,6 +43,27 @@ living_room (base1, est1, esc3) used at most 22 escapes, so the gate worlds don'
 - The estimator was then rewritten (`belief-coverage` 9e4d1f4: one node, half the code); est2 repeats the comparison
   on that commit.
 
+## est2: meter against the rewritten estimator (run 52143069071, build 9e4d1f4)
+
+| world, executor | reached 90 %: meter | estimator | median efficiency at 90 %: meter | estimator |
+|---|---|---|---|---|
+| test_room, reactive | 3/4 | 2/4 | 0.903 | 0.907 |
+| test_room, nav2 | 2/2 | 2/2 | 0.916 | 0.905 |
+| living_room, reactive | 5/6 | 5/6 | 0.476 | 0.484 |
+| living_room, nav2 | 3/4 | 2/4 | 0.496 | 0.475 |
+| 10 apartments, reactive | 5/10 | 5/10 | 0.570 | 0.583 |
+
+- Together 18 against 16 of 26. Mean coverage in the apartments 0.787 against 0.722, one run per flat and arm. Seven
+  flats end within 0.03 of each other. The other three are 01e6ff14 (0.945 against 0.466, wedged at the dining set),
+  c75a7f14 (0.880 against 0.509) and d41feb2e (0.659 against 0.921): flats where one wedge decides the run, and where
+  base1 also ends anywhere between 0.07 and 0.92.
+- The estimate ends 0.6 points above the truth on average (0.0 to 1.5, n = 26); the largest difference in the
+  planner's log is 2.3 (`bench/fullstack/belief_error.py est2 2`).
+- The three failed test_room runs (one meter, two estimator) are the known sofa failure of docs/FINDINGS.md: contact with
+  the sofa at 371-374 s, the peel-off escape 1.5 s later, AMCL more than 0.3 m off another 1-2 s later and never back. In
+  one of them the error grows to 4 m, and the estimate still ends within 0.1 points of the meter, because the robot
+  hardly covers new floor after that. The straight escape and the reflex fix this failure (esc branch).
+
 ## Tactile layer, last confirmation (tac4 run 49177611748, tac4seq 49177659064, build f6582ee)
 
 - test_room_low (boxes under the LiDAR): reactive 2/6 -> 6/6, contact 211 -> 23 s; nav2 2/4 -> 4/4, 156 -> 23 s.
@@ -65,12 +86,49 @@ built locally from today's repos (6 min 10 s, `results/image_2026-12-27`):
 - The apartments pointer's command, run as written in a clean container (sd_c75a7f14, reactive): 0.475, plateau, in
   line with 0.457 and 0.465 on GitHub (`pointer_command.log`).
 
-## Running when this was written
+## esc4 and esc5: the straight escape, the bumper reflex and the cap, in the ten apartments
 
-- est2 (run 52143069071): the planner fed by the meter against the estimator (9e4d1f4), test_room, living_room and the
-  ten apartments.
-- esc4 (run 52143071707): `jazzy` 71a81fd against the straight escape and bumper reflex (d562e55), the ten apartments.
-- esc5 (run 52144549760): d562e55 with `max_escapes` 25 against 100, the ten apartments, reactive.
+esc4 (run 52143071707): `jazzy` 71a81fd against the branch `escape-straight-back-and-reflex` d562e55. esc5 (run
+52144549760): that branch with `max_escapes` 25 against 100 (6bf22ed). All 100 runs valid. Pooled with base1
+(`arm_stats.py`; p against `jazzy`, permutation within a flat for the mean):
+
+| executor, build | runs | reached 90 % | p | mean coverage | p | contact s median |
+|---|---|---|---|---|---|---|
+| reactive, `jazzy` | 40 | 17 | | 0.712 | | 215 |
+| reactive, new escape + reflex | 40 | 26 | 0.07 | 0.833 | < 0.0001 | 185 |
+| reactive, new escape + reflex + 100 escapes | 20 | 18 | 0.001 | 0.923 | < 0.0001 | 114 |
+| nav2, `jazzy` | 30 | 12 | | 0.685 | | 161 |
+| nav2, new escape | 10 | 4 | 1.0 | 0.773 | 0.07 | 188 |
+
+- The changes need each other. New escape with 25 per run: 28 of 40 runs still end wedged (`budget_end.py`: budget
+  spent, then 10+ waypoints given up as stuck). `jazzy` with 100: 10 of 40. Both together: 1 of 20, and only 4 of 20
+  use up the 100.
+- 43f2fe58, 4a785828, d41feb2e and f9cb46b7 never got to 90 % on `jazzy` as it is (0 of 36 reactive runs since
+  December). With both changes: 8 of 8, 0.908 to 0.929.
+- The two runs of 20 below 90 % are both in 9a72d277 (0.887 and 0.894), where `jazzy` always gets there (9 of 9). One of
+  them used 24 escapes, so the cap can't be the reason there.
+- Efficiency at 90 %: 0.586 -> 0.573 -> 0.544 (medians).
+- esc4 alone: 10 against 13 of 20 reactive, 5 against 4 of 10 nav2.
+
+## job1: the same job with and without pauses (run 52151703050, branch `planner-pause-resume` f290626)
+
+`tools/pause_probe.py` pauses the job at 25, 50 and 75 % coverage for 15 s; at 50 % it also drives back to the start pose
+through Nav2. 21 runs against 21 without, all valid. Coverage without the paused stretches
+(`bench/fullstack/pause_ab.py`, per run in `results/fullstack/job1/pauses.txt`):
+
+| world, executor | runs | reached 90 %: plain | pauses | median coverage: plain | pauses |
+|---|---|---|---|---|---|
+| test_room, reactive | 3 + 3 | 2 | 2 | 0.974 | 0.965 |
+| test_room, nav2 | 3 + 3 | 3 | 3 | 0.971 | 0.964 |
+| living_room, reactive | 5 + 5 | 4 | 4 | 0.910 | 0.907 |
+| living_room, nav2 | 4 + 4 | 3 | 3 | 0.903 | 0.905 |
+| 4622525a, 9a72d277, ac7ce973, reactive | 6 + 6 | 5 | 5 | 0.927 | 0.929 |
+
+- 62 pauses (one run hit the plateau before 75 %). Standstill within 0.42 s and 4.1 cm, at most 2 mm of drift while
+  paused. All 21 trips reached the start pose (1.6 to 6.9 m). Moving again after 0.5 s (median), 9.6 s at most.
+- The coverage_meter keeps counting while the job is paused, up to 0.03 per run.
+- Later commits on the branch: a job that waits for `~/start` can't be paused; std_srvs moved in package.xml so that
+  it merges with the heartbeat PR; docs.
 
 ## Checked and dropped
 
@@ -82,3 +140,6 @@ built locally from today's repos (6 min 10 s, `results/image_2026-12-27`):
   launch file), and the floor missed in living_room is among the chair legs, not at the seams (docs/m22).
 - **Duplicate of the estimator?** yugeeklab's clean-and-map node keeps its own belief (`~/covered_belief`) while it
   maps. `coverage_planner` is told from outside, so the two don't overlap.
+- **Lost localization as the reason why flats stay dirty.** AMCL is more than 0.5 m off for over 30 s in one go in 4 of
+  the 40 base1 apartment runs, and one of those reaches 90 % anyway. Of the 36 that keep their pose only 13 do
+  (`bench/fullstack/loc_loss.py`). What ends runs in flats is wedging, not the pose.

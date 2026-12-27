@@ -1,48 +1,101 @@
 #!/usr/bin/env python3
-"""Per-arm totals and p-values from a sd_summary.py table (apartments and living_room separately).
+"""Per-arm totals and p-values from a sd_summary.py table, for the apartments and living_room separately.
 
     python3 bench/fullstack/sd_summary.py esc3 stock,win,e100,tac,tacwin,tac100 > s.txt
-    uv run --no-project --with scipy python bench/fullstack/arm_stats.py s.txt
+    uv run --no-project --with scipy python bench/fullstack/arm_stats.py s.txt [REFERENCE]
 
-p against the arm named 'stock': Fisher exact for "reached 90 %", permutation test on the mean coverage.
+p against the reference arm ('stock' if there is one, else the first in the table): Fisher exact for "reached 90 %",
+and a permutation test on the mean coverage that shuffles the arms within a world (runs of one flat are alike).
 """
 import random
+import statistics as st
 import sys
 from collections import defaultdict
+
 from scipy.stats import fisher_exact
-rows=[l.split() for l in open(sys.argv[1]) if l.strip() and not l.startswith('world')]
-data=defaultdict(list)
-for r in rows:
-    world,arm,cov=r[0],r[1],float(r[2]); end=r[6]; contact=float(r[7]); esc=int(r[8]); skip=int(r[9])
-    grp='lr' if world.startswith('lr_') else 'apt'
-    data[(grp,arm)].append(dict(world=world,cov=cov,end=end,contact=contact,esc=esc,skip=skip,r90=cov>=0.90,low=cov<0.5))
-arms=['stock','win','e100','tac','tacwin','tac100']
-def perm_p(a,b,n=20000):
-    obs=abs(sum(a)/len(a)-sum(b)/len(b)); pool=a+b; k=len(a); c=0
+
+COLS = ('world', 'arm', 'cov', 't90', 'eff90', 'final', 'end', 'contact', 'esc', 'skip')
+GROUPS = {'apartments, reactive': lambda w: w[0] == 'a' and w.endswith('_r'),
+          'apartments, nav2': lambda w: w[0] == 'a' and w.endswith('_n'),
+          'apartments, both': lambda w: w[0] == 'a',
+          'living_room, reactive': lambda w: w == 'lr_reactive',
+          'living_room, nav2': lambda w: w == 'lr_nav2'}
+
+
+def read(path):
+    runs = []
+    for line in open(path):
+        parts = line.split()
+        if len(parts) < len(COLS) or parts[0] == 'world' or 'report' in parts:
+            continue
+        run = dict(zip(COLS, parts))
+        for k in COLS[2:6] + COLS[7:]:
+            run[k] = float(run[k])
+        runs.append(run)
+    return runs
+
+
+def perm_p(a, b, n=20000):
+    """Two-sided p for the difference of the mean coverage; runs change arms only within their own world."""
+    def diff(split):
+        x = [c for s in split.values() for c in s[0]]
+        y = [c for s in split.values() for c in s[1]]
+        return abs(st.mean(x) - st.mean(y))
+    worlds = {}
+    for w in {r['world'] for r in a + b}:
+        worlds[w] = ([r['cov'] for r in a if r['world'] == w], [r['cov'] for r in b if r['world'] == w])
+    seen, hits = diff(worlds), 0
     for _ in range(n):
-        random.shuffle(pool); d=abs(sum(pool[:k])/k-sum(pool[k:])/(len(pool)-k))
-        c+= d>=obs-1e-12
-    return c/n
-random.seed(1)
-for grp in ['apt','lr']:
-    print(f'== {grp}')
-    print(f"{'arm':8} {'n':>3} {'r90':>6} {'p_r90':>6} {'meancov':>8} {'p_cov':>6} {'medcov':>7} {'<0.5':>5} {'plateau':>8} {'contact':>8} {'esc':>5}")
-    base=data[(grp,'stock')]
-    for a in arms:
-        d=data[(grp,a)]; n=len(d)
-        r90=sum(x['r90'] for x in d); mc=sum(x['cov'] for x in d)/n
-        med=sorted(x['cov'] for x in d)[n//2]
-        low=sum(x['low'] for x in d); pl=sum(x['end']=='plateau' for x in d)
-        ct=sum(x['contact'] for x in d)/n; es=sum(x['esc'] for x in d)/n
-        if a!='stock':
-            br=sum(x['r90'] for x in base)
-            p1=fisher_exact([[r90,n-r90],[br,len(base)-br]])[1]
-            p2=perm_p([x['cov'] for x in d],[x['cov'] for x in base])
-        else: p1=p2=float('nan')
-        print(f"{a:8} {n:3} {r90:3}/{n:<2} {p1:6.3f} {mc:8.3f} {p2:6.3f} {med:7.3f} {low:5} {pl:8} {ct:8.1f} {es:5.1f}")
-# per-world best arm table
-print('== per world mean cov (apt)')
-worlds=sorted({x['world'] for (g,a),v in data.items() if g=='apt' for x in v})
-print('world        '+' '.join(f'{a:>7}' for a in arms))
-for w in worlds:
-    print(f'{w:12} '+' '.join(f"{sum(x['cov'] for x in data[('apt',a)] if x['world']==w)/2:7.3f}" for a in arms))
+        split = {}
+        for w, (x, y) in worlds.items():
+            pool = x + y
+            random.shuffle(pool)
+            split[w] = (pool[:len(x)], pool[len(x):])
+        hits += diff(split) >= seen - 1e-12
+    return hits / n
+
+
+def main():
+    random.seed(1)
+    runs = read(sys.argv[1])
+    arms = list(dict.fromkeys(r['arm'] for r in runs))
+    ref = sys.argv[2] if len(sys.argv) > 2 else 'stock' if 'stock' in arms else arms[0]
+    arms = [ref] + [a for a in arms if a != ref]
+    for name, member in GROUPS.items():
+        by = defaultdict(list)
+        for r in runs:
+            if member(r['world']):
+                by[r['arm']].append(r)
+        if not by:
+            continue
+        print(f'== {name}')
+        print(f'{"arm":10s} {"n":>3s} {"r90":>6s} {"p_r90":>6s} {"mean":>6s} {"p_mean":>6s} {"median":>6s} {"<0.5":>4s} '
+              f'{"plateau":>7s} {"contact":>7s} {"esc":>5s} {"skip":>5s} {"eff90":>6s} {"final":>6s}')
+        base = by[ref]
+        for a in arms:
+            d = by.get(a)
+            if not d:
+                continue
+            r90 = sum(r['cov'] >= 0.90 for r in d)
+            p1 = p2 = float('nan')
+            if a != ref and base:
+                b90 = sum(r['cov'] >= 0.90 for r in base)
+                p1 = fisher_exact([[r90, len(d) - r90], [b90, len(base) - b90]])[1]
+                p2 = perm_p(d, base)
+            eff = [r['eff90'] for r in d if r['eff90'] == r['eff90']]
+            fin = [r['final'] for r in d if r['end'] == 'sweep_complete']
+            print(f'{a:10s} {len(d):3d} {r90:3d}/{len(d):<2d} {p1:6.3f} {st.mean(r["cov"] for r in d):6.3f} {p2:6.3f} '
+                  f'{st.median(r["cov"] for r in d):6.3f} {sum(r["cov"] < 0.5 for r in d):4d} '
+                  f'{sum(r["end"] == "plateau" for r in d):7d} {st.median(r["contact"] for r in d):7.1f} '
+                  f'{st.median(r["esc"] for r in d):5.1f} {st.median(r["skip"] for r in d):5.1f} '
+                  f'{st.median(eff) if eff else float("nan"):6.3f} {st.median(fin) if fin else float("nan"):6.3f}')
+    flats = sorted({r['world'] for r in runs if r['world'][0] == 'a'})
+    if flats:
+        print('== coverage per flat (runs)')
+        for w in flats:
+            print(f'{w:14s} ' + '  '.join(
+                f'{a}: ' + ' '.join(f'{r["cov"]:.3f}' for r in runs if r['world'] == w and r['arm'] == a) for a in arms))
+
+
+if __name__ == '__main__':
+    main()
