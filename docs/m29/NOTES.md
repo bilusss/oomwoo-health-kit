@@ -126,7 +126,8 @@ test-only fixes (CI: 220 tests, 0 failures). 36 runs, all valid. Arm "all": as i
 
 - The changes work together. All trips to the start pose succeed (1.6 to 9.1 m), every stop takes at most 0.4 s and 4 cm,
   and the estimate ends 0.3 points above the meter on average (-0.3 to 1.3, n = 18).
-- With esc5, new escape + reflex + 100 escapes is now 27 of 30 flat runs at 90 %, mean 0.909.
+- New escape + reflex + 100 escapes, all batches (esc5, all1 "all", all2 "off"): 44 of 50 flat runs at 90 %, mean 0.902,
+  median 0.924. The four flats that `jazzy` never finished: 18 of 20.
 - The three failures (both arms of 01e6ff14 at 0.47, "robot" in 4a785828 at 0.65) end **trapped** with escapes left: the
   robot stands between two legs of a dining chair, against the 3 cm high foot of the table, and goes back and forth
   within 0.15 m. Backing out 0.15 m and turning 43 degrees leads it straight back in. `budget_end.py` does not see this;
@@ -137,8 +138,29 @@ test-only fixes (CI: 220 tests, 0 failures). 36 runs, all valid. Arm "all": as i
 | `jazzy` 71a81fd (base1, esc4) | 40 | 16 |
 | `jazzy` 7ca8ef5, 25 / 100 escapes (esc1, esc3) | 40 / 40 | 16 / 5 |
 | new escape + reflex, 25 (esc4, esc5) | 40 | 11 |
-| new escape + reflex, 100 (esc5, all1) | 30 | 1 |
+| new escape + reflex, 100 (esc5, all1, all2) | 50 | 3 |
 | the same, "robot" arm (all1) | 10 | 2 |
+
+## all2: the tactile layer on top of all that (run 52172086028, branch `exp-all-tactile` 229d83f)
+
+`exp-all-prepared` + `tactile-layer`, `tactile:=false` against `tactile:=true`, 50 runs, all valid.
+
+| world | runs | reached 90 %: off | tactile | mean coverage: off | tactile | contact s: off | tactile | escapes: off | tactile |
+|---|---|---|---|---|---|---|---|---|---|
+| ten flats | 20 + 20 | 17 | 14 | 0.890 | 0.725 | 126 | 62 | 74 | 41 |
+| living_room | 3 + 3 | 3 | 0 | 0.907 | 0.884 | 20 | 18 | 11 | 8 |
+| test_room_low | 2 + 2 | 2 | 2 | 0.945 | 0.956 | 126 | 26 | 76 | 15 |
+
+(Contact and escapes are medians per run.)
+
+- Half the contact, half the escapes, and 01e6ff14 is no longer a trap (0.946 and 0.940).
+- But five flat runs collapse at 0.00 to 0.42. The robot **walls itself in**: Nav2 can't plan from or through the
+  keep-out around a contact (0.10 m disc + the 0.1745 m robot radius), so a few contacts in a doorway, or beside the
+  robot, end the run.
+  "Failed to create plan" 92 to 245 times per run (8 to 18 in good runs). Nav2 clears its costmap after each failed plan, and
+  bump_map marks the same cells again half a second later.
+- Fix being tested (branch `exp-tactile-forget` 89ac017): after three wedge escapes in a row without reaching a waypoint
+  the planner calls a new `bump_map/forget` service. all3 (run 52182413972) runs it with 0.10 m marks and with single cells.
 
 ## job1: the same job with and without pauses (run 52151703050, branch `planner-pause-resume` f290626)
 
