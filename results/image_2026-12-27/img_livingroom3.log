@@ -1,0 +1,83 @@
+2026-12-27T17:51:05+01:00
+[31mVisit https://github.com/makerspet/oomwoo-install for help[0m
+[run] headless coverage on living_room
+[run] world=/ros_ws/install/oomwoo_gazebo/share/oomwoo_gazebo/worlds/living_room.world
+[run] map=/ros_ws/install/oomwoo_sim_support/share/oomwoo_sim_support/maps/living_room.yaml  spawn=(0.32,1.59)  robot_radius=0.18
+[run] (1/3) launching headless coverage stack -> /tmp/coverage_livingroom.log.1
+[WARN] [1798390267.248512576] [rcl]: ROS_LOCALHOST_ONLY is deprecated but still honored if it is enabled. Use ROS_AUTOMATIC_DISCOVERY_RANGE and ROS_STATIC_PEERS instead.
+[WARN] [1798390267.248521576] [rcl]: 'localhost_only' is enabled, 'automatic_discovery_range' and 'static_peers' will be ignored.
+[INFO] [1798390267.297339883] [coverage_regression_runner]: watching coverage; target=90% efficiency>=80%
+[INFO] [1798390762.291346200] [coverage_regression_runner]: COVERAGE_SUMMARY coverage=0.9086 eff_at_target=0.4740 eff_final=0.4482 reason=sweep_complete pass=False
+[ros2run]: Process exited with failure 1
+[run] (1/3) report:
+{
+  "coverage": 0.9086,
+  "coverage_target": 0.9,
+  "target_crossed": true,
+  "efficiency_at_target": 0.474,
+  "efficiency_final": 0.4482,
+  "revisit_ratio": 0.513,
+  "efficiency_target": 0.8,
+  "time_to_target_s": 455.0,
+  "end_reason": "sweep_complete",
+  "sim_unstable": false,
+  "measurement_valid": true,
+  "pass": false
+}
+[run] (1/3) exit code: 1
+[run] (2/3) launching headless coverage stack -> /tmp/coverage_livingroom.log.2
+[WARN] [1798390772.865603269] [rcl]: ROS_LOCALHOST_ONLY is deprecated but still honored if it is enabled. Use ROS_AUTOMATIC_DISCOVERY_RANGE and ROS_STATIC_PEERS instead.
+[WARN] [1798390772.865614249] [rcl]: 'localhost_only' is enabled, 'automatic_discovery_range' and 'static_peers' will be ignored.
+[INFO] [1798390772.920279978] [coverage_regression_runner]: watching coverage; target=90% efficiency>=80%
+[INFO] [1798391238.498613832] [coverage_regression_runner]: COVERAGE_SUMMARY coverage=0.9317 eff_at_target=0.4980 eff_final=0.4735 reason=sweep_complete pass=False
+[ros2run]: Process exited with failure 1
+[run] (2/3) report:
+{
+  "coverage": 0.9317,
+  "coverage_target": 0.9,
+  "target_crossed": true,
+  "efficiency_at_target": 0.498,
+  "efficiency_final": 0.4735,
+  "revisit_ratio": 0.4581,
+  "efficiency_target": 0.8,
+  "time_to_target_s": 413.0,
+  "end_reason": "sweep_complete",
+  "sim_unstable": false,
+  "measurement_valid": true,
+  "pass": false
+}
+[run] (2/3) exit code: 1
+[run] (3/3) launching headless coverage stack -> /tmp/coverage_livingroom.log.3
+[WARN] [1798391248.946671842] [rcl]: ROS_LOCALHOST_ONLY is deprecated but still honored if it is enabled. Use ROS_AUTOMATIC_DISCOVERY_RANGE and ROS_STATIC_PEERS instead.
+[WARN] [1798391248.946680282] [rcl]: 'localhost_only' is enabled, 'automatic_discovery_range' and 'static_peers' will be ignored.
+[INFO] [1798391249.012695613] [coverage_regression_runner]: watching coverage; target=90% efficiency>=80%
+[INFO] [1798391765.680855787] [coverage_regression_runner]: COVERAGE_SUMMARY coverage=0.9158 eff_at_target=0.4630 eff_final=0.4404 reason=sweep_complete pass=False
+[ros2run]: Process exited with failure 1
+[run] (3/3) report:
+{
+  "coverage": 0.9158,
+  "coverage_target": 0.9,
+  "target_crossed": true,
+  "efficiency_at_target": 0.463,
+  "efficiency_final": 0.4404,
+  "revisit_ratio": 0.5008,
+  "efficiency_target": 0.8,
+  "time_to_target_s": 471.0,
+  "end_reason": "sweep_complete",
+  "sim_unstable": false,
+  "measurement_valid": true,
+  "pass": false
+}
+[run] (3/3) exit code: 1
+[run] ===== VARIANCE over 3 runs =====
+  coverage   : min=0.9086 max=0.9317 mean=0.9187 stdev=0.0118
+  efficiency_at_target: min=0.4630 max=0.4980 mean=0.4783 stdev=0.0179
+  efficiency_final: min=0.4404 max=0.4735 mean=0.4540 stdev=0.0173
+  passes     : 0/3  invalid(unstable/clock/not started/not moved): 0
+[run] overall exit: 1  (0=PASS, 1=target missed — check end_reason: wall_timeout means the host ran out of real time, coverage is still valid; 2=measurement invalid: sim unstable/clock stalled on this host, or the cleaning job never started or never moved)
+wrapper returned 1
+
+real	25m10.023s
+user	67m49.932s
+sys	9m36.090s
+2026-12-27T18:16:16+01:00

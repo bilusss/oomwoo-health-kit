@@ -1,0 +1,30 @@
+Sun Dec 27 05:48:42 PM CET 2026
+[31mVisit https://github.com/makerspet/oomwoo-install for help[0m
+== 1. package renames (oomwoo_* present, kaiaai_gazebo/kaiaai_bringup gone) ==
+  PASS  oomwoo_one present
+  PASS  oomwoo_gazebo present
+  PASS  oomwoo_bringup present
+  PASS  oomwoo_coverage present
+  PASS  oomwoo_nav_localize present
+  PASS  oomwoo_sim_support present
+  PASS  kaiaai_gazebo absent
+  PASS  kaiaai_bringup absent
+== 2. default robot model ==
+  PASS  robot.model = oomwoo_one
+== 3. oomwoo_bringup navigation resolves the oomwoo_gazebo map ==
+  FAIL  navigation.launch.py map default not oomwoo_gazebo
+== 4. world.launch.py exposes the headless switch ==
+  PASS  world.launch.py headless:= arg present
+== 5. headless sim + bumper contact ==
+  PASS  /scan publishing (sensors up)
+  PASS  bumper fired on wall contact (558 msgs)
+== 6. coverage cleaning makes progress ==
+  PASS  coverage rising (0.003577686846256256 -> 0.07754088938236237)
+
+===== SMOKE TEST: 13 passed, 1 failed =====
+
+real	1m40.432s
+user	0m0.004s
+sys	0m0.014s
+rc=1
+Sun Dec 27 05:50:23 PM CET 2026
