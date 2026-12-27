@@ -39,6 +39,11 @@ if [ -n "${RUNNER_ARGS:-}" ]; then
 fi
 python3 /kit/bench/fullstack/wedge_trace.py --seconds 7200 --out /out/trace.jsonl > /out/trace.out 2>&1 &
 tp=$!
+# PROBE="--at 0.25 0.5 0.75 --dock 0.5" (also PROBE=default): interrupt the run, see tools/pause_probe.py
+if [ -n "${PROBE:-}" ]; then
+  # shellcheck disable=SC2086
+  python3 /kit/tools/pause_probe.py --out /out/pauses.jsonl ${PROBE/default/} > /out/pauses.out 2>&1 &
+fi
 sleep 2
 echo "$(date -Is) start world=$WORLD executor=$EXECUTOR args=$ARGS" > /out/loop.log
 LOG=/out/cov.log LAUNCH_ARGS="$WARGS executor:=$EXECUTOR $ARGS" \
