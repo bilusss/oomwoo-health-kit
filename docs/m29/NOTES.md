@@ -62,6 +62,15 @@ built locally from today's repos (6 min 10 s, `results/image_2026-12-27`):
 - `smoke_test.sh`: 13 of 14. The failing check still wanted the oomwoo_gazebo map default dropped in b0c68c8
   (2026-08-18). With the fix (`smoke-test-map-default`): 14 of 14, and it still catches the old default and a launch
   file that doesn't load.
+- The apartments pointer's command, run as written in a clean container (sd_c75a7f14, reactive): 0.475, plateau, in
+  line with 0.457 and 0.465 on GitHub (`pointer_command.log`).
+
+## Running when this was written
+
+- est2 (run 52143069071): the planner fed by the meter against the estimator (9e4d1f4), test_room, living_room and the
+  ten apartments.
+- esc4 (run 52143071707): `jazzy` 71a81fd against the straight escape and bumper reflex (d562e55), the ten apartments.
+- esc5 (run 52144549760): d562e55 with `max_escapes` 25 against 100, the ten apartments, reactive.
 
 ## Checked and dropped
 
