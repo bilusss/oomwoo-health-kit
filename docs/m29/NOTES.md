@@ -110,6 +110,36 @@ esc4 (run 52143071707): `jazzy` 71a81fd against the branch `escape-straight-back
 - Efficiency at 90 %: 0.586 -> 0.573 -> 0.544 (medians).
 - esc4 alone: 10 against 13 of 20 reactive, 5 against 4 of 10 nav2.
 
+## all1: every prepared change in one tree (run 52162883765, branch `exp-all-prepared` 0782d73)
+
+`jazzy` + the heartbeats, smoke test, escape + reflex, 100 escapes, estimator, Fast DDS wait and pause branches, and two
+test-only fixes (CI: 220 tests, 0 failures). 36 runs, all valid. Arm "all": as it is. Arm "robot": the planner fed by
+`coverage_estimator` instead of the meter, and three pauses with a trip to the start pose (`tools/pause_probe.py`).
+
+| world, executor | all: reached 90 % | robot | coverage: all | robot |
+|---|---|---|---|---|
+| test_room, reactive | 2/2 | 2/2 | 0.979, 0.919 | 0.982, 0.985 |
+| test_room, nav2 | 1/1 | 1/1 | 0.971 | 0.980 |
+| living_room, reactive | 2/3 | 2/3 | 0.914, 0.910, 0.886 | 0.909, 0.890, 0.903 |
+| living_room, nav2 | 1/2 | 2/2 | 0.909, 0.891 | 0.903, 0.910 |
+| ten flats, reactive | 9/10 | 8/10 | mean 0.881 | mean 0.850 |
+
+- The changes work together. All trips to the start pose succeed (1.6 to 9.1 m), every stop takes at most 0.4 s and 4 cm,
+  and the estimate ends 0.3 points above the meter on average (-0.3 to 1.3, n = 18).
+- With esc5, new escape + reflex + 100 escapes is now 27 of 30 flat runs at 90 %, mean 0.909.
+- The three failures (both arms of 01e6ff14 at 0.47, "robot" in 4a785828 at 0.65) end **trapped** with escapes left: the
+  robot stands between two legs of a dining chair, against the 3 cm high foot of the table, and goes back and forth
+  within 0.15 m. Backing out 0.15 m and turning 43 degrees leads it straight back in. `budget_end.py` does not see this;
+  `bench/fullstack/trapped.py` does (last 120 s within 0.3 m of one spot):
+
+| flats, reactive | runs | end trapped |
+|---|---|---|
+| `jazzy` 71a81fd (base1, esc4) | 40 | 16 |
+| `jazzy` 7ca8ef5, 25 / 100 escapes (esc1, esc3) | 40 / 40 | 16 / 5 |
+| new escape + reflex, 25 (esc4, esc5) | 40 | 11 |
+| new escape + reflex, 100 (esc5, all1) | 30 | 1 |
+| the same, "robot" arm (all1) | 10 | 2 |
+
 ## job1: the same job with and without pauses (run 52151703050, branch `planner-pause-resume` f290626)
 
 `tools/pause_probe.py` pauses the job at 25, 50 and 75 % coverage for 15 s; at 50 % it also drives back to the start pose
