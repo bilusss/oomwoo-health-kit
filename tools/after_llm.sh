@@ -7,7 +7,7 @@
 # loaded in the agent panel (llama-swap), GPU idle, and no file results/after_llm/hold (somebody else has priority). Then, with the image as it was published (no overlay):
 #   1. docker pull makerspet/oomwoo:jazzy-dev (the maintainer rebuilt it on 2026-12-27); the old one stays as oomwoo-dev-old
 #   2. deploy/smoke_test.sh
-#   3. one coverage run in each world, two at a time -> results/fullstack/img1
+#   3. one coverage run in each world -> results/fullstack/img1
 # If the tests come back while something of ours runs, that container is stopped and the step starts again after the next quiet
 # spell. Only containers named ohk-after-* are ever touched.
 set -uo pipefail
@@ -27,6 +27,7 @@ busy() {  # prints the reason and returns 0 while the PC belongs to somebody els
   [ -n "$u" ] && { echo "LLM tests: $u"; return 0; }
   ss -ltn 2>/dev/null | grep -q '127.0.0.1:8095 ' && { echo "a test server on port 8095"; return 0; }
   curl -s -m 5 http://127.0.0.1:8090/running | grep -q '"model"' && { echo "the agent panel has a model loaded"; return 0; }
+  [ -n "${IGNORE_GPU:-}" ] && return 1       # these steps need only the CPU
   g=$(nvidia-smi --query-gpu=utilization.gpu --format=csv,noheader,nounits 2>/dev/null | head -1)
   [ "${g:-0}" -gt 25 ] && { echo "GPU at $g %"; return 0; }
   return 1
@@ -90,7 +91,7 @@ sim() {  # sim NAME WORLD EXECUTOR LABEL
     -v "$OUT/empty_arm:/arm:ro" -v "$K:/kit:ro" -v "$d:/out" -e WORLD="$2" -e EXECUTOR="$3" -e ARGS= \
     "$IMAGE" bash /kit/tools/gh_exp_run.sh >/dev/null
 }
-for pair in "living_room reactive lr_reactive test_room nav2 tr_nav2" "living_room nav2 lr_nav2 test_room reactive tr_reactive"; do
+for pair in "living_room reactive lr_reactive test_room nav2 tr_nav2"; do
   # shellcheck disable=SC2086
   set -- $pair
   until sim a "$1" "$2" "$3" && sim b "$4" "$5" "$6" && guarded a b; do
