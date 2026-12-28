@@ -206,6 +206,32 @@ through Nav2. 21 runs against 21 without, all valid. Coverage without the paused
 - Later commits on the branch: a job that waits for `~/start` can't be paused; std_srvs moved in package.xml so that
   it merges with the heartbeat PR; docs.
 
+## job2 + job4: before and after the pause PR, without pauses (runs 52341356187 and 52352566578)
+
+The maintainer asked for this comparison (discussion #93, 2026-12-28). `jazzy` 71a81fd against `planner-pause-resume`
+bc5d0c3, both built on the `jazzy-dev` image of 2026-12-27. job2 had one low run "after" (test_room 0.872), so the whole
+batch was repeated; that both would be pooled was decided before job4 was started. 136 runs, all valid
+(`bench/fullstack/before_after.py`):
+
+| world, executor | runs | reached 90 %: before | after | mean coverage: before | after |
+|---|---|---|---|---|---|
+| living_room, reactive | 24 + 24 | 19 | 21 | 0.905 | 0.908 |
+| living_room, nav2 | 16 + 16 | 13 | 12 | 0.905 | 0.906 |
+| test_room, reactive | 16 + 16 | 13 | 14 | 0.963 | 0.967 |
+| test_room, nav2 | 12 + 12 | 12 | 12 | 0.973 | 0.974 |
+| all | 68 + 68 | 57 | 59 | 0.930 | 0.933 |
+
+- Difference of the means +0.002 (bootstrap within a world, 95 %: -0.004 to +0.009; permutation p = 0.51). Time to 90 %,
+  efficiency, contact and escapes: no difference with p < 0.05 either.
+- The five low test_room runs (3 before, 2 after) are the known wedge: a bumper escape that turns, beside the sofa at
+  waypoint 239 or 240, then 15 to 23 escapes without getting away. The escape PR fixes it (19 of 19).
+
+## job3: the same commit with pauses (run 52341381269)
+
+As job1, 21 runs, all valid. 63 of 63 pauses worked: standstill after 0.35 s (median, 0.48 at most) and 4.2 cm at most, no
+drift, status `paused` within 0.2 s, all 21 trips reached the start pose (1.6 to 6.8 m). 19 of 21 reach 90 % without the
+paused stretches (20 of 21 by the meter).
+
 ## Checked and dropped
 
 - **Nav2 refusing goals beside furniture** (RPP collision detection with a 0.20 m inflation radius in
