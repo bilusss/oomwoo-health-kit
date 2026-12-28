@@ -70,7 +70,8 @@ living_room (base1, est1, esc3) used at most 22 escapes, so the gate worlds don'
 - living_room 2/4 off against 1/4 on (one wedge at 0.557). Apartments 5/10 off (mean 0.775) against 4/10 on (0.652),
   with a third of the contact.
 - Map kept over 5 cleanings: contact with the boxes 19.9 -> 0.2 s (median) by the 4th; coverage 0.92-0.95 against 0.96.
-- It helps only with things the LiDAR can't see, and in a flat it costs coverage. Not a PR now.
+- It helps only with things the LiDAR can't see, and in a flat it costs coverage. Not a PR now. (Changed after all3,
+  below.)
 
 ## The published image is stale (makerspet/oomwoo-ros2-tools#12)
 
@@ -159,8 +160,31 @@ test-only fixes (CI: 220 tests, 0 failures). 36 runs, all valid. Arm "all": as i
   robot, end the run.
   "Failed to create plan" 92 to 245 times per run (8 to 18 in good runs). Nav2 clears its costmap after each failed plan, and
   bump_map marks the same cells again half a second later.
-- Fix being tested (branch `exp-tactile-forget` 89ac017): after three wedge escapes in a row without reaching a waypoint
-  the planner calls a new `bump_map/forget` service. all3 (run 52182413972) runs it with 0.10 m marks and with single cells.
+- Fix (89ac017): after three wedge escapes in a row without reaching a waypoint the planner calls a new
+  `bump_map/forget` service. Tested in all3.
+
+## all3: the tactile layer that can forget (run 52182413972, branch `exp-tactile-forget` df5b82e)
+
+`exp-all-tactile` + 89ac017, with 0.10 m marks and with single cells (`tactile_disc:=0.0`). 56 runs, all valid. "None" is
+the same driving code without the layer: esc5, all1 "all" and all2 "off".
+
+| ten flats, reactive | runs | reached 90 % | mean coverage | lowest | trapped | contact s | escapes |
+|---|---|---|---|---|---|---|---|
+| none | 50 | 44 | 0.902 | 0.469 | 3 | 114 | 67 |
+| layer, never forgets (all2) | 20 | 14 | 0.725 | 0.004 | 2 | 62 | 41 |
+| layer, forgets, 0.10 m marks | 20 | 16 | 0.912 | 0.853 | 0 | 70 | 48 |
+| layer, forgets, single cells | 20 | 19 | 0.916 | 0.646 | 1 | 79 | 50 |
+
+- No more collapses. Against "none" the single-cell version has 34 s less contact and 14 fewer escapes per run (mean
+  difference, permutation within a flat, both p < 0.0001). Coverage is the same (+0.014, p = 0.55).
+- living_room: 4/4 with single cells (mean 0.917), 2/4 with 0.10 m marks (0.894), 5/6 without the layer (0.905).
+  test_room_low: 0.963 and 0.964 with 32 s of contact against 0.945 with 126 s. test_room: 0.977 and 0.978.
+- 9 of 20 (single cells) and 11 of 20 flat runs forget at least once, up to 6 times; no run in the other worlds does.
+- The single-cell version was picked after seeing both, so its 19/20 is a bit flattering. It is also the simpler one.
+- Clean branch: `bump-map-layer` bbeab4d = `tactile-layer` + the forget commit + single-cell marks as the default (174
+  tests). Before it is opened: merge with the `jazzy` of that day (small conflicts with the escape and estimator branches: an
+  import list in a test and the arguments in coverage_regression.launch.py; resolved once in `exp-all-tactile`), and one more
+  batch with the nav2 executor and more runs in test_room_low.
 
 ## job1: the same job with and without pauses (run 52151703050, branch `planner-pause-resume` f290626)
 
