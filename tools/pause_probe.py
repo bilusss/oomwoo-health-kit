@@ -7,6 +7,7 @@ At each coverage in --at: call /coverage_planner/pause, watch the robot stop (gr
 then call resume. At the ones also in --dock, drive back to the start pose through Nav2 while paused, as a trip to the
 dock would. One JSON line per interruption; all times are sim seconds.
   stop_s, stop_m   from the pause call until standstill (under 1 cm/s for 0.3 s)
+  confirm_s        from the pause call until the status says "paused" (before that: "stopping", Nav2 has not answered)
   drift_m          farthest from there during the hold
   dock             how the trip ended (reached / aborted / timeout), dock_m: how far it was
   move_s           from the resume call until the robot has moved 5 cm
@@ -34,7 +35,7 @@ a = ap.parse_args()
 
 rclpy.init()
 n = Node('pause_probe', parameter_overrides=[Parameter('use_sim_time', value=True)])
-S = {'ratio': 0.0, 'xy': None, 'yaw': 0.0, 'state': None, 'start': None, 'hist': []}
+S = {'ratio': 0.0, 'xy': None, 'yaw': 0.0, 'state': None, 'start': None, 'hist': [], 'paused_t': None}
 
 
 def on_pose(m):
@@ -44,6 +45,13 @@ def on_pose(m):
     if S['start'] is None:
         S['start'] = (*S['xy'], S['yaw'])
     S['hist'] = [h for h in S['hist'] if now() - h[0] < 1.0] + [(now(), *S['xy'])]
+
+
+def on_status(m):
+    state = json.loads(m.data)['state']
+    if state == 'paused' and S['state'] != 'paused':
+        S['paused_t'] = now()
+    S['state'] = state
 
 
 def now():
@@ -66,7 +74,7 @@ def spin(until, limit):
 latched = QoSProfile(depth=1, durability=DurabilityPolicy.TRANSIENT_LOCAL)
 n.create_subscription(Float32, '/coverage_meter/ratio', lambda m: S.__setitem__('ratio', m.data), 10)
 n.create_subscription(PoseStamped, '/ground_truth/pose', on_pose, 20)
-n.create_subscription(String, '/coverage_planner/status', lambda m: S.__setitem__('state', json.loads(m.data)['state']), latched)
+n.create_subscription(String, '/coverage_planner/status', on_status, latched)
 nav = ActionClient(n, NavigateToPose, 'navigate_to_pose')
 clients = {k: n.create_client(Trigger, f'/coverage_planner/{k}') for k in ('pause', 'resume')}
 
@@ -113,6 +121,7 @@ for at in a.at:
     far = [0.0]
     spin(lambda: far.__setitem__(0, max(far[0], dist(p1, S['xy']))), a.hold)
     row['drift_m'] = round(far[0], 3)
+    row['confirm_s'] = round(S['paused_t'] - t0, 2) if S['paused_t'] and S['paused_t'] >= t0 else None
     if at in a.dock:
         row['dock_m'] = round(dist(S['xy'], S['start']), 2)
         row['dock'] = trip()
