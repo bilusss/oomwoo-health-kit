@@ -2,7 +2,7 @@
 
 Run from the kit root: uv run --no-project --with numpy python bench/fullstack/pause_ab.py SUB [name1,name2]
 The coverage_meter counts every move, the trip to the dock included; here the floor and the path of the paused stretches
-("job control: paused" ... "job control: resumed" in the planner's log) are left out, for both arms alike. Per run: the
+("job control: pausing" ... "job control: resuming" in the planner's log, "paused" and "resumed" up to job1) are left out, for both arms alike. Per run: the
 meter's coverage, coverage without the pauses, path and time to 90 % (paused time left out), then each interruption.
 """
 import glob
@@ -37,9 +37,9 @@ def score(trace, yaml):
         elif r[0] == 'log' and r[3].endswith('coverage_planner'):
             if 'coverage plan:' in r[5]:
                 t0 = r[2]
-            elif 'job control: paused' in r[5]:
+            elif 'job control: paus' in r[5]:
                 paused = r[2]
-            elif 'job control: resumed' in r[5] and paused is not None:
+            elif 'job control: resum' in r[5] and paused is not None:
                 spans.append((paused, r[2]))
                 paused = None
     if t0 is None or not gts:
