@@ -44,13 +44,18 @@ def p_value(worlds, col, n=20000):
 
 
 names = sorted({w for _, w in runs})
-for worlds in [[w] for w in names] + [names]:
+flats = [w for w in names if w[0] == 'a']
+if flats:       # one run each says little
+    names = [w for w in names if w not in flats]
+for worlds in [[w] for w in names] + [flats] * bool(flats) + [names + flats]:
     ok = {arm: [x >= 0.9 for x in pooled(arm, worlds, 0)] for arm in ('before', 'after')}
     table = [[sum(ok[a]), len(ok[a]) - sum(ok[a])] for a in ok]
     print(f'\n{"+".join(worlds)}: reached 90 %: before {sum(ok["before"])}/{len(ok["before"])}, after {sum(ok["after"])}/{len(ok["after"])}'
           f' (p {fisher_exact(table)[1]:.2f})')
     for col, name in enumerate(COLS):
         b, a = pooled('before', worlds, col), pooled('after', worlds, col)
+        if not b or not a:
+            continue
         d, p = p_value(worlds, col)
         print(f'  {name:11s} before {st.mean(b):8.3f} (median {st.median(b):.3f}, lowest {min(b):.3f})'
               f'  after {st.mean(a):8.3f} (median {st.median(a):.3f}, lowest {min(a):.3f})  diff {d:+.4f} p {p:.2f}')

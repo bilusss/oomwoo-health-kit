@@ -186,6 +186,23 @@ the same driving code without the layer: esc5, all1 "all" and all2 "off".
   import list in a test and the arguments in coverage_regression.launch.py; resolved once in `exp-all-tactile`), and one more
   batch with the nav2 executor and more runs in test_room_low.
 
+## all4: the missing runs for the tactile layer (run 52352833195, df5b82e, off against single cells)
+
+48 runs, all valid: nav2 in six flats, living_room, test_room and test_room_low, and more reactive runs in test_room_low.
+
+| world, executor | runs | reached 90 %: off | on | mean coverage: off | on | contact s: off | on |
+|---|---|---|---|---|---|---|---|
+| test_room_low, reactive | 6 + 6 | 6 | 6 | 0.941 | 0.959 | 109 | 39 |
+| test_room_low, nav2 | 6 + 6 | 6 | 6 | 0.942 | 0.948 | 92 | 32 |
+| six flats, nav2 | 6 + 6 | 5 | 6 | 0.921 | 0.926 | 86 | 70 |
+| living_room, nav2 | 4 + 4 | 3 | 2 | 0.902 | 0.897 | 21 | 17 |
+| test_room, nav2 | 2 + 2 | 2 | 2 | 0.968 | 0.973 | 1 | 0 |
+
+- test_room_low: contact, escapes and the time to 90 % (reactive 812 -> 604 s, nav2 1051 -> 801 s) all fall with p < 0.01.
+- Flats with nav2: 16 s less contact per run (p = 0.03), coverage the same.
+- With this the text of the PR is complete (`drafts/pr-bump-map-layer-body.md`); before opening it only the merge with that
+  day's `jazzy` is left.
+
 ## job1: the same job with and without pauses (run 52151703050, branch `planner-pause-resume` f290626)
 
 `tools/pause_probe.py` pauses the job at 25, 50 and 75 % coverage for 15 s; at 50 % it also drives back to the start pose
