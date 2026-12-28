@@ -4,7 +4,7 @@
 # Progress: results/after_llm/log      Stop: systemctl --user stop ohk-after-llm
 #
 # It waits until the PC has been free for QUIET_MIN minutes: no qwen4-*/glimmer-* unit, no test server on port 8095, no model
-# loaded in the agent panel (llama-swap), GPU idle. Then, with the image as it was published (no overlay):
+# loaded in the agent panel (llama-swap), GPU idle, and no file results/after_llm/hold (somebody else has priority). Then, with the image as it was published (no overlay):
 #   1. docker pull makerspet/oomwoo:jazzy-dev (the maintainer rebuilt it on 2026-12-27); the old one stays as oomwoo-dev-old
 #   2. deploy/smoke_test.sh
 #   3. one coverage run in each world, two at a time -> results/fullstack/img1
@@ -21,6 +21,7 @@ log() { echo "$(date '+%F %T') $*" | tee -a "$OUT/log"; }
 
 busy() {  # prints the reason and returns 0 while the PC belongs to somebody else
   local u g
+  [ -e "$OUT/hold" ] && { echo "on hold: $(head -1 "$OUT/hold")"; return 0; }
   u=$(systemctl --user list-units --plain --no-legend --state=active,activating,deactivating 'qwen4-*.service' 'glimmer-*.service' \
       | awk '{print $1}' | tr '\n' ' ')
   [ -n "$u" ] && { echo "LLM tests: $u"; return 0; }
@@ -49,8 +50,8 @@ wait_quiet() {
 guarded() {  # guarded NAME... : wait for our containers; if the PC is needed, stop them and return 1
   local n
   while docker ps --format '{{.Names}}' | grep -q '^ohk-after-'; do
-    if systemctl --user is-active -q 'qwen4-*.service' 'glimmer-*.service' || ss -ltn | grep -q '127.0.0.1:8095 '; then
-      log "the LLM tests are back: stopping $*"
+    if [ -e "$OUT/hold" ] || systemctl --user is-active -q 'qwen4-*.service' 'glimmer-*.service' || ss -ltn | grep -q '127.0.0.1:8095 '; then
+      log "the PC is needed: stopping $*"
       for n in "$@"; do docker rm -f "ohk-after-$n" >/dev/null 2>&1; done
       return 1
     fi
