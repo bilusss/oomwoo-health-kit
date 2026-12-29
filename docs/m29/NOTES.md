@@ -251,6 +251,13 @@ paused stretches (20 of 21 by the meter).
 
 ## Checked and dropped
 
+- **Dropping a Nav2 goal that drives into a contact learned on the way** (branch `exp-bump-stop` c1437d9, runs 52476289580 and 52486666122,
+  `results/fullstack/stopab/runs.txt`). Nav2 sees a new contact only with its next costmap update and the plan after that. So the planner cancelled
+  the goal, backed off a few centimetres and sent it again, and escapes no longer backed onto a known contact. 46 runs without and 46 with it,
+  tactile layer with single cells in both, ten flats, living_room, test_room, test_room_low: 74 s of contact per run instead of 55 (p < 0.01). In the
+  flats 90 % is reached 185 s later (p = 0.01) and four runs end at 0.22 to 0.66 (the lowest without it: 0.89). Escapes fall from 34 to 27 per run.
+  Not checked, but likely: an escape that may not back onto a known contact leaves the robot pressed against the new one. The rule stays for things
+  that must not be touched at all.
 - **Nav2 refusing goals beside furniture** (RPP collision detection with a 0.20 m inflation radius in
   `oomwoo_one/config/navigation.yaml`). Three of four goals had aborted while four sims shared the CPU (load 14-19 on
   12 threads). With two sims, 60 of 60 random goals were reached with the stock config, no bumper contact
