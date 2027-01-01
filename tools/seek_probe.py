@@ -138,7 +138,7 @@ for k, place in enumerate(a.places.split()):
     d_found = math.hypot(S['pose'][0] - a.dock[0], S['pose'][1] - a.dock[1])
     spin(lambda: S['status'].get('state') in ('error', 'docked'), a.limit)
     t2 = now()
-    spin(lambda: False, 4.0)
+    spin(lambda: False, 8.0)    # AMCL dates map -> odom 5 s ahead: TF shows a new pose that much later
     th = math.radians(a.dock[2])
     dx, dy = S['pose'][0] - a.dock[0], S['pose'][1] - a.dock[1]
     row = {'k': k, 'place': [x, y, yaw], 'there': there, 'gave_up': gave_up, 'begin': begin, 'found': found,

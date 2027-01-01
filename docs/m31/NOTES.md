@@ -71,3 +71,50 @@ The dock-cycle request asks for it ("find the dock when it is lost and relocaliz
 - `ir_beacon_sim` lets furniture hide the beacon now; it used to shine through walls.
 
 In 2D (`bench/dock/search_rig.py`, the ten flats cut at the height of the LiDAR and of the body, ten random starts each):
+
+| odometry | dock found | time, median | longest |
+|---|---|---|---|
+| exact | 100 of 100 | 110 s | 646 s |
+| 3 % off | 100 of 100 | 104 s | 860 s |
+| 8 % off | 99 of 100 | | |
+
+`dock_search` hands over to `dock_drive` within 1.15 m of the beacon: in the maintainer's own rig every docking from 0.95 to
+1.25 m worked at 0 to 40 degrees off the axis, 20 of 22 from 0.80 m, and from 1.4 m on it gets worse.
+
+seek2 (run 53165353801, build afc474c). In `s<flat>` the relocalization is made to fail (`match_score_ok:=2.0`), the robot is
+carried to eight places of a flat one after the other, and its pose on the map is spoilt
+(`tools/seek_probe.py`, `bench/fullstack/seek_summary.py`):
+
+- 79 of 80 times it found the dock and ended in it, 76 times with the first search. 102 s in the median, nine of ten
+  within 323 s, 615 s the longest. At most 5.8 mm off the centre of the bay.
+- d41feb2e, place 4: not found within 1800 s, although it kept driving (126 m). The same place worked in the local run.
+- f9cb46b7, places 1 and 2, and 4a785828, place 2: found, but `dock_drive` then lost the dock and stood still until
+  `dock_cycle` gave up after 180 s. Of 111 recorded dockings 101 had no gap in the fixes, 3 gaps ended within 5 s, one after 52 s,
+  and three never did. `dock_drive` now gives up after 15 s (7a9ce2a).
+
+`a<flat>_r` are 16 more dock cycles, now with `kidnap_recovery` and `dock_search` running (`dock_summary.py`): 116 trips home,
+115 ended in the dock, 95 of them at the first try, mean coverage 0.88.
+
+Local, in Gazebo (`results/fullstack/seek1`): kidnapped at 120 s and relocalized, cleaning again 3 s later, 98.3 %. Kidnapped
+twice with the relocalization made to fail: found its dock both times, was told its pose there, went on, 98.3 %. Eight places in
+d41feb2e: 8 of 8.
+
+Found on the way, both fixed:
+
+- In the dock the map can be wrong by more than the way out. `dock_cycle` then took the robot for being out already, but it was
+  still charging, so it began to leave again, for ever, without moving. Never seen in 204 trips, but a test shows it. The
+  wheels measure the way out now (b7a6e0d).
+- After `/initialpose` TF goes on showing the old pose for 5 s: AMCL dates `map -> odom` into the future by its
+  `transform_tolerance`, and `nav2_params.yaml` sets that to 5 s. With a full battery the planner got the robot back before that.
+  `dock_cycle` waits for it now (9e06939). The probe measured after 4 s, so `off_after` in seek1 and seek2 often is the old error.
+
+## What these runs say about the localization
+
+- `bench/fullstack/lost_alarms.py results/fullstack/seek2`: nobody carried the robot away in the 16 dock cycles, but
+  `kidnap_recovery` said 314 times that the pose was lost. The true error then was 5 cm in the median, and below 0.3 m in 96 %.
+  It throws the good pose away, looks for it all over the map, and 70 times it did not find it again. Flat 43f2fe58 had 24 to 35
+  alarms in two hours and never finished for that reason.
+- `bench/fullstack/tf_lag.py results/fullstack/base1` rebuilds the pose that Nav2 saw in 48 runs of jazzy: with the 5 s it is
+  more than 10 cm off for 18 % of the time, with 1 s it would be 13 %; within 10 s of a contact 34 % and 23 %.
+
+Both are the subject of `docs/m32`.
