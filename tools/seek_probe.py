@@ -3,8 +3,9 @@
 
   python3 seek_probe.py --out seek.jsonl --dock X Y YAW_DEG --places "x,y,yaw x,y,yaw ..." [--limit 1500]
 
-Run the launch with match_score_ok:=2.0, so that the relocalization always fails. For every place: put the robot there,
-spoil its pose on the map by 1.7 m, wait until kidnap_recovery gives up, call /dock_cycle/dock, and wait for the dock.
+Run the launch with accept_confidence:=2.0, so that no pose is good enough for localization_manager. For every place: put the
+robot there, spoil its pose on the map by 1.7 m, wait until localization_manager sees it, call /dock_cycle/dock, and wait for the
+dock.
 One JSON line per place: how long each part took, how far it drove, the true pose in the bay, and the error of the pose
 on the map before and after.
 """
@@ -20,7 +21,7 @@ from rclpy.parameter import Parameter
 from rclpy.qos import DurabilityPolicy, QoSProfile
 from rclpy.time import Time
 from ros_gz_interfaces.msg import Contacts
-from std_msgs.msg import String
+from std_msgs.msg import Empty, String
 from std_srvs.srv import Trigger
 from tf2_ros import Buffer, TransformException, TransformListener
 
@@ -33,7 +34,7 @@ a = ap.parse_args()
 
 rclpy.init()
 n = Node('seek_probe', parameter_overrides=[Parameter('use_sim_time', value=True)])
-S = {'pose': None, 'path': 0.0, 'status': {}, 'search': None, 'loc': '', 'bumps': 0, 'bump_t': -9.0, 'log': []}
+S = {'pose': None, 'path': 0.0, 'status': {}, 'search': None, 'loc': '', 'bumps': 0, 'bump_t': -9.0, 'log': [], 'track': []}
 tf = Buffer()
 listener = TransformListener(tf, n)
 
@@ -51,6 +52,8 @@ def on_pose(m):
     step = math.hypot(p[0] - S['pose'][0], p[1] - S['pose'][1]) if S['pose'] else 0.0
     S['path'] += step if step < 0.3 else 0.0
     S['pose'] = p
+    if not S['track'] or now() - S['track'][-1][0] > 1.0:
+        S['track'].append([round(now(), 1), *(round(v, 2) for v in p)])
 
 
 def on_status(m):
@@ -90,7 +93,7 @@ n.create_subscription(PoseStamped, '/ground_truth/pose', on_pose, 20)
 n.create_subscription(String, '/dock_cycle/status', on_status, latched)
 n.create_subscription(String, '/dock_search/state', on_search, 10)
 n.create_subscription(String, '/dock_drive/state', on_drive, 10)
-n.create_subscription(String, '/kidnap_recovery/localization_status', lambda m: S.__setitem__('loc', m.data), 10)
+n.create_subscription(Empty, '/localization_lost', lambda m: S.__setitem__('loc', 'lost'), 10)
 for side in ('left', 'right'):
     n.create_subscription(Contacts, f'/bumper_{side}/contact', on_bump, 10)
 carry = n.create_publisher(PoseStamped, '/kidnap_injector/kidnap_to', 10)
@@ -116,7 +119,7 @@ spin(lambda: False, 5.0)
 out = open(a.out, 'w')
 for k, place in enumerate(a.places.split()):
     x, y, yaw = map(float, place.split(','))
-    S.update(log=[], search=None, loc='', bumps=0)
+    S.update(log=[], search=None, loc='', bumps=0, track=[])
     m = PoseStamped()
     m.pose.position.x, m.pose.position.y = x, y
     m.pose.orientation.z, m.pose.orientation.w = math.sin(yaw / 2), math.cos(yaw / 2)
@@ -128,7 +131,7 @@ for k, place in enumerate(a.places.split()):
     w.pose.pose.orientation.z, w.pose.pose.orientation.w = math.sin(yaw / 2 + 0.5), math.cos(yaw / 2 + 0.5)
     w.pose.covariance[0] = w.pose.covariance[7] = w.pose.covariance[35] = 0.01
     spoil.publish(w)
-    gave_up = spin(lambda: 'LOCALIZATION_LOST' in S['loc'], 90.0)
+    seen = spin(lambda: S['loc'] == 'lost', 60.0)
     t0, p0, b0 = now(), S['path'], S['bumps']
     begin, before = [round(v, 2) for v in S['pose']], off()
     f = home.call_async(Trigger.Request())
@@ -141,16 +144,16 @@ for k, place in enumerate(a.places.split()):
     spin(lambda: False, 8.0)    # AMCL dates map -> odom 5 s ahead: TF shows a new pose that much later
     th = math.radians(a.dock[2])
     dx, dy = S['pose'][0] - a.dock[0], S['pose'][1] - a.dock[1]
-    row = {'k': k, 'place': [x, y, yaw], 'there': there, 'gave_up': gave_up, 'begin': begin, 'found': found,
+    row = {'k': k, 'place': [x, y, yaw], 'there': there, 'seen': seen, 'begin': begin, 'found': found,
            'end': S['status'].get('state'), 'reason': S['status'].get('reason_code'), 'search_s': round(t1 - t0, 1),
            'search_m': round(p1 - p0, 1), 'found_at_m': round(d_found, 2), 'dock_s': round(t2 - t1, 1), 'bumps': S['bumps'] - b0,
            'searches': sum(e[1:] == ['dock_search', 'SEARCHING'] for e in S['log']),
            'lateral_mm': round(1000 * (math.cos(th) * dy - math.sin(th) * dx), 1),
            'yaw_deg': round(math.degrees(math.remainder(S['pose'][2] - th - math.pi, 2 * math.pi)), 2),
-           'off_before': before, 'off_after': off(), 'log': S['log']}
+           'off_before': before, 'off_after': off(), 'log': S['log'], 'track': S['track']}
     out.write(json.dumps(row) + '\n')
     out.flush()
-    print(json.dumps({key: v for key, v in row.items() if key != 'log'}), flush=True)
+    print(json.dumps({key: v for key, v in row.items() if key not in ('log', 'track')}), flush=True)
     if S['status'].get('state') != 'docked':
         # put it into the dock by hand, so that the next place starts from there
         m.pose.position.x, m.pose.position.y = a.dock[0] + 0.05 * math.cos(th), a.dock[1] + 0.05 * math.sin(th)

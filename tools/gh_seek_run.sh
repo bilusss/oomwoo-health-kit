@@ -19,7 +19,7 @@ MOUTH=$(sed -E 's/.*dock_x:=(\S+) dock_y:=(\S+) dock_yaw_deg:=(\S+).*/\1 \2 \3/'
 echo "$(date -Is) start world=$WORLD args=$ARGS" > /out/loop.log
 # shellcheck disable=SC2086
 env --default-signal=INT ros2 launch oomwoo_sim_support dock_cycle.launch.py "world:=$D/${N}_dock.world" "map:=$D/${N}_dock.yaml" \
-  $(cat "$D/dock.args") match_score_ok:=2.0 $ARGS > /out/cov.log 2>&1 &
+  $(cat "$D/dock.args") accept_confidence:=2.0 $ARGS > /out/cov.log 2>&1 &
 lp=$!
 # shellcheck disable=SC2086
 timeout "${WALL:-14400}" python3 /kit/tools/seek_probe.py --out /out/seek.jsonl --dock $MOUTH "--places=$(cat "$D/seek.places")" \

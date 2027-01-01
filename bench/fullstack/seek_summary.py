@@ -33,4 +33,4 @@ print('\nnot straight:')
 for x in rows:
     if x['end'] != 'docked' or x['searches'] != 1 or not x['found']:
         print(f'  {x["flat"]} {x["k"]} from ({x["begin"][0]}, {x["begin"][1]}) end {x["end"]} {x["reason"]} found {x["found"]} after {x["search_s"]} s,'
-              f' {x["search_m"]} m, then {x["dock_s"]} s, {x["searches"]} searches, {x["bumps"]} bumps, gave_up {x["gave_up"]}')
+              f' {x["search_m"]} m, then {x["dock_s"]} s, {x["searches"]} searches, {x["bumps"]} bumps, lost seen {x.get("seen", x.get("gave_up"))}')
