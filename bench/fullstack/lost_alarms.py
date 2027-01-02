@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Was the pose really lost when kidnap_recovery said so? From runs with a trace.jsonl (gt, amcl) and a cov.log.
+"""Was the pose really lost when kidnap_recovery or localization_manager said so? From runs with a trace.jsonl (gt, amcl) and a cov.log.
 
   uv run --no-project --with numpy python bench/fullstack/lost_alarms.py results/fullstack/seek2
 
@@ -8,10 +8,10 @@ For every alarm: the true error of AMCL's pose then, and how the recovery ended.
 import glob
 import json
 import os
-import re
 import sys
 
 import numpy as np
+from simtime import clock, when
 
 total = []
 for d in sys.argv[1:]:
@@ -26,16 +26,17 @@ for d in sys.argv[1:]:
             continue
         g = np.stack([np.interp(am[:, 0], gt[:, 0], gt[:, c]) for c in (1, 2)], 1)
         err = np.hypot(am[:, 1] - g[:, 0], am[:, 2] - g[:, 1])
-        alarms, t = [], 0.0
-        for ln in open(os.path.join(os.path.dirname(f), 'cov.log'), errors='replace'):
-            m = re.search(r'sim_t=([\d.]+)', ln)
-            if m:
-                t = float(m.group(1))
-            elif 'localization lost (cov trace' in ln:
-                k = (am[:, 0] > t - 8) & (am[:, 0] <= t + 1)
-                alarms.append([t, float(np.median(err[k])) if k.any() else np.nan, '?'])
+        alarms, log = [], os.path.join(os.path.dirname(f), 'cov.log')
+        sim = clock(log)
+        for ln in open(log, errors='replace'):
+            if 'localization lost (cov trace' in ln or 'LOCALIZATION LOST (quality' in ln:
+                t = float(sim(when(ln)))
+                k = np.searchsorted(am[:, 0], [t - 2.0, t + 0.1])       # AMCL speaks up only when the robot moves
+                alarms.append([t, float(np.median(err[max(min(k[0], k[1] - 1), 0):max(k[1], 1)])), '?'])
             elif alarms and alarms[-1][2] == '?' and ('RELOCALIZED in' in ln or 'relocalization FAILED' in ln):
                 alarms[-1][2] = 'found' if 'RELOCALIZED' in ln else 'gave up'
+            elif alarms and alarms[-1][2] == '?' and ('committed pose' in ln or 'low-confidence fix' in ln):    # localization_manager
+                alarms[-1][2] = 'found' if 'committed' in ln else 'gave up'
         name = os.path.basename(os.path.dirname(f))
         e = np.array([a[1] for a in alarms])
         total += [a + [name] for a in alarms]

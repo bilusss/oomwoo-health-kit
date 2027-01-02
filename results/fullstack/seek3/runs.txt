@@ -1,0 +1,51 @@
+run                                end      coverage charges trips first try  home, s lateral mm   min
+a01e6ff14_r/run1                   home        0.900       8     9      9/9        29        4.8    61
+a43f2fe58_r/run1                   home        0.563       9    10      9/10       50        3.5    84
+a43f2fe58_r/run2                   home        0.826      11    12     10/12       51        5.6   114
+a43f2fe58_r/run3                   home        0.757      10    11     10/11       68        9.9    87
+a4622525a_r/run1                   home        0.954       5     6      6/6        45        5.5    41
+a4a785828_r/run1                   home        0.814       9    10      7/10       40        5.5    98
+a4a785828_r/run2                   home        0.661       9    10     10/10       37        3.7    71
+a4a785828_r/run3                   ?           0.842       7     8      7/8        58        5.1    95
+a9a72d277_r/run1                   home        0.940       3     4      4/4        32        4.7    24
+a9f259b03_r/run1                   home        0.931      10    10      5/10       95        7.7   113
+aac7ce973_r/run1                   home        0.922      10    11     11/11       37        4.4    85
+ac75a7f14_r/run1                   home        0.900       8     9      9/9        40        2.2    71
+ad41feb2e_r/run1                   home        0.864       4     5      4/5        45        3.4    33
+af9cb46b7_r/run1                   ?           0.881      11    11      9/11       33        7.9   120
+af9cb46b7_r/run2                   ?           0.226       1     2      1/2        34        1.1    47
+af9cb46b7_r/run3                   home        0.935      12    13     10/13       40        5.0   112
+
+16 runs, 141 trips home, 139 ended in the dock, 121 of them at the first try
+time home: median 44 s, longest 782 s; off centre: median 1.8 mm, most 9.9 mm; angle at most 0.9 deg
+  a43f2fe58_r/run1: LOW_BATTERY at t=3265 from (-0.07, -2.41): DOCK_NOT_FOUND -> docked
+  a43f2fe58_r/run2: LOW_BATTERY at t=4038 from (-1.50, -0.08): DOCK_NOT_FOUND -> docked
+  a43f2fe58_r/run2: LOW_BATTERY at t=4605 from (4.86, 3.27): DOCK_NOT_FOUND DOCK_NOT_FOUND -> docked
+  a43f2fe58_r/run3: LOW_BATTERY at t=3147 from (-2.14, 0.92): DOCK_NOT_FOUND -> docked
+  a4a785828_r/run1: LOW_BATTERY at t=1205 from (1.06, -1.03): DOCK_UNREACHABLE -> docked
+  a4a785828_r/run1: LOW_BATTERY at t=3712 from (2.18, -3.08): DOCK_UNREACHABLE -> docked
+  a4a785828_r/run1: JOB_DONE at t=5115 from (1.06, -1.03): DOCK_UNREACHABLE -> docked
+  a4a785828_r/run3: LOW_BATTERY at t=3418 from (2.18, -3.08): DOCK_UNREACHABLE DOCK_NOT_FOUND -> gave up
+  a9f259b03_r/run1: LOW_BATTERY at t=1420 from (-2.98, -3.06): DOCK_UNREACHABLE DOCK_UNREACHABLE -> docked
+  a9f259b03_r/run1: LOW_BATTERY at t=3090 from (-1.16, 6.27): DOCK_UNREACHABLE DOCK_UNREACHABLE -> docked
+  a9f259b03_r/run1: LOCALIZATION_LOST at t=5058 from (-2.18, 0.79): DOCK_UNREACHABLE DOCK_UNREACHABLE DOCK_UNREACHABLE -> docked
+  a9f259b03_r/run1: LOW_BATTERY at t=6107 from (0.27, -2.00): DOCK_NOT_FOUND DOCK_NOT_FOUND -> docked
+  a9f259b03_r/run1: JOB_DONE at t=6673 from (-2.04, 2.49): DOCK_UNREACHABLE -> docked
+  ad41feb2e_r/run1: LOW_BATTERY at t=348 from (1.14, 2.83): DOCK_UNREACHABLE -> docked
+  af9cb46b7_r/run1: LOW_BATTERY at t=4428 from (3.46, 4.41): DOCK_UNREACHABLE DOCK_UNREACHABLE -> docked
+  af9cb46b7_r/run1: LOW_BATTERY at t=5853 from (-0.40, 0.26): DOCK_UNREACHABLE -> docked
+  af9cb46b7_r/run2: LOW_BATTERY at t=1026 from (-0.59, -4.35): DOCK_NOT_FOUND -> gave up
+  af9cb46b7_r/run3: LOW_BATTERY at t=1507 from (3.14, 0.31): DOCK_NOT_FOUND -> docked
+  af9cb46b7_r/run3: LOW_BATTERY at t=2376 from (3.38, 3.02): DOCK_NOT_FOUND -> docked
+  af9cb46b7_r/run3: LOW_BATTERY at t=3888 from (3.40, 4.35): DOCK_UNREACHABLE -> docked
+flat       searches  docked  first search  search_s median / max   m median / max  dock_s median / max  bumps  lateral max
+run1          80       79         76              131 /   940       11.1 / 110.8         22 /   177      14       7.4 mm
+all           80       79         76              131 /   940       11.1 / 110.8         22 /   177      14       7.4 mm
+
+found: 79 of 80; 9 of 10 within 350 s
+
+not straight:
+  run1 4 from (0.15, -2.66) end docked  found True after 221.1 s, 23.2 m, then 177.4 s, 2 searches, 0 bumps, lost seen True
+  run1 7 from (1.66, -4.18) end waiting WAITING_FOR_START found False after 0.0 s, 0.0 m, then 0.0 s, 0 searches, 0 bumps, lost seen True
+  run1 7 from (1.24, -0.21) end docked  found True after 145.4 s, 13.1 m, then 118.9 s, 2 searches, 0 bumps, lost seen True
+  run1 0 from (-1.9, -5.51) end docked  found True after 249.8 s, 24.8 m, then 102.9 s, 2 searches, 1 bumps, lost seen True

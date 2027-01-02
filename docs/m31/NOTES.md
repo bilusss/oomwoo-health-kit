@@ -33,7 +33,7 @@ table the grown obstacles leave the robot a nook of a few cells, too small to sw
 the nook. 6.7 % of the free floor of the living_room is like that, 0.7 to 4.4 % in the ten flats, 0 in the test_room. Now it
 takes the largest part of the same open floor if that is more than ten times as large as the nook.
 
-## The dock cycle (`dock-cycle` aeb33b3, on `planner-next-job`)
+## The dock cycle (`dock-cycle` 266b079, on `planner-next-job`)
 
 `dock_cycle` hands the robot from the coverage planner to Nav2 to `dock_drive` and back; `battery_sim` charges only while the
 robot really touches the contacts. Worlds: `test_room_dock` (in the branch) and the ten flats with the big dock in place of
@@ -95,6 +95,20 @@ carried to eight places of a flat one after the other, and its pose on the map i
 `a<flat>_r` are 16 more dock cycles, now with `kidnap_recovery` and `dock_search` running (`dock_summary.py`): 116 trips home,
 115 ended in the dock, 95 of them at the first try, mean coverage 0.88.
 
+seek3 (run 53211210418, build 2851df5): the same again on the maintainer's `localization_manager`, which took the place of
+`kidnap_recovery` in `jazzy` and names `dock_search` as its fallback. 80 searches with the relocalizer made to fail, 16 dock
+cycles:
+
+- 79 of 80 searches ended in the dock, 76 with the first search. 131 s in the median, nine of ten within 350 s, 940 s the
+  longest. At most 7.4 mm off the centre of the bay.
+- The one that did not: the probe carried the robot out of the dock and sent `~/dock` 2 s later. `dock_cycle` was still
+  `docked` and answered that it was there already; when it noticed that the contact was gone, it had forgotten the command
+  and waited for a start. It remembers the command now (f1a743b).
+- 141 trips home, 139 ended in the dock, 121 at the first try, 44 s in the median, 782 s the longest, at most 9.9 mm off.
+- Two gave up, both jammed between furniture: 4a785828 at (2.2, -3.1), f9cb46b7 at (-0.6, -4.4). In the second one that was
+  the end of the job at 23 %.
+- Coverage 0.86 as the mean of ten flats (0.56 to 0.95 without the jammed run).
+
 Local, in Gazebo (`results/fullstack/seek1`): kidnapped at 120 s and relocalized, cleaning again 3 s later, 98.3 %. Kidnapped
 twice with the relocalization made to fail: found its dock both times, was told its pose there, went on, 98.3 %. Eight places in
 d41feb2e: 8 of 8.
@@ -111,10 +125,14 @@ Found on the way, both fixed:
 ## What these runs say about the localization
 
 - `bench/fullstack/lost_alarms.py results/fullstack/seek2`: nobody carried the robot away in the 16 dock cycles, but
-  `kidnap_recovery` said 314 times that the pose was lost. The true error then was 5 cm in the median, and below 0.3 m in 96 %.
+  `kidnap_recovery` said 314 times that the pose was lost. The true error then was 8 cm in the median, and below 0.3 m in 98 %.
   It throws the good pose away, looks for it all over the map, and 70 times it did not find it again. Flat 43f2fe58 had 24 to 35
   alarms in two hours and never finished for that reason.
 - `bench/fullstack/tf_lag.py results/fullstack/base1` rebuilds the pose that Nav2 saw in 48 runs of jazzy: with the 5 s it is
   more than 10 cm off for 18 % of the time, with 1 s it would be 13 %; within 10 s of a contact 34 % and 23 %.
 
-Both are the subject of `docs/m32`.
+- `localization_manager` in seek3: 703 alarms in 16 runs, the true error 12 cm in the median, below 0.3 m in 80 % and above 1 m in
+  4 %. It finds the pose again in 647 cases and gives up in 41. Each alarm stops the robot for 5 to 70 s. One run was really
+  lost for more than a tenth of its time (9f259b03, 3 to 6 m off), and that was the recovery's own doing.
+
+All of this is the subject of `docs/m32`.
