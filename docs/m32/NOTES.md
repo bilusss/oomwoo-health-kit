@@ -100,6 +100,8 @@ On GitHub, `bench/fullstack/odom_ab.py`. "AMCL" is the largest error of a run, t
 | omni1 | `jazzy` | ideal | as they are | 16, 0.60, 2 | 29 to 420 cm |
 | omni1 | `jazzy` | ideal | omni | 16, 0.56, 2 | 8 to 33 cm |
 | wheel1 | `jazzy` | wheels | as they are | 6, 0.29, 0 | lost |
+| push1 | `jazzy` | wheels | as they are | 20, 0.46, 1 | 70 to 949 cm |
+| push1 | new escape, reflex, 100 escapes | wheels | as they are | 20, 0.83, 13 | 25 to 500 cm |
 | scan1 | `jazzy` | scan_odometry | as they are | 11, 0.71, 4 | 27 to 185 cm |
 | scan1 | `jazzy` | scan_odometry | omni | 12, 0.53, 2 | 9 to 67 cm |
 | real1 | best | scan_odometry | omni | 20, 0.93, **20** | 10 to 13 cm |
@@ -110,8 +112,8 @@ On GitHub, `bench/fullstack/odom_ab.py`. "AMCL" is the largest error of a run, t
 - "best" is `exp-tactile-forget`, the planner with all the changes of mine that wait for a PR (`docs/m29`), in all ten flats. The rows with
   `jazzy` are six of them, with the hard ones, so their means are lower than that of ten flats in `docs/m29`.
 - The planner matters most. With the best one even the bare wheels do: when a bumper touches, it stops, so the wheels have
-  little time to spin. `bench/fullstack/slip.py`: in ten flats the wheels of `jazzy` count 11.6 m too many in 105 m (push1), with the best planner
-  2.6 m in 249 m (real2). What is left is settled by the LiDAR and the omni model: then all 20 runs reach 90 %, as on the ideal odometry.
+  little time to spin. `bench/fullstack/slip.py`: in ten flats the wheels of `jazzy` count 11.6 m too many in 105 m (push1), with the new escape,
+  the reflex and 100 escapes 5.1 m in 216 m (push1), with the best planner 2.6 m in 249 m (real2). What is left is settled by the LiDAR and the omni model: then all 20 runs reach 90 %, as on the ideal odometry.
 - In test_room and living_room omni1 has 15 to 63 cm with the settings of now and 8 to 15 cm with omni; living_room with the
   reactive executor ends at 0.90 to 0.92 instead of 0.88 to 0.91.
 - A good pose alone does not clean a flat. `jazzy` stops for good after 25 escapes, and a robot that knows exactly where it is drives
