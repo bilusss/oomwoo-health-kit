@@ -7,27 +7,34 @@ One `ros2 bag play` feeds as many AMCL nodes as there are settings (times copies
 /amcl_pose they give is compared with the true pose at the same stamp. The odometry they get is made here, from a topic of the bag:
   --odom sim     /odom, what AMCL gets in the simulation: it knows when the robot is pushed sideways
   --odom wheel   /odom_wheel, what two wheel encoders tell: it does not (the default)
+  --odom gyro    the way from /odom_wheel, the turns from a gyro (made from the true heading: 0.5 % scale error, 0.02 deg/s of bias)
+  --odom bumper  the same, and no way ahead while a bumper is pressed (--bumps TRACE.jsonl, the "bump" rows of wedge_trace.py)
+  --odom node    ScanOdometry of oomwoo_localization, mounted at /loc: the encoders and the LiDAR, no gyro
   --odom truth   /ground_truth/pose
 and can be spoilt: --scale 1.02 reports 2 % more way than there was, --turn 1.02 2 % more turning. --noise 0.01 adds 1 cm of noise (sigma)
 to the ranges, --drop 0.05 takes 5 % of them away. "alarms" counts how often the x y variance passes the limit of kidnap_recovery (0.6).
 BAG (a directory of ros2 bag) needs /scan /tf_static /map /ground_truth/pose /clock and the odometry.
 """
 import argparse
+import glob
 import json
 import math
 import os
 import shutil
 import subprocess
+import sys
 import tempfile
 import time
 
 import numpy as np
 import rclpy
+import rosbag2_py
 import yaml
 from geometry_msgs.msg import PoseStamped, PoseWithCovarianceStamped, TransformStamped
 from nav_msgs.msg import OccupancyGrid, Odometry
 from rclpy.node import Node
 from rclpy.qos import DurabilityPolicy, QoSProfile, qos_profile_sensor_data
+from rclpy.serialization import deserialize_message
 from sensor_msgs.msg import LaserScan
 from tf2_msgs.msg import TFMessage
 from tf2_ros import TransformBroadcaster
@@ -39,7 +46,8 @@ ap.add_argument('settings', nargs='+')
 ap.add_argument('--rate', type=float, default=5.0)
 ap.add_argument('--copies', type=int, default=1)
 ap.add_argument('--pose', default='0,0,0')
-ap.add_argument('--odom', default='wheel', choices=('wheel', 'sim', 'truth'))
+ap.add_argument('--odom', default='wheel', choices=('wheel', 'gyro', 'bumper', 'node', 'sim', 'truth'))
+ap.add_argument('--bumps')
 ap.add_argument('--scale', type=float, default=1.0)
 ap.add_argument('--turn', type=float, default=1.0)
 ap.add_argument('--noise', type=float, default=0.0)
@@ -110,9 +118,63 @@ def on_truth(m):
 
 many = QoSProfile(depth=1000, reliability=qos_profile_sensor_data.reliability)
 n.create_subscription(PoseStamped, '/ground_truth/pose', on_truth, many)
-source = {'wheel': '/odom_wheel', 'sim': '/odom'}.get(a.odom)
+source = {'truth': None, 'sim': '/odom'}.get(a.odom, '/odom_wheel')
+pressed = np.array([json.loads(ln)[2] for ln in open(a.bumps) if ln.startswith('["bump"')]) if a.bumps else np.array([])
+gyro = {}
+
+
+waiting, odo = [], None
+if a.odom == 'node':
+    sys.path.insert(0, '/loc')
+    from scan_odometry import ScanOdometry
+    odo = ScanOdometry()
+
+
+def node(m):
+    """What scan_odometry_node does with a message of the wheels."""
+    r = row(m, m.pose.pose)
+    odo.on_wheels(*r)
+    while waiting and waiting[0][0] <= r[0]:
+        odo.on_scan(*waiting.pop(0), lidar)
+    t = TransformStamped()
+    t.header.stamp, t.header.frame_id, t.child_frame_id = m.header.stamp, 'odom', 'base_footprint'
+    x, y, w = (float(v) for v in odo.pose)
+    t.transform.translation.x, t.transform.translation.y = x, y
+    t.transform.rotation.z, t.transform.rotation.w = math.sin(w / 2), math.cos(w / 2)
+    tf.sendTransform(t)
+
+
+def on_wheels(m):
+    """The encoders, and for --odom gyro and bumper the heading of a gyro in their place."""
+    if odo:
+        node(m)
+        return
+    if a.odom in ('gyro', 'bumper'):
+        if not truth:
+            return
+        t = m.header.stamp.sec + m.header.stamp.nanosec * 1e-9
+        r = row(m, m.pose.pose)
+        last = gyro.get('last')
+        if last is None:
+            gyro.update(last=(t, r, truth[-1][3]), x=0.0, y=0.0, yaw=0.0)
+            return
+        t0, r0, h0 = last
+        ahead = (r[1] - r0[1]) * math.cos(r0[3]) + (r[2] - r0[2]) * math.sin(r0[3])
+        k = np.searchsorted(pressed, t + 0.02)
+        if a.odom == 'bumper' and k and t - pressed[k - 1] < 0.15:
+            ahead = min(ahead, 0.0)
+        turn = 1.005 * math.remainder(truth[-1][3] - h0, 2 * math.pi) + math.radians(0.02) * (t - t0)
+        gyro.update(last=(t, r, truth[-1][3]), x=gyro['x'] + ahead * math.cos(gyro['yaw'] + turn / 2),
+                    y=gyro['y'] + ahead * math.sin(gyro['yaw'] + turn / 2), yaw=gyro['yaw'] + turn)
+        p = m.pose.pose
+        p.position.x, p.position.y = gyro['x'], gyro['y']
+        p.orientation.x = p.orientation.y = 0.0
+        p.orientation.z, p.orientation.w = math.sin(gyro['yaw'] / 2), math.cos(gyro['yaw'] / 2)
+    odometry(m, m.pose.pose)
+
+
 if source:
-    n.create_subscription(Odometry, source, lambda m: odometry(m, m.pose.pose), many)
+    n.create_subscription(Odometry, source, on_wheels, many)
 rng = np.random.default_rng(1)
 
 
@@ -122,9 +184,13 @@ def on_scan(m):
     r[rng.random(r.size) < a.drop] = math.inf
     m.ranges = r.tolist()
     scans.publish(m)
+    if odo:
+        hit = np.isfinite(r) & (r > m.range_min) & (r < m.range_max)
+        waiting.append((m.header.stamp.sec + m.header.stamp.nanosec * 1e-9, r[hit].astype(float),
+                        (m.angle_min + np.arange(r.size) * m.angle_increment)[hit]))
 
 
-spoil = a.noise > 0 or a.drop > 0
+spoil = a.noise > 0 or a.drop > 0 or a.odom == 'node'
 if spoil:
     scans = n.create_publisher(LaserScan, '/scan', qos_profile_sensor_data)
     n.create_subscription(LaserScan, '/scan_bag', on_scan, qos_profile_sensor_data)
@@ -138,13 +204,19 @@ while time.time() < end and 'Managed nodes are active' not in open(f'{tmp}/manag
 # The map and the static transforms first, and only then the run: a node that gets its first scan when the robot has already driven
 # off begins with a wrong pose.
 still = {}
-kept = [n.create_subscription(t, name, lambda m, name=name: still.setdefault(name, m), latched) for t, name in ((OccupancyGrid, '/map'), (TFMessage, '/tf_static'))]
-subprocess.run(['ros2', 'bag', 'play', f'{tmp}/bag', '--rate', '5', '--delay', '2', '--playback-duration', '5', '--topics', '/map', '/tf_static'],
-               stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, check=False)
-for _ in range(50):
-    rclpy.spin_once(n, timeout_sec=0.02)
-for k in kept:
-    n.destroy_subscription(k)
+bag = rosbag2_py.SequentialCompressionReader() if glob.glob(f'{tmp}/bag/*.zstd') else rosbag2_py.SequentialReader()
+bag.open(rosbag2_py.StorageOptions(uri=f'{tmp}/bag', storage_id=''), rosbag2_py.ConverterOptions('cdr', 'cdr'))
+bag.set_filter(rosbag2_py.StorageFilter(topics=['/map', '/tf_static']))
+while bag.has_next() and len(still) < 2:
+    name, data, _ = bag.read_next()
+    still.setdefault(name, deserialize_message(data, OccupancyGrid if name == '/map' else TFMessage))
+place, lidar, k = {t.child_frame_id: t for t in still['/tf_static'].transforms}, (0.0, 0.0, 0.0), 'base_scan'
+while k in place:
+    v, q = place[k].transform.translation, place[k].transform.rotation
+    w = 2 * math.atan2(q.z, q.w)
+    lidar = v.x + math.cos(w) * lidar[0] - math.sin(w) * lidar[1], v.y + math.sin(w) * lidar[0] + math.cos(w) * lidar[1], w + lidar[2]
+    k = place[k].header.frame_id
+print('the LiDAR sits at', lidar, flush=True)
 fixed = n.create_publisher(OccupancyGrid, '/map', latched), n.create_publisher(TFMessage, '/tf_static', latched)
 fixed[0].publish(still['/map'])
 fixed[1].publish(still['/tf_static'])

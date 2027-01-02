@@ -46,3 +46,17 @@ CLAUDE.md
 
 # recordings for bench/amcl (tools/bag_run.sh)
 data/
+results/**/*.npz
+results/amcl/slam/*.log
+# M32: of the runs on the wheels only the reports and runs.txt
+/results/fullstack/wheel[0-9]*/*/*/run*/*
+/results/fullstack/scan[0-9]*/*/*/run*/*
+/results/fullstack/omni[0-9]*/*/*/run*/*
+/results/fullstack/real[0-9]*/*/*/run*/*
+/results/fullstack/seek3/**/trace.*
+/results/fullstack/seek3/**/cov.log*
+!/results/fullstack/wheel[0-9]*/*/*/run*/report.json
+!/results/fullstack/scan[0-9]*/*/*/run*/report.json
+!/results/fullstack/omni[0-9]*/*/*/run*/report.json
+!/results/fullstack/real[0-9]*/*/*/run*/report.json
+/results/amcl/*.log
