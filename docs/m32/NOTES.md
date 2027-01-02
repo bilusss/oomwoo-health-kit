@@ -110,8 +110,8 @@ On GitHub, `bench/fullstack/odom_ab.py`. "AMCL" is the largest error of a run, t
 - "best" is `exp-tactile-forget`, the planner with all the changes of mine that wait for a PR (`docs/m29`), in all ten flats. The rows with
   `jazzy` are six of them, with the hard ones, so their means are lower than that of ten flats in `docs/m29`.
 - The planner matters most. With the best one even the bare wheels do: when a bumper touches, it stops, so the wheels have
-  little time to spin (3 m of slip in 220 m, where `jazzy` had 17 m in 99 m). What is left is settled by the LiDAR and the omni model: then all 20
-  runs reach 90 %, as on the ideal odometry.
+  little time to spin. `bench/fullstack/slip.py`: in ten flats the wheels of `jazzy` count 11.6 m too many in 105 m (push1), with the best planner
+  2.6 m in 249 m (real2). What is left is settled by the LiDAR and the omni model: then all 20 runs reach 90 %, as on the ideal odometry.
 - In test_room and living_room omni1 has 15 to 63 cm with the settings of now and 8 to 15 cm with omni; living_room with the
   reactive executor ends at 0.90 to 0.92 instead of 0.88 to 0.91.
 - A good pose alone does not clean a flat. `jazzy` stops for good after 25 escapes, and a robot that knows exactly where it is drives
@@ -145,13 +145,13 @@ In seek3 (`docs/m31`) `localization_manager` and `global_relocalizer` ran for 20
 - 703 alarms, 34 an hour, three of four within 10 s of a contact. The pose in TF, which the quality is measured with, was 18 cm and
   3.9 degrees off in the median, AMCL's own 12 cm and 2.2 degrees. In a third of the alarms AMCL was right again and TF still showed
   the old pose: `transform_tolerance` is 5 s, and a correction gets through that much later.
-- The matcher is right: 848 of 849 answers name the place where the robot was when the match began, to 1 to 5 cm.
+- The matcher is right: 848 of 849 answers name the place where the robot was when the match began, 2 cm off in the median.
 - But a match took 16 s in the median, 42 s at the 90th percentile and 94 s at most, on a runner with the simulation beside it. When
   the answer came, the robot was more than 0.3 m from there in 58 of 707 commits, and more than 1 m in 30. All 37 commits
   that left AMCL more than half a metre off are of this kind. AMCL means to add the odometry since the stamp of an `/initialpose`, but
   it asks TF for `now()`, which TF does not have yet: 829 of 906 poses were taken as they were.
-- After a wrong commit there was no second alarm, because the manager waits for a good quality first. One robot cleaned for 389 s and
-  once more for 439 s with a pose up to 6.6 m off. In all 46 minutes, 3.7 % of the time.
+- After a wrong commit there was no second alarm, because the manager waits for a good quality first. One robot kept a pose up to 6.6 m
+  off for 389 s, and later for 439 s. In all 46 minutes, 3.7 % of the time.
 
 Branch `relocalizer-long-beams` be7f311 (also the crash on beams over 8.85 m, `docs/m31`): the same match in numpy batches, the pose
 moved on by the odometry, and another look when a commit has not helped after 10 s. 120 recorded scans, old and new, this PC

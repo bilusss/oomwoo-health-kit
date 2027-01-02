@@ -3,10 +3,11 @@
 
     uv run --no-project --with pandas --with pyarrow --with shapely --with numpy --with scipy --with matplotlib \
         --with pillow python -I bench/worldgen/run_anim.py CANDIDATES.parquet APARTMENT_ID TRACE.jsonl OUT.gif \
-        [--day2] [--seed 1] [--step 8] [--title TEXT]
+        [--day2] [--seed 1] [--step 8] [--title TEXT] [--dock DOCK.jsonl X Y YAW_DEG]
 The plan is rebuilt with bench/worldgen/sd2gz.py (same seed, so the same furniture as the world the run used). The
 trace is bench/fullstack/wedge_trace.py output ('gt' rows: wall time, sim time, x, y, yaw; 'bump' rows). One frame
-per STEP seconds of sim time from the coverage plan on; bumper contacts flash red.
+per STEP seconds of sim time from the coverage plan on; bumper contacts flash red. --dock takes the log of
+tools/dock_probe.py and the mouth of the dock (worlds/sd/*/dock.args): it draws the dock, the battery and the robot's state.
 """
 import argparse
 import hashlib
@@ -18,7 +19,9 @@ import sys
 import numpy as np
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(1, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'fullstack'))
 import sd2gz as S  # noqa: E402
+from simtime import UNIX, clock  # noqa: E402
 
 
 def main():
@@ -31,6 +34,7 @@ def main():
     ap.add_argument('--seed', type=int, default=1)
     ap.add_argument('--step', type=float, default=8.0)
     ap.add_argument('--title', default='')
+    ap.add_argument('--dock', nargs=4, metavar=('LOG', 'X', 'Y', 'YAW'))
     a = ap.parse_args()
     import pandas as pd
     import matplotlib
@@ -50,7 +54,23 @@ def main():
     gt = np.array([[r[2], r[3], r[4], r[5]] for r in rows if r[0] == 'gt' and r[2] >= t0 - 1])
     bumps = np.array([r[2] for r in rows if r[0] == 'bump' and r[2] >= t0]) if any(r[0] == 'bump' for r in rows) \
         else np.zeros(0)
-    t_end = gt[-1, 0]
+    t_end, log = gt[-1, 0], []
+    if a.dock:
+        log = [r for r in map(json.loads, open(a.dock[0])) if r.get('battery') is not None and r.get('pose')]
+        # the log counts from its own start: shift it to where its poses are those of the trace
+        full = np.array([[r[2], r[3], r[4]] for r in rows if r[0] == 'gt'])
+        at = np.array([[r['t'], *r['pose'][:2]] for r in log])
+        miss = {o: np.median(np.hypot(*(np.interp(at[:, 0] + o, full[:, 0], full[:, c]) - at[:, c] for c in (1, 2))))
+                for o in np.arange(0, 60, 0.25)}
+        late = min(miss, key=miss.get)
+        for r in log:
+            r['t'] += late
+        t_end = min(t_end, log[-1]['t'] + 2)
+        cov_log = os.path.join(os.path.dirname(a.trace), 'cov.log')
+        sim, floor = clock(cov_log), []
+        for ln in open(cov_log, errors='replace'):
+            if 'COVERAGE_REPORT coverage=' in ln:
+                floor.append((float(sim(float(UNIX.search(ln)[1]))), float(ln.split('coverage=')[1].split()[0])))
     fig, ax = plt.subplots(figsize=(8, 8 * (apt.floor.bounds[3] - apt.floor.bounds[1] + 1) /
                                     (apt.floor.bounds[2] - apt.floor.bounds[0] + 1)))
 
@@ -66,6 +86,12 @@ def main():
     for p in parts:
         r, g, b = S.MAT[p.mat]
         fill(p.footprint(), fc=(r, g, b), ec='#3a3a3a', lw=0.3, zorder=4, alpha=0.9)
+    if a.dock:
+        x, y, yaw = float(a.dock[1]), float(a.dock[2]), math.radians(float(a.dock[3]))
+        for u0, u1, v0, v1 in ((0.0, 0.34, -0.23, -0.20), (0.0, 0.34, 0.20, 0.23), (0.24, 0.34, -0.23, 0.23)):
+            c, n = math.cos(yaw), math.sin(yaw)
+            box = [(x + c * u - n * v, y + n * u + c * v) for u, v in ((u0, v0), (u1, v0), (u1, v1), (u0, v1))]
+            ax.fill(*zip(*box), fc='#2e7d32', ec='none', zorder=5)
     # cleaned floor, on the map grid
     res = S.MAP_RES
     H, W = apt.map_img.shape
@@ -79,8 +105,8 @@ def main():
     robot = plt.Circle((0, 0), S.ROBOT_R, fc='#1f6fd1', ec='white', lw=1.0, zorder=6)
     ax.add_patch(robot)
     head, = ax.plot([], [], color='white', lw=1.5, zorder=7)
-    txt = ax.text(0.01, 0.99, '', transform=ax.transAxes, va='top', fontsize=9, zorder=8,
-                  bbox=dict(fc='white', ec='none', alpha=0.8))
+    fig.subplots_adjust(0.0, 0.0, 1.0, 0.92)
+    txt = fig.text(0.05, 0.955, '', va='center', fontsize=15)
     ax.set_xlim(apt.floor.bounds[0] - 0.4, apt.floor.bounds[2] + 0.4)
     ax.set_ylim(apt.floor.bounds[1] - 0.4, apt.floor.bounds[3] + 0.4)
     ax.set_aspect('equal')
@@ -109,7 +135,12 @@ def main():
         hit = bumps.size and np.any((bumps > t - a.step) & (bumps <= t))
         robot.set_facecolor('#d62728' if hit else '#1f6fd1')
         head.set_data([x, x + S.ROBOT_R * math.cos(yaw)], [y, y + S.ROBOT_R * math.sin(yaw)])
-        txt.set_text(f'sim {t - t0:5.0f} s')
+        txt.set_text(f'{int(t - t0) // 60}:{int(t - t0) % 60:02d} min')
+        now = [r for r in log if r['t'] <= t]
+        if now:
+            level = np.interp(t, *zip(*((r['t'], r['battery']) for r in log)))
+            doing = next((r['state'] for r in reversed(now) if r.get('state')), '')
+            txt.set_text(f'{txt.get_text()}, {doing}     battery {level:.0%}     floor {np.interp(t, *zip(*floor)):.0%}')
         return im, path, robot, head, txt
     anim = FuncAnimation(fig, frame, frames=times, blit=False)
     anim.save(a.out, writer=PillowWriter(fps=12), dpi=80)
